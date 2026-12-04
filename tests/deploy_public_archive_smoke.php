@@ -58,6 +58,7 @@ try{
     archive_reject(static fn()=>adm_deploy_public_archive_root($read,str_repeat('b',40)),
         'Wrong source commit was accepted');
     adm_deploy_public_archive_close($archive);
+    $archiveClosed=true;
     archive_expect(!is_file($tmp),'Archive must be erased after validation');
 
     $src=(string)file_get_contents(dirname(__DIR__).'/admin/app/deploy_center.php');
@@ -68,6 +69,6 @@ try{
         'Public transport must be integrated without removing private transport');
     echo "DEPLOY_PUBLIC_ARCHIVE_SMOKE_OK\n";
 }finally{
-    if(isset($read) && $read instanceof ZipArchive)@$read->close();
+    if(!($archiveClosed??false) && isset($read) && $read instanceof ZipArchive) $read->close();
     if(is_file($tmp))@unlink($tmp);
 }
