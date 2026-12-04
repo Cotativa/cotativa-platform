@@ -2,16 +2,8 @@ name: Cotativa Platform — Public Source QA
 
 on:
   pull_request:
-    paths:
-      - '**/*.php'
-      - '**/*.js'
-      - '.github/workflows/platform-public-qa.yml'
   push:
     branches: [main]
-    paths:
-      - '**/*.php'
-      - '**/*.js'
-      - '.github/workflows/platform-public-qa.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +14,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  publication-safety:
+    name: Verify no production credentials or private files
+    runs-on: ubuntu-22.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block production secrets and files
+        run: python3 .github/scripts/secrets_sanity.py
   php-lint-and-synthetic-contracts:
+    needs: publication-safety
     name: PHP ${{ matrix.php }} · Syntax + offline fixtures
     runs-on: ubuntu-22.04
     timeout-minutes: 12
@@ -48,6 +49,7 @@ jobs:
           php tests/prospector_outreach_audit_smoke.php
           php tests/prospector_screening_smoke.php
   javascript-syntax:
+    needs: publication-safety
     name: JavaScript syntax
     runs-on: ubuntu-22.04
     timeout-minutes: 7
