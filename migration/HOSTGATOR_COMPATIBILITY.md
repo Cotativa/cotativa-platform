@@ -1,0 +1,55 @@
+# Cotativa — Diagnóstico HostGator sem alteração de produção (Etapa 10)
+
+**Objetivo:** obter fatos do ambiente PHP/HostGator **antes** de qualquer troca de origem, release ou atualização. O script apenas inspeciona a instalação já existente e, se for explicitamente solicitado, baixa **um** ZIP público temporário no diretório de temporários do sistema.
+
+## Princípios de segurança
+
+- A execução é **restrita à linha de comando (CLI)**; pedidos HTTP ao arquivo retornam `404`, sem dados. Não oferecer URL pública como alternativa ao terminal.
+- O diagnóstico offline **não faz SQL, SMTP, chamadas HTTP, cron, worker, deploy, cópia de dados ou leitura de conteúdo dos arquivos de configuração**. Apenas verifica presença, legibilidade e indicadores de permissões.
+- O código não imprime usuário/senha, tokens, endereços reais do sistema de arquivos, variáveis de ambiente, valores de configuração, dados de clientes ou conteúdo do banco.
+- O teste de rede só ocorre com `--network-sha=<40 dígitos hexadecimais>`; usa HTTPS/TLS e commit imutável do repositório público, valida o ZIP e **exclui a cópia temporária**, sem extração e sem instalar arquivos.
+- Resultados `local_checks_passed: true` **não significam ambiente homologado**. O campo `host_homologated` continua `false`; conexão ao MySQL, PHP Web-SAPI e backups reais ficam `not-tested`.
+
+## Como executar na hospedagem com acesso autorizado
+
+1. Identificar a raiz **já instalada** da Cotativa; no cPanel, geralmente será um diretório da hospedagem, que **não deve ser adivinhado**. Não editar a produção e não trocar configurações para realizar este diagnóstico.
+2. Copiar manualmente apenas `scripts/hostgator_readiness.php` desta revisão pública para a pasta `scripts/` **dentro dessa raiz**, preservando o caminho relativo. Essa operação é o único passo manual fora do GitHub; o arquivo não entra no manifesto de deploy.
+3. No **terminal SSH do mesmo ambiente**, entrar na raiz e conferir `php -v`. A HostGator orienta o uso de SSH segundo o plano, e o PHP CLI pode diferir do PHP Web do domínio. Conferir a versão ativa no Gerenciador MultiPHP antes de interpretar o diagnóstico.
+4. Rodar apenas a checagem local:
+
+```bash
+php scripts/hostgator_readiness.php
+```
+
+5. Conferir `blocking`, `warnings`, `checks` e `local_checks_passed`. O relatório JSON tem somente identificadores de requisitos. **Não enviar credenciais, arquivos de configuração, exportação do banco, .env ou prints com senhas.**
+6. Para testar saída HTTPS da hospedagem, executar de forma **opcional**, com um SHA público exato conhecido:
+
+```bash
+php scripts/hostgator_readiness.php --network-sha=<SHA_PUBLICO_DE_40_CARACTERES>
+```
+
+O segundo comando baixa um ZIP público para a pasta temporária do PHP e o remove no final; não grava dentro da instalação Cotativa. É importante conferir a cota disponível e o suporte ao diretório temporário do plano. Se `network:codeload` falhar, **não** fazer deploy para tentar consertar.
+
+## O que exatamente o diagnóstico verifica
+
+| Item | Verificação | Limitação |
+| --- | --- | --- |
+| PHP CLI >= 8.3 | Versão do interpretador que executa o teste | Confirmar também o PHP Web-SAPI do domínio |
+| ZIP, cURL+SSL, PDO MySQL, mbstring, OpenSSL e JSON | Extensões disponíveis no CLI | Extensões do PHP Web podem diferir |
+| `config/app.php`, `config/database.php`, `storage/install.lock` | Arquivos existentes e legíveis | **Não** lê valores nem testa senha de MySQL |
+| `admin/index.php` e `admin/app/deploy_center.php` | Instalação já existente | Não testa login, sessões, CSRF ou permissões do usuário |
+| `storage/deploy/staging`, `storage/deploy/backups` e logs | Indicador de diretório pai gravável, sem criar pasta | Não substitui ensaio real de escrita na hospedagem |
+| Conteúdo `data/*` | Conta quantos arquivos locais existem, sem ler bytes | Conteúdo pode estar no banco; fica `not-tested` |
+| codeload GitHub (opcional) | Um ZIP público SHA-pinned, TLS e estrutura mínima | Não testa MySQL, deploy, web HTTP ou cota real da HostGator |
+
+### Passos após receber um relatório seguro
+
+Somente em **homologação separada**: (a) testar leitura SQL `SELECT 1` com usuário de testes; (b) verificar conteúdo do banco de homologação ou dos arquivos de fallback; (c) confirmar o PHP usado pelo domínio; (d) simular backup/rollback com permissões reais; (e) confirmar conexão HTTPS e disco; (f) verificar que cron e SMTP continuam desabilitados durante a homologação.
+
+A avaliação com fatos da hospedagem ainda não foi executada nesta etapa, pois não há acesso confirmado à HostGator nesta conversa. **Não ativar `deploy/release.json`, trocar origem, rodar worker ou publicar as 20 imagens hero ainda pendentes.**
+
+## Referências operacionais HostGator
+
+- Acesso SSH por plano: https://suporte.hostgator.com.br/hc/pt-br/articles/30814927583379-Como-habilitar-o-acesso-SSH-no-plano-de-hospedagem
+- Conexão SSH: https://suporte.hostgator.com.br/hc/pt-br/articles/30812824748051-Como-acessar-um-servidor-via-SSH
+- Gerenciador MultiPHP: https://suporte.hostgator.com.br/hc/pt-br/articles/30807998885395-Como-alterar-a-vers%C3%A3o-do-PHP-na-hospedagem
