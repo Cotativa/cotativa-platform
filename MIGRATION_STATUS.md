@@ -200,3 +200,13 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Pendente:** inspecionar e testar o override real da HostGator e o formulário em homologação; auditar/versão do roteador raiz `index.php`; revisão de direitos das 20 WebP hero; a release pública segue bloqueada e produção intacta.
 
 **Validação CI PR #12:** cinco jobs concluídos com sucesso — publicação/segredos, PHP 8.3, PHP 8.5, JavaScript e ZIP HTTPS público. `CONTACT_MAIL_CONFIG_SMOKE_OK`, `DEPLOY_RUNTIME_PREFLIGHT_SMOKE_OK` e `HOSTGATOR_READINESS_SMOKE_OK` confirmados em ambas versões PHP. `installable_files=321`, `public_contact_mail_adapter=true`, `other_blockers=0` no ensaio de upgrade existente. A auditoria de inclusão PHP identificou 231 includes literais: **227 públicos, 4 locais, 0 não classificados**. Release completa ainda tem **41 bloqueios**: 20 mídias ausentes, 20 direitos pendentes e `index.php` raiz não versionado. **Sem validação na hospedagem, sem manifesto e sem deploy.**
+
+
+## Etapa 13 — Identificação da origem do roteador raiz e .htaccess (em revisão)
+
+- **Código-fonte do roteador não recuperado:** `index.php` na raiz não está em `main` dos repositórios público ou privado, nem apareceu em consultas diretas ao histórico ou nas amostras de branches antigas. Há `admin/index.php`, mas ele não é o controlador de rotas do site.
+- **Evidência HTTP:** URLs do site principal, contato e páginas de segmentos responderam com conteúdo, confirmando que o site tem roteamento funcional online. HTTP não expõe o PHP que implementa essas rotas e não comprova como funcionam redirecionamentos, formulário POST e SEO.
+- **Outra lacuna:** o `.htaccess` principal também não está versionado no Git público. Configuração Apache e regras de reescrita devem ser identificadas na hospedagem, sem assumir que sejam iguais às de outra instalação.
+- Novo `scripts/router_source_inspection.php` (somente linha de comando): examina `index.php` e `.htaccess` da instalação local em **leitura**, sem executar o código, imprime apenas hashes, tamanhos, parse PHP e indicadores gerais de roteamento/reescrita. **Não publica nem imprime conteúdo do código ou configuração.**
+- Teste `tests/router_source_inspection_smoke.php` com diretórios temporários e conteúdo sintético valida ausência de arquivo, presença, parsing, sinais técnicos, proteção contra symlink e ausência de vazamento no JSON; executado com PHP 8.3/8.5.
+- Procedimento em `migration/HOSTGATOR_COMPATIBILITY.md`. A obtenção dos hashes/indicadores **na HostGator real** ainda exige execução por operador autorizado. Nenhuma origem do Deploy Center foi alterada, nenhuma instalação recebeu arquivos e nenhuma release pública foi liberada.
