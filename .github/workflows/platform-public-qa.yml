@@ -24,6 +24,15 @@ jobs:
         run: python3 .github/scripts/secrets_sanity.py
       - name: Verify media inventory and audited blob integrity
         run: python3 scripts/migration_assets_guard.py
+      - name: Block a premature production release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f deploy/release.json ]]; then
+            python3 scripts/migration_assets_guard.py --release-check
+          else
+            echo "PUBLIC_RELEASE_NOT_PUBLISHED_YET"
+          fi
   php-lint-and-synthetic-contracts:
     needs: publication-safety
     name: PHP ${{ matrix.php }} · Syntax + offline fixtures
@@ -50,6 +59,9 @@ jobs:
           php tests/prospector_flow_health_smoke.php
           php tests/prospector_outreach_audit_smoke.php
           php tests/prospector_screening_smoke.php
+          php tests/deploy_public_source_smoke.php
+          php tests/deploy_incremental_smoke.php
+          php tests/quick_deploy_finance_mail_smoke.php
   javascript-syntax:
     needs: publication-safety
     name: JavaScript syntax

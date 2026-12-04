@@ -27,6 +27,27 @@ function adm_deploy_config(): array
     ];
 }
 
+/**
+ * Public source is opt-in via an explicitly configured repository name.
+ * Never forward a stored private-repository token to the public source.
+ * All other GitHub origins remain private and require their own token.
+ */
+function adm_deploy_source_auth_token(array $cfg): string
+{
+    $repo=trim((string)($cfg['repo']??''));
+    if(!preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#D',$repo)){
+        throw new RuntimeException('Repositório GitHub inválido.');
+    }
+    if(strcasecmp($repo,'Cotativa/cotativa-platform')===0){
+        return ''; // Public GitHub Contents / Trees APIs support unauthenticated reads.
+    }
+    $token=(string)($cfg['token']??'');
+    if($token===''){
+        throw new RuntimeException('Informe um token GitHub com acesso de leitura ao repositório privado.');
+    }
+    return $token;
+}
+
 function adm_deploy_rate_limit(string $key,int $seconds=8): void
 {
     $k='deploy_rl_'.$key;
@@ -214,10 +235,9 @@ function adm_deploy_github_file(string $path,string $ref): array
 {
     $cfg=adm_deploy_config();
     if(!$cfg['enabled']) throw new RuntimeException('Deploy Center ainda não está habilitado.');
-    if($cfg['token']==='') throw new RuntimeException('Informe o token GitHub do repositório privado.');
-    if(!preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#',$cfg['repo'])) throw new RuntimeException('Repositório GitHub inválido.');
+    $token=adm_deploy_source_auth_token($cfg);
     $url='https://api.github.com/repos/'.$cfg['repo'].'/contents/'.adm_deploy_encode_path($path).'?ref='.rawurlencode($ref);
-    $row=adm_deploy_http_json($url,$cfg['token']);
+    $row=adm_deploy_http_json($url,$token);
     if(($row['type']??'')!=='file') throw new RuntimeException('O caminho remoto não é um arquivo: '.$path);
     $content=base64_decode(str_replace(["\r","\n"],'',(string)($row['content']??'')),true);
     if($content===false) throw new RuntimeException('Não foi possível decodificar '.$path.'.');
@@ -447,14 +467,15 @@ function adm_deploy_manifest_with_blob_shas(array $manifest): array
     if(!$missing)return $manifest;
     try{
         $cfg=adm_deploy_config();
-        if(!$cfg['enabled']||$cfg['token']==='')throw new RuntimeException('GitHub privado indisponível.');
+        if(!$cfg['enabled'])throw new RuntimeException('Deploy Center desabilitado.');
+        $token=adm_deploy_source_auth_token($cfg);
         $source=(string)($manifest['source_ref']??'');
         if(!preg_match('/^[a-fA-F0-9]{40}$/D',$source))
             throw new RuntimeException('Referência da release inválida.');
         if(!preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#',$cfg['repo']))
             throw new RuntimeException('Repositório GitHub inválido.');
         $url='https://api.github.com/repos/'.$cfg['repo'].'/git/trees/'.$source.'?recursive=1';
-        $tree=adm_deploy_http_json($url,$cfg['token']);
+        $tree=adm_deploy_http_json($url,$token);
         if(!empty($tree['truncated'])||!is_array($tree['tree']??null))
             throw new RuntimeException('Árvore GitHub incompleta.');
         $hashes=[];
@@ -799,7 +820,7 @@ function adm_view_deploy_center(): void
     </section>
 
     <div class="deploy-kpis">
-      <article><span>Bridge</span><strong><?=$cfg['enabled']?'ATIVO':'OFF'?></strong><small><?=$cfg['enabled']?'credencial segura configurada':'configure o GitHub em Diagnóstico avançado'?></small></article>
+      <article><span>Bridge</span><strong><?=$cfg['enabled']?'ATIVO':'OFF'?></strong><small><?=$cfg['enabled']?'origem GitHub configurada':'configure o GitHub em Diagnóstico avançado'?></small></article>
       <article class="<?=$newer?'warn':'good'?>"><span>Release conhecida</span><strong><?=adm_e($remote!==''?'v'.$remote:'—')?></strong><small><?=$newer?'atualização disponível':'o botão verifica novamente antes de agir'?></small></article>
       <article><span>Última verificação</span><strong><?=adm_e($s['checked_at']!==''?date('d/m H:i',strtotime($s['checked_at'])):'—')?></strong><small>manifesto remoto</small></article>
       <article><span>Último deploy</span><strong><?=adm_e($s['last_success']!==''?date('d/m H:i',strtotime($s['last_success'])):'—')?></strong><small>implantação concluída</small></article>
@@ -844,8 +865,8 @@ function adm_view_deploy_center(): void
       <summary><span>Diagnóstico avançado</span><small>Conexão, pré-flight manual e controles técnicos</small></summary>
       <div class="deploy-grid deploy-advanced-grid">
         <section class="panel">
-          <div class="panel-head"><div><span class="eyebrow">Conexão segura</span><h2>GitHub privado</h2></div><span class="pill <?=$cfg['enabled']?'on':'off'?>"><?=$cfg['enabled']?'Ativo':'Pendente'?></span></div>
-          <p class="muted">Use um token fine-grained com <strong>Contents: Read-only</strong>. Para a Video Factory via GitHub, habilite também <strong>Actions: Read and write</strong>. O token fica criptografado pelo Cotativa e nunca é gravado no repositório.</p>
+          <div class="panel-head"><div><span class="eyebrow">Conexão segura</span><h2>Origem GitHub</h2></div><span class="pill <?=$cfg['enabled']?'on':'off'?>"><?=$cfg['enabled']?'Ativo':'Pendente'?></span></div>
+          <p class="muted">Para <strong>Cotativa/cotativa-platform</strong> (origem pública), a leitura de releases não envia token. Para repositórios privados, mantenha um token fine-grained com <strong>Contents: Read-only</strong>, armazenado criptografado. A origem continua a mesma até você alterar e salvar esta configuração; a migração pública ainda depende de manifesto validado e homologação.</p>
           <form method="post" class="form-grid">
             <input type="hidden" name="csrf" value="<?=adm_e(adm_csrf())?>"><input type="hidden" name="action" value="save_deploy_github">
             <label><span>Repositório</span><input name="deploy_repo" value="<?=adm_e($cfg['repo'])?>" required></label>

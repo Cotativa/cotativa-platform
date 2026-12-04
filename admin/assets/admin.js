@@ -599,7 +599,7 @@
         markStage('check');
         if (buttonLabel) buttonLabel.textContent = 'CONECTANDO AO GITHUB...';
         if (title) title.textContent = 'Verificando release oficial';
-        if (detail) detail.textContent = 'Lendo o manifesto privado e fixando a versão + commit SHA antes de qualquer ação.';
+        if (detail) detail.textContent = 'Lendo o manifesto da origem configurada e fixando a versão + commit SHA antes de qualquer ação.';
         if (status) status.textContent = 'ETAPA 1/4 · GITHUB';
         const check = await postStep('check');
         markStage('check', 'done');
