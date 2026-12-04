@@ -57,6 +57,28 @@ A leitura do `app/bootstrap.php` identificou dependências explícitas de **runt
 
 A partir desta etapa, `templates/service.php` verifica se os WebP de `assets/img/heroes/` realmente estão instalados, usando o visual vetorial `service-hero-orbit` quando o arquivo falta. A troca é apenas visual e preserva imagens existentes no servidor.
 
+
+## Etapa 8 — Simulação de upgrade sem republicar 20 imagens hero
+
+É possível verificar se o **código-fonte disponível** pode compor um pacote de atualização de uma instalação existente, mesmo sem incorporar as 20 WebP privadas. Não é necessário declarar licença ou atribuir direitos falsos para executar a simulação:
+
+```bash
+python3 scripts/public_upgrade_rehearsal.py --assert
+```
+
+A simulação aceita como única exceção **imagens `site_hero` de `assets/img/heroes/`** que simultaneamente estejam ausentes do repositório, marcadas `pending_rights_review` e cobertas pelo fallback visual local verificado em `templates/service.php` e `app/service_hero_assets.php`. **Não permite republicar nenhuma dessas imagens, não altera o inventário, não suprime quaisquer outros erros de integridade, não cria `deploy/release.json` e não concede aprovação de produção.**
+
+Se um GLB, BIN, logo ou outro item obrigatório estiver ausente, ou se qualquer mídia pendente aparecer rastreada no Git público, a simulação falha. O relatório imprime `upgrade_only_candidate` separado de `production_release_ready: false`.
+
+Um segundo controle, `admin/app/deploy_runtime_preflight.php`, impede **validação e aplicação** pelo Deploy Center quando a origem selecionada for `Cotativa/cotativa-platform` e a instalação **não tiver**:
+- `config/app.php`, `config/database.php`, `storage/install.lock` e a entrada do Admin disponíveis;
+- extensão PHP ZIP e cURL, mais conexão com o banco em modo leitura;
+- serviços, artigos, casos, segmentos e categorias presentes nos respectivos arquivos locais ou nas tabelas do banco, conforme `content_source` definido na instalação.
+
+Esse pré-check usa apenas leitura (`SELECT`), não exporta payloads, senhas nem mensagens, e não afeta a origem privada existente. É necessário testá-lo na hospedagem de homologação, **sem disparar SMTP ou worker**.
+
+**Importante:** o gate estrito `scripts/migration_assets_guard.py --release-check` e o comando `scripts/public_release_preflight.py --mode write` continuam exigindo todas as mídias com direitos revisados. O upgrade-only é **um ensaio sem release**, não um desvio oculto das políticas de publicação.
+
 ## Verificações externas que permanecem obrigatórias
 
 1. Revisão humana de segredos, licenças e dependências: os scanners heurísticos não cobrem todas as formas de credencial nem certificam direitos.
