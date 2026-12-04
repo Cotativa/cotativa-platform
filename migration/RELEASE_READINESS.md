@@ -88,6 +88,16 @@ A pipeline pública passa a executar **dois testes complementares**:
 
 Esses testes aumentam a confiança no transporte e na manipulação de arquivos. **Ainda não substituem** o teste HTTP no HostGator (restrições de cURL/zip, rede, WAF, permissões, MySQL em homologação, sessão, locks e backup real), a revisão humana dos 20 WebP, nem a autorização para alterar o repositório de origem do Deploy Center.
 
+## Etapa 10 — Diagnóstico seguro da hospedagem antes da homologação
+
+Novo script CLI de **leitura** em `scripts/hostgator_readiness.php`: o usuário autorizado pode copiar **somente esse arquivo** para a pasta `scripts/` da instalação já existente na HostGator e executar `php scripts/hostgator_readiness.php` a partir da raiz. Um relatório JSON mostra apenas identificadores de requisitos (PHP >= 8.3, ZIP, cURL+TLS, PDO MySQL, arquivos de instalação e permissões aparentes dos diretórios), sem imprimir segredos, caminhos absolutos, conteúdo ou credenciais.
+
+O teste externo é **opcional e explicitamente opt-in**: `--network-sha=<commit imutável>` descarrega um ZIP público para o diretório temporário do PHP, confere prefixo e presença de dois caminhos do código e exclui o temporário. O script nunca entra em produção pelo Deploy Center, não invoca SQL, SMTP, cron ou worker.
+
+**Não é homologação:** o script não confirma PHP Web do domínio, conexão SQL real, banco de testes, nem permissões de escrita efetivas. `host_homologated` permanece `false` mesmo com `local_checks_passed=true`. O CI testa uma instância sintética e a saída HTTPS do runner GitHub; somente o operador da HostGator pode validar a hospedagem real.
+
+Procedimento completo e cuidados em `migration/HOSTGATOR_COMPATIBILITY.md`.
+
 ## Verificações externas que permanecem obrigatórias
 
 1. Revisão humana de segredos, licenças e dependências: os scanners heurísticos não cobrem todas as formas de credencial nem certificam direitos.
