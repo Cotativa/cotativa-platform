@@ -53,11 +53,14 @@ try{
 
     @unlink($root.'/config/mail.php');
     $missingMail=cotativa_qa_host_report($root,$caps);
-    host_expect(in_array('installed:config/mail.php',$missingMail['blocking'],true),
-        'Contact form mail configuration must not be assumed present');
+    host_expect($missingMail['checks']['optional:config/mail.php']['status']==='optional-absent'
+        && !in_array('installed:config/mail.php',$missingMail['blocking'],true),
+        'Absent host-only mail override must be informational with public fallback');
     $create('config/mail.php',"<?php return ['to'=>'SENSITIVE_FIXTURE_STRING'];");
 
     $okay=cotativa_qa_host_report($root,$caps);
+    host_expect($okay['checks']['optional:config/mail.php']['status']==='present',
+        'Host-owned mail config should remain visible as optional presence');
     host_expect($okay['local_checks_passed']===true
         && count($okay['blocking'])===0,
         'Configured temporary fixture should pass offline compatibility');
