@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Block production secrets and files
         run: python3 .github/scripts/secrets_sanity.py
+      - name: Verify media inventory and audited blob integrity
+        run: python3 scripts/migration_assets_guard.py
   php-lint-and-synthetic-contracts:
     needs: publication-safety
     name: PHP ${{ matrix.php }} · Syntax + offline fixtures
