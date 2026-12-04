@@ -47,7 +47,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: mbstring, iconv, curl, pdo_mysql
+          extensions: mbstring, iconv, curl, pdo_mysql, zip
           coverage: none
       - name: Lint all public PHP source
         shell: bash
@@ -60,6 +60,7 @@ jobs:
           php tests/prospector_outreach_audit_smoke.php
           php tests/prospector_screening_smoke.php
           php tests/deploy_public_source_smoke.php
+          php tests/deploy_public_archive_smoke.php
           php tests/deploy_incremental_smoke.php
           php tests/quick_deploy_finance_mail_smoke.php
   javascript-syntax:
