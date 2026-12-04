@@ -79,6 +79,15 @@ Esse pré-check usa apenas leitura (`SELECT`), não exporta payloads, senhas nem
 
 **Importante:** o gate estrito `scripts/migration_assets_guard.py --release-check` e o comando `scripts/public_release_preflight.py --mode write` continuam exigindo todas as mídias com direitos revisados. O upgrade-only é **um ensaio sem release**, não um desvio oculto das políticas de publicação.
 
+## Etapa 9 — Prova HTTP pública em CI e rollback real em sandbox
+
+A pipeline pública passa a executar **dois testes complementares**:
+
+1. **Download GitHub codeload de verdade:** o job `Public GitHub codeload · One pinned ZIP read-only` usa um checkout do SHA fixo e solicita um único ZIP público de `codeload.github.com`. Reusa `adm_deploy_public_archive_open()` e `adm_deploy_public_archive_file()` de produção; verifica bytes e SHA-1 Git + SHA-256 de quatro arquivos do checkout (PHP, asset WebP de marca e modelo GLB CC0), rejeita arquivo sensível, hash adulterado e outro commit, e confere destruição do ZIP temporário. **Não consulta banco, site ou API da hospedagem, não usa token privado e não cria manifesto.**
+2. **Escrita, backup e rollback reais sob `/tmp`:** `tests/deploy_public_backup_rollback_smoke.php` injeta um banco de testes **inteiramente em memória** e usa os métodos reais `adm_deploy_backup_one()`, `adm_deploy_apply_staged()` e `adm_deploy_rollback_run()`, sobre PHPs sintéticos em diretório temporário. Confirma cópia de snapshot anterior, aplicação atômica de arquivo alterado, remoção de arquivo novo no rollback e restauração após uma falha deliberada na segunda aplicação. Não abre conexão MySQL nem toca no host.
+
+Esses testes aumentam a confiança no transporte e na manipulação de arquivos. **Ainda não substituem** o teste HTTP no HostGator (restrições de cURL/zip, rede, WAF, permissões, MySQL em homologação, sessão, locks e backup real), a revisão humana dos 20 WebP, nem a autorização para alterar o repositório de origem do Deploy Center.
+
 ## Verificações externas que permanecem obrigatórias
 
 1. Revisão humana de segredos, licenças e dependências: os scanners heurísticos não cobrem todas as formas de credencial nem certificam direitos.
