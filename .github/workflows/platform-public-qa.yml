@@ -70,6 +70,7 @@ jobs:
           php tests/prospector_screening_smoke.php
           php tests/deploy_public_source_smoke.php
           php tests/deploy_public_archive_smoke.php
+          php tests/deploy_public_backup_rollback_smoke.php
           php tests/service_hero_fallback_smoke.php
           php tests/deploy_runtime_preflight_smoke.php
           php tests/deploy_incremental_smoke.php
@@ -89,3 +90,28 @@ jobs:
         run: |
           set -euo pipefail
           find admin/assets assets scripts video-engine -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -r -n1 node --check
+
+  public-zip-live-probe:
+    needs: publication-safety
+    name: Public GitHub codeload · One pinned ZIP read-only
+    runs-on: ubuntu-22.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # PR merges are synthetic: test the public head commit that exists on GitHub.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, iconv, curl, zip
+          coverage: none
+      - name: Download exactly one GitHub ZIP pinned by SHA and verify four files
+        env:
+          COTATIVA_LIVE_ZIP_QA: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(git rev-parse --verify HEAD)"
+          php tests/deploy_public_codeload_live_smoke.php "$sha"
