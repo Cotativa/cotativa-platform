@@ -20,6 +20,7 @@ REQUIRED_FALLBACK = (
     "app/runtime.php",
     "admin/app/deploy_runtime_preflight.php",
     "app/contact_mail_config.php",
+    "app/helpers.php",
 )
 # Root index.php has not been included in either source tree. An upgrade of
 # an existing installation may preserve its host-owned router, but a full
