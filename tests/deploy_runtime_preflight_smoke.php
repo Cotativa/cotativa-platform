@@ -44,10 +44,10 @@ try {
     ] as $path=>$value)$copy($path,$value);
 
     @unlink($root.'/config/mail.php');
-    $missingMail=adm_deploy_public_upgrade_readiness($public,$root,true,'database',$fakeDb);
-    expect_runtime(!$missingMail['ok']
-        && in_array('config/mail.php',$missingMail['missing'],true),
-        'Missing contact-mail configuration must block public upgrade');
+    $optionalMail=adm_deploy_public_upgrade_readiness($public,$root,true,'database',$fakeDb);
+    expect_runtime($optionalMail['ok']
+        && !in_array('config/mail.php',$optionalMail['missing'],true),
+        'Public contact adapter must eliminate hard dependency on a private mail file');
     $copy('config/mail.php',"<?php return ['to'=>'qa@example.invalid'];");
 
     @unlink($root.'/index.php');
