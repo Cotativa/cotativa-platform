@@ -66,6 +66,7 @@ jobs:
           php tests/prospector_screening_smoke.php
           php tests/deploy_public_source_smoke.php
           php tests/deploy_public_archive_smoke.php
+          php tests/service_hero_fallback_smoke.php
           php tests/deploy_incremental_smoke.php
           php tests/quick_deploy_finance_mail_smoke.php
   javascript-syntax:
