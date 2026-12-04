@@ -61,6 +61,11 @@ try{
     try{adm_deploy_plan_files(['files'=>[['path'=>'config/secrets.php','git_sha'=>'']]]);}
     catch(RuntimeException){$blocked=true;}
     expect_deploy($blocked,'Incremental preflight may not bypass deploy allowlist');
+    expect_deploy(adm_deploy_path_allowed('recibo.php'),
+        'Official receipt endpoint must be included in full platform releases');
+    expect_deploy(!adm_deploy_path_allowed('config/database.php')
+        && !adm_deploy_path_allowed('storage/deploy/backups/test.zip'),
+        'Sensitive configuration and deployment backups must remain excluded');
 
     $src=file_get_contents(dirname(__DIR__).'/admin/app/deploy_center.php');
     $api=file_get_contents(dirname(__DIR__).'/admin/api/deploy.php');

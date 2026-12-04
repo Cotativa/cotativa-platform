@@ -24,12 +24,17 @@ jobs:
         run: python3 .github/scripts/secrets_sanity.py
       - name: Verify media inventory and audited blob integrity
         run: python3 scripts/migration_assets_guard.py
-      - name: Block a premature production release
+      - name: Exercise synthetic, offline release creation and integrity checks
+        run: python3 scripts/test_public_release_preflight.py
+      - name: Audit full public release readiness without activating deploy
+        run: python3 scripts/public_release_preflight.py --mode audit
+      - name: Block incomplete, modified, or unapproved production releases
         shell: bash
         run: |
           set -euo pipefail
           if [[ -f deploy/release.json ]]; then
             python3 scripts/migration_assets_guard.py --release-check
+            python3 scripts/public_release_preflight.py --mode verify
           else
             echo "PUBLIC_RELEASE_NOT_PUBLISHED_YET"
           fi

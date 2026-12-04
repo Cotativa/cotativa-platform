@@ -94,3 +94,16 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Pendências obrigatórias:** terminar a revisão de direitos das 40 mídias, recuperar dependências aprovadas, gerar e auditar manifesto de release, executar teste de transporte HTTP real no ambiente de homologação com PHP zip e cURL e verificar rollback. A taxa e a disponibilidade de rede da hospedagem ainda precisam de teste.
 
 **Validação do PR #4:** segurança e integridade de mídias, sintaxe JavaScript, PHP 8.3 e PHP 8.5 com os testes offline concluídos com sucesso. O teste de download real pela hospedagem permanece pendente.
+
+
+## Etapa 5 — Auditoria de release e geração segura de manifesto (em revisão)
+
+- O antigo `deploy/release.json` privado é **incremental e incompleto para distribuição pública**. Não será copiado nem usado como snapshot completo.
+- Criado `scripts/public_release_preflight.py` com três modos: `audit` (apenas leitura, lista bloqueios), `write` (somente se tudo aprovado e commit limpo) e `verify` (compara manifesto contra commit Git imutável e hashes dos arquivos).
+- A lista do pacote deriva da allowlist real do Deploy Center, com exclusão de banco, configs, sessões, backups e scripts de CI. O arquivo `recibo.php` agora está incluído explicitamente nos caminhos de deploy permitidos.
+- O manifestador confere mídia ausente, hashes e declarações de revisão de direitos. As 20 imagens hero e 20 modelos 3D/BIN permanecem **bloqueados**, sem presunção de licença ou origem.
+- Novo teste sintético em repositório Git temporário cobre arquivo ausente, publicação bloqueada, registro de direitos, geração pinada, exclusão de segredo e adulteração de SHA. Testes são offline.
+- A segurança de CI **não permite** `deploy/release.json` ativo sem media gate e verificação completa do manifesto.
+- Documentação de checklist e próximos passos: `migration/RELEASE_READINESS.md`.
+
+**Nenhuma release pública foi criada nem publicada nesta etapa.** A homologação no servidor e aprovação da origem permanecem pendentes.
