@@ -15,12 +15,12 @@ Este comando somente **audita**. Ele não cria manifesto, não consulta o HostGa
 ## Arquivos de mídia ainda retidos
 
 - 17 logos, ícones e PNG/WebP Cotativa: já integrados no Git público, com SHA Git conferido.
-- 20 imagens WebP hero da página pública: origem/autorização de redistribuição ainda sem evidência registrada.
-- 18 modelos GLB e 2 arquivos BIN do Dot Office: origem, licença e eventuais restrições comerciais ainda pendentes.
+- 20 imagens WebP hero da página pública: origem/autorização de redistribuição ainda sem evidência registrada; são **as únicas 20 mídias restantes**.
+- 18 modelos GLB de móveis Kenney e 2 arquivos BIN Quaternius: **restaurados**, hashes idênticos às fontes públicas sob **CC0**. Provas em `migration/ASSET_PROVENANCE.md` e `migration/media-inventory.json`.
 
-**Aviso importante:** a análise interna `docs/game-reverse-engineering/DELEGATION_LICENSE_REVIEW.md` da fonte privada menciona ativos **CC BY-NC 4.0** de outro projeto, mas isso **não prova que os 20 arquivos Dot Office da Cotativa sejam os mesmos ativos**. Não reclassificar ou publicar até estabelecer procedência arquivo a arquivo. Para conteúdo com restrição não comercial, obter autorização ou substituir por assets de licença apropriada.
+**Proveniência específica confirmada:** os 20 binários Dot Office coincidem por hash e tamanho com os pacotes públicos CC0 de Kenney (18) e Quaternius (2). Uma análise interna separada cita ativos CC BY-NC 4.0 de outro projeto, mas os 20 arquivos aqui auditados foram comparados diretamente às fontes CC0 identificadas; não atribuir permissões comerciais a quaisquer outros arquivos sem revisão. Para conteúdo com restrição não comercial, obter autorização ou substituir por assets de licença apropriada.
 
-Somente após verificar a origem de cada arquivo, registrar no `migration/media-inventory.json` o estado `reviewed_and_approved` e `rights_evidence`, contendo `source`, `license_or_authorization`, `reviewed_by` e `reviewed_at`. Uma aprovação registrada é trilha de auditoria, **não certificação jurídica automática**.
+Para cada uma das **20 imagens hero ainda pendentes**, verificar a origem e registrar no `migration/media-inventory.json` o estado `reviewed_and_approved` e `rights_evidence` com `source`, `license_or_authorization`, `reviewed_by` e `reviewed_at`, somente após comprovar o direito de publicação. O mesmo registro já foi preenchido para os modelos CC0. Uma aprovação registrada é trilha de auditoria, **não certificação jurídica automática**.
 
 ## Gerador do manifesto público
 
