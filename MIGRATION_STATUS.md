@@ -64,3 +64,14 @@ Workflow público `Cotativa Platform — Public Source QA`:
 - A função de leitura GitHub atualmente exige token mesmo para um repositório público; adaptar para acesso público somente após testes da API e dos controles de publicação.
 - O parser de releases exige `schema: 1`, produto `cotativa-admin` e um `source_ref` de commit imutável. Gerar o novo `deploy/release.json` a partir do código auditado e de arquivos completos, **não** copiar o manifesto privado.
 - Preservar validação de arquivo, backup, staging, healthcheck, rollback, segurança de configuração e bloqueio de operações de e-mail durante os testes.
+
+## Etapa 3 — Compatibilidade do Deploy Center com GitHub público (em revisão)
+
+- **Opt-in de origem pública:** somente o repositório configurado exatamente como `Cotativa/cotativa-platform` usa API GitHub pública sem token. A origem privada atual continua a exigir token de leitura.
+- **Isolamento de credencial:** se houver token privado já salvo e o administrador escolher o repositório público, esse token **não é enviado** nas leituras do manifesto, arquivos ou árvore.
+- **Sem mudança automática de origem:** configuração persistida do Deploy Center permanece intacta até uma ação explícita do administrador no painel.
+- **CI de regressão ampliado:** entram `deploy_public_source_smoke.php`, `deploy_incremental_smoke.php` e `quick_deploy_finance_mail_smoke.php`; tudo offline, sem banco de produção ou envio de e-mail.
+- **Release de produção continua bloqueada:** enquanto faltar mídia ou revisão de direitos, nenhum `deploy/release.json` novo deve ser publicado. Se o arquivo for adicionado, o CI executará obrigatoriamente o gate `--release-check`.
+- **Validação pendente:** imagens hero e modelos Dot Office, sanitização de testes remanescentes, revisão completa de dependências e segredos, testes com banco fictício e homologação com rollback antes de selecionar a nova origem no Deploy Center.
+
+**IMPORTANTE:** leitura pública habilitada no código não significa deploy ativado, pacote instalável, publicação de uma release ou alteração no `cotativa.com/admin`.
