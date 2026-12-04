@@ -29,7 +29,7 @@ BLOCK_PREFIX = ("config/", "storage/", ".git/", ".github/", "vendor/", "node_mod
 BLOCK_NAME = {"secrets.php", "database.php", ".env", ".htaccess"}
 ESSENTIAL = {"index.php", "admin/index.php", "admin/api/deploy.php", "admin/app/deploy_center.php",
              "admin/app/deploy_public_archive.php", "admin/app/core.php",
-             "app/bootstrap.php", "cron/worker.php", "recibo.php"}
+             "app/bootstrap.php", "app/contact_mail_config.php", "cron/worker.php", "recibo.php"}
 
 
 def git(*args: str) -> bytes:
