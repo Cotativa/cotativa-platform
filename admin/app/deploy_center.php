@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/deploy_public_archive.php';
+require_once __DIR__.'/deploy_runtime_preflight.php';
 
 /**
  * Cotativa Deploy Center / Remote v1
@@ -631,6 +632,7 @@ function adm_deploy_validate_remote(?array $manifest=null): array
 {
     adm_deploy_rate_limit('validate',5);
     $manifest=$manifest??adm_deploy_remote_manifest(true);
+    adm_deploy_require_public_upgrade_ready(adm_deploy_config());
     $runId=adm_deploy_create_run('validate',$manifest);
     try{
         $staged=adm_deploy_stage_manifest($manifest,$runId);
@@ -746,6 +748,7 @@ function adm_deploy_execute(?array $manifest=null,bool $forceFull=false,?int $va
     $compare=version_compare((string)$manifest['version'],COTATIVA_ADMIN_VERSION);
     if($compare<0 || ($compare===0 && !$forceFull))
         throw new RuntimeException('Não há release mais nova para implantar. Use reinstalação completa apenas para a versão atual.');
+    adm_deploy_require_public_upgrade_ready(adm_deploy_config());
     $runId=adm_deploy_create_run('deploy',$manifest);
     adm_deploy_event($runId,'DEPLOY','info','Implantação iniciada',[
         'from'=>COTATIVA_ADMIN_VERSION,'to'=>$manifest['version'],'force_full'=>$forceFull]);
