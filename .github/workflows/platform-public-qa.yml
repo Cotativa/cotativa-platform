@@ -26,8 +26,12 @@ jobs:
         run: python3 scripts/migration_assets_guard.py
       - name: Exercise synthetic, offline release creation and integrity checks
         run: python3 scripts/test_public_release_preflight.py
+      - name: Exercise synthetic, offline upgrade-only source validation
+        run: python3 scripts/test_public_upgrade_rehearsal.py
       - name: Audit full public release readiness without activating deploy
         run: python3 scripts/public_release_preflight.py --mode audit
+      - name: Rehearse public upgrade with only unlicensed heroes omitted
+        run: python3 scripts/public_upgrade_rehearsal.py --assert
       - name: Block incomplete, modified, or unapproved production releases
         shell: bash
         run: |
@@ -67,6 +71,7 @@ jobs:
           php tests/deploy_public_source_smoke.php
           php tests/deploy_public_archive_smoke.php
           php tests/service_hero_fallback_smoke.php
+          php tests/deploy_runtime_preflight_smoke.php
           php tests/deploy_incremental_smoke.php
           php tests/quick_deploy_finance_mail_smoke.php
   javascript-syntax:
