@@ -151,9 +151,11 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Validação CI PR #8:** jobs de segurança, JS, PHP 8.3 e PHP 8.5 concluídos com sucesso. Pré-flight do commit testado: `installable_files=320`, `optional_omitted_heroes=20`, `other_blockers=0`, `upgrade_only_candidate=true`, `production_release_ready=false`. O código não gera ou publica `deploy/release.json`, e nenhuma mudança ocorreu na hospedagem.
 
 
-## Etapa 9 — Teste de ZIP HTTP público e rollback isolado (em revisão)
+## Etapa 9 — Teste de ZIP HTTP público e rollback isolado (integrada à main em 04/12/2026 via PR #9)
 
 - O CI executa **uma requisição real a `codeload.github.com`** para um ZIP do próprio commit fixo de QA, lendo arquivos com o mesmo parser seguro do Deploy Center, validando SHA Git e SHA-256, rejeitando alteração e verificando limpeza do ZIP. **Não acessa HostGator nem usa credenciais de produção.**
 - Um segundo teste executa as funções reais de staging manual, **backup, escrita atômica e rollback** sobre diretórios temporários, com banco simulado em memória, para arquivos alterados, arquivos novos e falha parcial induzida. **Não acessa MySQL, SMTP ou filas reais.**
 - Sem `deploy/release.json`, sem mudança na configuração do Deploy Center, sem publicação das 20 hero WebP e sem deploy.
 - Resultado de sucesso no CI demonstra transporte pela rede **do GitHub Actions**, não a conectividade ou as permissões da hospedagem; testes na HostGator ainda serão necessários.
+
+**CI do PR #9 validado:** cinco jobs verdes: segurança/publicação, PHP 8.3, PHP 8.5, JavaScript e probe HTTP de codeload. Download real de **um** ZIP público de aproximadamente 4,04 MB, 4 arquivos comparados por SHA Git e SHA-256, temporário excluído. Teste de escrita/rollback isolado: `PUBLIC_DEPLOY_BACKUP_ROLLBACK_SMOKE_OK applied=2 restored=2 partial=1`. Testes executados no runner GitHub, **não** na HostGator. Nenhum deploy de produção ou manifesto publicado.
