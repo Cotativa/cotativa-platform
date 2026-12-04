@@ -14,7 +14,7 @@ No primeiro snapshot: **371 arquivos rastreados** na branch pública (contra 522
 - Todo o histórico de commits e de logs de Actions do repositório privado.
 - 31 workflows privados anteriores, alguns com entradas/callbacks destinados à produção ou suítes dependentes de runners privados.
 - 41 arquivos Markdown internos, 20 testes não copiados por conter contatos fora dos domínios de exemplo, 4 marcadores de runtime, uma licença avulsa e o antigo manifesto de deploy.
-- **57 mídias binárias** (PNG, WebP, GLB e BIN) indisponíveis pelos métodos de leitura de arquivos binários da integração GitHub. O código foi preservado, mas algumas imagens/modelos não estão neste snapshot.
+- **40 mídias binárias ainda pendentes**: 20 imagens hero WebP e 20 modelos Dot Office (GLB/BIN), sujeitos a revisão de procedência e direitos. Os outros 17 arquivos de identidade visual Cotativa já foram recuperados com hash idêntico à origem.
 - O manifesto `deploy/release.json` legado (aponta para origem privada e não pode ser usado como pacote de produção do novo repositório).
 
 ## O que já foi testado
@@ -46,7 +46,7 @@ Workflow público `Cotativa Platform — Public Source QA`:
 - PR de migração: https://github.com/Cotativa/cotativa-platform/pull/1
 - Correção confirmada na Peneira privada: https://github.com/Cotativa/cotativa-admin/pull/347
 
-## Etapa 2 — Assets de marca e gate de publicação (branch em revisão)
+## Etapa 2 — Assets de marca e gate de publicação (integrada à main em 04/12/2026)
 
 - Recuperados **17 arquivos de identidade visual Cotativa** (PNG/WebP) da origem privada, preservando **hash Git blob e tamanho**.
 - Os **40 binários restantes** (20 imagens hero de páginas e 20 arquivos de modelos Dot Office) continuam ausentes, aguardando conferência de direitos e procedência.
@@ -56,3 +56,11 @@ Workflow público `Cotativa Platform — Public Source QA`:
 - Nenhum banco, credencial, workflow privado, serviço de e-mail, manifesto de deploy ou alteração de produção foi introduzido por esta etapa.
 
 **Nota:** a inclusão desses assets não equivale à homologação do pacote, à revisão completa de segredos ou à autorização de publicar conteúdo de terceiros.
+
+
+## Dependências técnicas observadas no Deploy Center atual
+
+- `admin/app/deploy_center.php` ainda usa um repositório legado como fallback de configuração. A origem pública deverá ser **explicitamente configurada** e homologada, sem troca silenciosa.
+- A função de leitura GitHub atualmente exige token mesmo para um repositório público; adaptar para acesso público somente após testes da API e dos controles de publicação.
+- O parser de releases exige `schema: 1`, produto `cotativa-admin` e um `source_ref` de commit imutável. Gerar o novo `deploy/release.json` a partir do código auditado e de arquivos completos, **não** copiar o manifesto privado.
+- Preservar validação de arquivo, backup, staging, healthcheck, rollback, segurança de configuração e bloqueio de operações de e-mail durante os testes.
