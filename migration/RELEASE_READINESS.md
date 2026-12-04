@@ -45,6 +45,18 @@ python3 scripts/public_release_preflight.py --mode verify
 
 A verificação também compara cada caminho e hash com a **árvore do commit referenciado**, não com uma branch mutável.
 
+## Dependências de instalação que não pertencem ao repositório público
+
+A leitura do `app/bootstrap.php` identificou dependências explícitas de **runtime privado**:
+
+- `config/app.php`: configurações operacionais. Este arquivo não está na árvore pública e **não deve** ser copiado automaticamente da produção para o GitHub.
+- `data/services.php`, `data/articles.php`, `data/cases.php`, `data/segments.json` e `data/categories.json`: conteúdo local de fallback, usado **somente quando** `runtime_content(...)` não retorna dados salvos. Estes arquivos não aparecem no snapshot público nem na origem privada rastreada.
+- Banco MySQL e estado persistido do painel: não podem ser reconstruídos com o pacote Git sozinho.
+
+**Conclusão:** o conteúdo Git público não permite afirmar uma **instalação limpa independente** do sistema. A migração do Deploy Center só pode ser homologada como **upgrade de instância já configurada**, mantendo dados e segredos existentes, até existir um procedimento de inicialização de conteúdo com dados sintéticos ou fontes autorizadas.
+
+A partir desta etapa, `templates/service.php` verifica se os WebP de `assets/img/heroes/` realmente estão instalados, usando o visual vetorial `service-hero-orbit` quando o arquivo falta. A troca é apenas visual e preserva imagens existentes no servidor.
+
 ## Verificações externas que permanecem obrigatórias
 
 1. Revisão humana de segredos, licenças e dependências: os scanners heurísticos não cobrem todas as formas de credencial nem certificam direitos.
