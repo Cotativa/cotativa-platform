@@ -46,6 +46,26 @@ O relatório de HostGator agora apresenta `optional:config/mail.php` com `presen
 
 Não copiar o `config/mail.php` real para GitHub sem inspeção de código e credenciais. Homologar separadamente destinatário efetivo, remetente e funcionamento do formulário com dados sintéticos antes de qualquer troca de origem.
 
+## Etapa 13 — Identificar a origem real do roteador do site
+
+A árvore `main` dos repositórios `Cotativa/cotativa-admin` e `Cotativa/cotativa-platform` **não contém `index.php` na raiz**, e nenhum commit associado diretamente a esse caminho foi encontrado nas consultas de histórico. A página pública `https://cotativa.com/`, `/contato/` e páginas de segmentos podem ser abertas, mas **HTTP não permite recuperar o PHP que processou essas rotas**. Reescrever esse arquivo sem inspecioná-lo poderia quebrar SEO, conteúdo dinâmico, segurança do formulário ou URL amigável.
+
+Existe agora um diagnóstico de origem **sem exportação de código**, em `scripts/router_source_inspection.php`. É um script público e independente, restrito a **CLI** (HTTP recebe 404); não executa nem inclui `index.php`, não chama MySQL, SMTP, rede, worker ou deploy e **não grava arquivos**. O script lê até 2 MiB de `index.php` e 256 KiB de `.htaccess` da instalação, verificando:
+- presença/legibilidade e SHA-256 do arquivo principal (útil para confrontar revisões sem expor seu conteúdo);
+- sintaxe PHP do roteador por análise de tokens **sem executá-lo**;
+- sinais estáticos de carregamento do bootstrap, renderização de templates, obtenção da URL, recebimento POST, CSRF e uso de segmentos/artigos/serviços;
+- presença e características básicas das diretivas Apache (`RewriteEngine`, `RewriteRule`, `DirectoryIndex`), **sem imprimir as regras**.
+
+**Como executar por SSH autorizado na raiz da Cotativa:** copiar somente o arquivo público para `scripts/router_source_inspection.php` e executar:
+
+```bash
+php scripts/router_source_inspection.php
+```
+
+O JSON de saída pode ser compartilhado para análise: contém apenas identificadores de verificações, flags e hashes. **Não cole o `index.php`, o `.htaccess`, senhas ou arquivos de configuração na conversa.** Um hash diferente não implica falha funcional; ele serve apenas para identificar a revisão presente. A marcação `php_parse: ok` não prova que as rotas funcionem; é preciso testar em homologação com um banco de teste e rotas selecionadas.
+
+**Decisão pendente:** depois de comparar o relatório e, se autorizado, inspecionar em ambiente privado o código real do roteador, criar uma **versão fonte auditada** para o GitHub público com cobertura de rotas. Não inventar ou substituir o `index.php` em produção sem essa etapa. A eventual configuração principal `.htaccess` precisa de revisão de segurança separada e pode conter regras específicas da hospedagem.
+
 ## O que exatamente o diagnóstico verifica
 
 | Item | Verificação | Limitação |
