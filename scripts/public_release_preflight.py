@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "deploy" / "release.json"
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
-VERSION = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 PATH = re.compile(r"^[A-Za-z0-9._/-]+$")
 FILE_EXT = {"php", "js", "css", "json", "svg", "webp", "png", "jpg", "jpeg", "ico", "txt", "xml"}
 MODEL_EXT = {"gltf", "glb", "bin"}
