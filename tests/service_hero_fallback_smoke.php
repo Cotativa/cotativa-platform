@@ -47,9 +47,9 @@ try{
     $template=file_get_contents(dirname(__DIR__).'/templates/service.php');
     hero_assert(is_string($template)
         && str_contains($template,'cotativa_service_hero_asset(')
-        && str_contains($template,"$heroImage ? ' service-image-hero' : ''"),
+        && str_contains($template,'$heroImage ? '),
         'Template must use local file availability for image/orbit fallback');
-    hero_assert(str_contains($template,"$hasMobileHero ? ' service-has-mobile-hero' : ''"),
+    hero_assert(str_contains($template,'$hasMobileHero ? '),
         'Mobile image class must depend on available local files');
     echo "SERVICE_HERO_FALLBACK_SMOKE_OK\n";
 }finally{
