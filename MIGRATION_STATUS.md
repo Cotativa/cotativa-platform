@@ -161,7 +161,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **CI do PR #9 validado:** cinco jobs verdes: segurança/publicação, PHP 8.3, PHP 8.5, JavaScript e probe HTTP de codeload. Download real de **um** ZIP público de aproximadamente 4,04 MB, 4 arquivos comparados por SHA Git e SHA-256, temporário excluído. Teste de escrita/rollback isolado: `PUBLIC_DEPLOY_BACKUP_ROLLBACK_SMOKE_OK applied=2 restored=2 partial=1`. Testes executados no runner GitHub, **não** na HostGator. Nenhum deploy de produção ou manifesto publicado.
 
 
-## Etapa 10 — Diagnóstico PHP/HostGator sem produção (em revisão)
+## Etapa 10 — Diagnóstico PHP/HostGator sem produção (integrada à main em 04/12/2026 via PR #10)
 
 - Criado `scripts/hostgator_readiness.php`, diagnóstico **CLI-only** para uma instalação **existente**. Requisições HTTP recebem 404. Verifica versão PHP CLI >= 8.3, ZIP, cURL+SSL, PDO MySQL, mbstring, JSON, OpenSSL; presença dos arquivos de configuração/lock (sem ler seus conteúdos); indicadores de gravabilidade de staging, backups e logs; e informa a existência de fallbacks de conteúdo, sem consulta de banco.
 - Output JSON contém somente chaves de requisitos/estado e mantém `host_homologated=false`; SQL, PHP Web-SAPI e quota do painel ficam **não testados**. Erros não exibem credenciais, valores de configuração ou caminhos absolutos.
@@ -169,3 +169,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Adicionados testes PHP de dados sintéticos e tentativa de vazamento de configuração. O job de rede do GitHub Actions também executará a função HTTPS do diagnóstico, mantendo a prova de download/validação de ZIP da etapa 9.
 - `migration/HOSTGATOR_COMPATIBILITY.md`: instruções para uso no plano HostGator com SSH autorizado, comparação PHP CLI/Web e limites do relatório.
 - Nenhum acesso realizado à HostGator, banco real, cron, worker, SMTP, produção ou origem privada do Deploy Center. **A release segue bloqueada** pelas 20 WebP hero sem prova de direitos, além da homologação pendente.
+
+**Validação CI PR #10:** cinco jobs aprovados (publicação/segredos, PHP 8.3 e PHP 8.5, JavaScript e ZIP HTTPS real). O teste de relatório com configuração sintética imprimiu `HOSTGATOR_READINESS_SMOKE_OK`; a rotina externa confirmou `HOSTGATOR_NETWORK_LIVE_QA_OK files=2 downloads=1`. No pré-flight, 37 mídias disponíveis e 20 WebP pendentes; `production_release_ready=false`. A HostGator real permanece não testada e nenhum arquivo foi instalado na produção.
