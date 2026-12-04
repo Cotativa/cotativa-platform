@@ -12,11 +12,21 @@ $page = [
     ],
 ];
 require __DIR__ . '/../includes/header.php';
-$heroImage = !empty($service['hero_image']) ? asset('img/heroes/' . $service['hero_image']) : null;
-$heroMobileImage = !empty($service['hero_image_mobile']) ? asset('img/heroes/' . $service['hero_image_mobile']) : $heroImage;
+require_once __DIR__ . '/../app/service_hero_assets.php';
+$desktopHeroFile = cotativa_service_hero_asset(
+    is_string($service['hero_image'] ?? null) ? $service['hero_image'] : null,
+    dirname(__DIR__)
+);
+$mobileHeroFile = cotativa_service_hero_asset(
+    is_string($service['hero_image_mobile'] ?? null) ? $service['hero_image_mobile'] : null,
+    dirname(__DIR__)
+);
+$heroImage = $desktopHeroFile !== null ? asset($desktopHeroFile) : null;
+$heroMobileImage = $mobileHeroFile !== null ? asset($mobileHeroFile) : $heroImage;
+$hasMobileHero = $heroImage !== null && $mobileHeroFile !== null;
 $heroStyle = $heroImage ? '--service-hero-image:url(\'' . e($heroImage) . '\');--service-hero-image-mobile:url(\'' . e((string)$heroMobileImage) . '\')' : '';
 ?>
-<section class="inner-hero section-dark service-premium-hero<?= $heroImage ? ' service-image-hero' : '' ?><?= !empty($service['hero_image_mobile']) ? ' service-has-mobile-hero' : '' ?>"<?= $heroImage ? ' style="' . $heroStyle . '"' : '' ?>>
+<section class="inner-hero section-dark service-premium-hero<?= $heroImage ? ' service-image-hero' : '' ?><?= $hasMobileHero ? ' service-has-mobile-hero' : '' ?>"<?= $heroImage ? ' style="' . $heroStyle . '"' : '' ?>>
     <div class="container service-hero-grid">
         <div class="service-hero-copy" data-reveal><span class="eyebrow"><?= e($service['eyebrow']) ?></span><h1><?= e($service['title']) ?></h1><p class="hero-lead"><?= e($service['description']) ?></p><div class="hero-actions"><a class="btn btn-primary btn-lg" href="<?= e(whatsapp_url(whatsapp_interest_message($service['name'], $service['whatsapp_goal'] ?? null))) ?>" target="_blank" rel="noopener noreferrer"><?= icon('whatsapp','btn-icon') ?> Quero falar sobre <?= e($service['name']) ?></a><a class="btn btn-outline btn-lg" href="#como-funciona">Como funciona <?= icon('arrow','btn-icon') ?></a></div></div>
         <?php if ($heroImage): ?>
