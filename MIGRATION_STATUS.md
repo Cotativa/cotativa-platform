@@ -82,7 +82,7 @@ O fluxo incremental atual usa a API de conteúdos do GitHub para baixar arquivos
 
 A validação do CI cobre sintaxe, segurança de publicação e contratos offline, mas **não substitui** teste em hospedagem com banco fictício, dependências, cron, SMTP/IMAP em modo bloqueado, staging, integridade dos arquivos e rollback.
 
-## Etapa 4 — Transporte ZIP imutável para GitHub público (em revisão)
+## Etapa 4 — Transporte ZIP imutável para GitHub público (integrada à main em 04/12/2026 via PR #4)
 
 - O fluxo público opt-in passa a utilizar **um único snapshot ZIP do commit `source_ref`** via `codeload.github.com` durante o staging, evitando uma requisição GitHub por arquivo alterado. Não altera o mecanismo autenticado do repositório privado.
 - O ZIP **não é extraído diretamente**: cada arquivo é lido por caminho permitido, com limite de tamanho, hash Git obrigatório e SHA-256 quando definido no manifesto. A rotina de staging preserva lint PHP, reaproveitamento do staging validado, backup, escrita atômica e rollback.
@@ -92,3 +92,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - **Nenhuma release nova foi publicada**, a origem do Deploy Center não foi trocada e não houve deploy, execução de worker ou envio de e-mail.
 
 **Pendências obrigatórias:** terminar a revisão de direitos das 40 mídias, recuperar dependências aprovadas, gerar e auditar manifesto de release, executar teste de transporte HTTP real no ambiente de homologação com PHP zip e cURL e verificar rollback. A taxa e a disponibilidade de rede da hospedagem ainda precisam de teste.
+
+**Validação do PR #4:** segurança e integridade de mídias, sintaxe JavaScript, PHP 8.3 e PHP 8.5 com os testes offline concluídos com sucesso. O teste de download real pela hospedagem permanece pendente.
