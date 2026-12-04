@@ -30,6 +30,14 @@ php scripts/hostgator_readiness.php --network-sha=<SHA_PUBLICO_DE_40_CARACTERES>
 
 O segundo comando baixa um ZIP público para a pasta temporária do PHP e o remove no final; não grava dentro da instalação Cotativa. É importante conferir a cota disponível e o suporte ao diretório temporário do plano. Se `network:codeload` falhar, **não** fazer deploy para tentar consertar.
 
+## Requisitos adicionais detectados na Etapa 11
+
+O front controller `index.php` da raiz **não está versionado** nas árvores atuais dos repositórios público e privado, e deve existir na instalação HostGator antes de qualquer upgrade público. A versão que está na hospedagem ainda não foi analisada, portanto não assumir compatibilidade do roteamento.
+
+O formulário de contato chama `send_contact_email()`, que exige `config/mail.php`. Esse arquivo deve continuar local e **nunca ser enviado à conversa ou ao repositório**, pois pode conter destinatários e dados de envio. O diagnóstico exibe apenas `installed:index.php` e `installed:config/mail.php` como `ok` ou `blocked`. Não lê o conteúdo de nenhum dos dois.
+
+**Uma checagem de existência não comprova comportamento.** Homologar rotas do site e o formulário com destino de testes, sem enviar e-mails reais, somente após aprovar o ambiente isolado.
+
 ## O que exatamente o diagnóstico verifica
 
 | Item | Verificação | Limitação |
