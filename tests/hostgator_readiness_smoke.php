@@ -38,10 +38,24 @@ try{
     foreach([
         'config/app.php'=>"<?php return ['fake'=>'SENSITIVE_FIXTURE_STRING'];",
         'config/database.php'=>"<?php return ['password'=>'SENSITIVE_FIXTURE_STRING'];",
+        'config/mail.php'=>"<?php return ['to'=>'SENSITIVE_FIXTURE_STRING'];",
         'storage/install.lock'=>'fake-install',
+        'index.php'=>'<?php /* synthetic root router */',
         'admin/index.php'=>'<?php /* synthetic admin */',
         'admin/app/deploy_center.php'=>'<?php /* synthetic deployment */',
     ] as $path=>$contents)$create($path,$contents);
+
+    @unlink($root.'/index.php');
+    $missingRouter=cotativa_qa_host_report($root,$caps);
+    host_expect(in_array('installed:index.php',$missingRouter['blocking'],true),
+        'Public web root router must be included as a host-only prerequisite');
+    $create('index.php','<?php /* synthetic root router */');
+
+    @unlink($root.'/config/mail.php');
+    $missingMail=cotativa_qa_host_report($root,$caps);
+    host_expect(in_array('installed:config/mail.php',$missingMail['blocking'],true),
+        'Contact form mail configuration must not be assumed present');
+    $create('config/mail.php',"<?php return ['to'=>'SENSITIVE_FIXTURE_STRING'];");
 
     $okay=cotativa_qa_host_report($root,$caps);
     host_expect($okay['local_checks_passed']===true
