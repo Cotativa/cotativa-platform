@@ -171,3 +171,15 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Nenhum acesso realizado à HostGator, banco real, cron, worker, SMTP, produção ou origem privada do Deploy Center. **A release segue bloqueada** pelas 20 WebP hero sem prova de direitos, além da homologação pendente.
 
 **Validação CI PR #10:** cinco jobs aprovados (publicação/segredos, PHP 8.3 e PHP 8.5, JavaScript e ZIP HTTPS real). O teste de relatório com configuração sintética imprimiu `HOSTGATOR_READINESS_SMOKE_OK`; a rotina externa confirmou `HOSTGATOR_NETWORK_LIVE_QA_OK files=2 downloads=1`. No pré-flight, 37 mídias disponíveis e 20 WebP pendentes; `production_release_ready=false`. A HostGator real permanece não testada e nenhum arquivo foi instalado na produção.
+
+
+## Etapa 11 — Auditoria das dependências locais e entrada do site (em revisão)
+
+- **Descoberta importante:** `index.php` da raiz está ausente das árvores Git atuais de `Cotativa/cotativa-platform` e `Cotativa/cotativa-admin`. Isso não comprova ausência na hospedagem, mas impede tratar a árvore pública como **release completa** do site. O gate estrito agora requer `index.php` no commit público.
+- **Dependência funcional:** `app/helpers.php::send_contact_email()` faz `require config/mail.php`, que não é distribuído. Esse arquivo deve permanecer privado e presente na HostGator para não quebrar o formulário de contato.
+- A validação de upgrade público do Deploy Center agora exige a presença e legibilidade de `index.php` e `config/mail.php` locais, sem copiar, ler conteúdo ou publicar nenhuma dessas configurações. A origem privada não foi alterada.
+- O diagnóstico HostGator CLI adiciona ambos ao relatório seguro, com testes sintéticos que bloqueiam quando faltam.
+- O ensaio público de upgrade permite classificar `index.php` como **dependência local de instância existente** somente se o pré-flight realmente o exigir. Essa classificação mantém `host_verified=false` e `production_release_ready=false`, sem criar uma release.
+- Novo script `scripts/runtime_dependency_audit.py` audita os includes diretos/literais de PHP rastreados no Git e destaca dependências ausentes ou que não podem ser instaladas. Includes dinâmicos não são cobertos e permanecem sujeitos a homologação.
+
+**Nenhuma validação na HostGator ocorreu nesta etapa.** As 20 imagens hero seguem ausentes do público e com direitos pendentes; `deploy/release.json` permanece inexistente.
