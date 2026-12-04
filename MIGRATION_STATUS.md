@@ -122,7 +122,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Validação CI do PR #6:** segurança/publicação, inventário SHA, PHP 8.3, PHP 8.5 e JS concluídos com sucesso. Diagnóstico pós-recuperação: **57 arquivos de mídia esperados, 37 presentes, 20 ausentes e 0 erros de integridade**. Pré-flight de release: 318 caminhos instaláveis, 20 mídias ausentes e 20 aprovações pendentes, release bloqueada conforme política.
 
 
-## Etapa 7 — Auditoria dos WebP e fallback visual seguro (em revisão)
+## Etapa 7 — Auditoria dos WebP e fallback visual seguro (integrada à main em 04/12/2026 via PR #7)
 
 - Reabertos **os 20 WebP originais** do repositório privado para inspeção de contêiner: **20/20 RIFF WEBP + chunk único VP8; sem metadados EXIF, XMP, ICCP ou C2PA**. Os arquivos contêm pixels, mas não prova documental de autoria, licença ou cessão.
 - **Imagens hero continuam retidas:** baseline de setembro/2026 e ausência de metadados não autorizam publicar ou redistribuir os 20 arquivos. Nenhuma mudança no inventário de status de direitos.
@@ -132,3 +132,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Documentação detalhada: `migration/ASSET_PROVENANCE.md` e `migration/RELEASE_READINESS.md`.
 
 **Sem manifesto novo, troca de origem, envio de e-mail, migração de banco ou deploy de produção.** Os bloqueios de publicação das 20 imagens hero permanecem ativos.
+
+**Validação CI do PR #7:** publicação/segredos, verificação das mídias, teste sintético de manifesto, PHP 8.3 e 8.5 (incluindo fallback WebP) e sintaxe JavaScript concluídos com sucesso. Pré-flight no PR: 319 arquivos instaláveis, 37 mídias presentes, 20 WebP ausentes e direitos pendentes. Nenhuma release foi publicada.
