@@ -114,6 +114,20 @@ O relatório de upgrade separa uma exceção **somente para o `index.php` que j�
 
 **Próxima validação necessária:** conferir `index.php` e a configuração mail **sem copiar credenciais** para repositórios públicos; planejar como versionar um front controller próprio revisado, compatível com as rotas atuais, em revisão de código separada. Isso deverá ser feito antes de permitir release completa.
 
+## Etapa 12 — Código de e-mail público, configuração local opcional
+
+**Atualização da conclusão da Etapa 11:** o arquivo real `config/mail.php` não aparece em nenhum commit das origens Git consultadas. A hipótese de que ele apenas consulta o banco é plausível, mas **não foi possível auditar seu conteúdo na HostGator**. Não copiar nem recriar esse arquivo atribuindo a ele uma implementação não verificada.
+
+Em vez disso, `app/contact_mail_config.php` publica uma implementação neutra e reutilizável que:
+- mantém a prioridade absoluta do arquivo **já existente** `config/mail.php` (quando presente, o PHP original é executado e fornece `to`/`from`, inclusive se consultar o banco);
+- quando ausente, utiliza o `email` do site, que `app/bootstrap.php` já recebe de `runtime_setting('site_email', ...)`, e o remetente `site@` + domínio configurado, **sem senha, SMTP, credenciais ou endpoints privados novos**;
+- não altera o método de envio `mail()` já usado em `send_contact_email()`; não dispara mensagens durante os testes;
+- é parte do **código distribuível público**, enquanto configurações de SMTP, destinatários privados, senhas e tokens permanecem na instalação/banco.
+
+Com o fallback agora incluído e testado no código público, o pré-flight de upgrade e o diagnóstico CLI da HostGator **não exigem mais** `config/mail.php`. Sua presença passa a ser **informativa/opcional**; se estiver presente, continua intocado. A auditoria de dependências passa a **bloquear regressões** que tentem reintroduzir um `require` obrigatório direto para `config/mail.php`.
+
+Limitação: a prioridade do arquivo local está garantida por contrato de código e testes sintéticos, **não pela inspeção da implementação real**. Ainda é obrigatório homologar o formulário com uma caixa de teste, sem enviar e-mails para clientes, e verificar o endereço efetivamente escolhido pela configuração do ambiente. O `index.php` principal segue não versionado e deve ser validado separadamente.
+
 ## Verificações externas que permanecem obrigatórias
 
 1. Revisão humana de segredos, licenças e dependências: os scanners heurísticos não cobrem todas as formas de credencial nem certificam direitos.
