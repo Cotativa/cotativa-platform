@@ -57,6 +57,16 @@ def main():
         seen.add(path)
         if kind not in KINDS or status not in EXPECTED_STATUS:
             errors.append(f"{path}: invalid classification or review status")
+        if status == "migrated_brand" and kind != "cotativa_brand":
+            errors.append(f"{path}: brand-only authorization cannot apply to third-party media")
+        if status == "reviewed_and_approved":
+            proof = entry.get("rights_evidence")
+            fields = ("source", "license_or_authorization", "reviewed_by", "reviewed_at")
+            if not isinstance(proof, dict) or any(
+                not isinstance(proof.get(key), str) or len(proof[key].strip()) < 3
+                for key in fields
+            ):
+                errors.append(f"{path}: published media lacks verifiable rights-review fields")
         if not re.fullmatch(r"[0-9a-f]{40}", sha) or not isinstance(expected_size, int) or expected_size < 0:
             errors.append(f"{path}: invalid blob hash or size")
             continue
