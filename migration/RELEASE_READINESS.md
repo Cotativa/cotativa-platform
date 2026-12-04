@@ -1,0 +1,56 @@
+# Cotativa Platform — Checklist de publicação do One-Click (Etapa 5)
+
+**Status:** preparação técnica, **não autorizado para deploy**. O repositório público é código para QA; a produção continua usando sua origem/configuração existente.
+
+## O que já pode ser calculado sem conexão à produção
+
+O comando abaixo examina a árvore do commit Git atual, lista os arquivos instaláveis aceitos pelo mesmo conjunto de regras do `admin/app/deploy_center.php` e verifica o inventário de mídias:
+
+```bash
+python3 scripts/public_release_preflight.py --mode audit
+```
+
+Este comando somente **audita**. Ele não cria manifesto, não consulta o HostGator, não executa migrations e não altera e-mails/filas. Enquanto houver pendências, mostra `ready: false` e lista parte dos bloqueios (com total exato).
+
+## Arquivos de mídia ainda retidos
+
+- 17 logos, ícones e PNG/WebP Cotativa: já integrados no Git público, com SHA Git conferido.
+- 20 imagens WebP hero da página pública: origem/autorização de redistribuição ainda sem evidência registrada.
+- 18 modelos GLB e 2 arquivos BIN do Dot Office: origem, licença e eventuais restrições comerciais ainda pendentes.
+
+**Aviso importante:** a análise interna `docs/game-reverse-engineering/DELEGATION_LICENSE_REVIEW.md` da fonte privada menciona ativos **CC BY-NC 4.0** de outro projeto, mas isso **não prova que os 20 arquivos Dot Office da Cotativa sejam os mesmos ativos**. Não reclassificar ou publicar até estabelecer procedência arquivo a arquivo. Para conteúdo com restrição não comercial, obter autorização ou substituir por assets de licença apropriada.
+
+Somente após verificar a origem de cada arquivo, registrar no `migration/media-inventory.json` o estado `reviewed_and_approved` e `rights_evidence`, contendo `source`, `license_or_authorization`, `reviewed_by` e `reviewed_at`. Uma aprovação registrada é trilha de auditoria, **não certificação jurídica automática**.
+
+## Gerador do manifesto público
+
+```bash
+# Apenas depois de concluir a revisão e os testes:
+python3 scripts/public_release_preflight.py --mode write \
+  --version VERSAO_NOVA --min-version VERSAO_MINIMA
+```
+
+O comando deve ser executado **em um checkout limpo de um commit Git completo**, com as mídias presentes e aprovadas. Ele cria `deploy/release.json` apenas se todos os requisitos estiverem atendidos, contendo:
+- `schema: 1`, `product: cotativa-admin`, versão e versão mínima;
+- `source_ref` de **commit imutável** do repositório público;
+- a **lista completa** de arquivos permitidos, com SHA Git e SHA-256 por arquivo;
+- nenhuma configuração real, histórico privado, sessão, banco, backup ou token.
+
+Após commitar o manifesto, a pipeline executa:
+
+```bash
+python3 scripts/migration_assets_guard.py --release-check
+python3 scripts/public_release_preflight.py --mode verify
+```
+
+A verificação também compara cada caminho e hash com a **árvore do commit referenciado**, não com uma branch mutável.
+
+## Verificações externas que permanecem obrigatórias
+
+1. Revisão humana de segredos, licenças e dependências: os scanners heurísticos não cobrem todas as formas de credencial nem certificam direitos.
+2. Conferir bibliotecas opcionais de Composer e os motores de vídeo que dependem de Node (não copiar `node_modules` ou bancos para o pacote).
+3. Homologar PHP 8.3/8.5 e extensão ZipArchive/cURL **na hospedagem**, com banco de testes e sem disparos SMTP.
+4. Simular descarga de ZIP pelo codeload, staging, healthcheck, verificações de versão, lock, backups e rollback sob falhas.
+5. Confirmar explicitamente a mudança da origem do Deploy Center e somente então habilitar a release.
+
+**Critério:** nenhum `deploy/release.json` público será incluído enquanto qualquer mídia ou aprovação estiver pendente. O operador nunca deve trocar a configuração de produção só porque o código passou no CI.
