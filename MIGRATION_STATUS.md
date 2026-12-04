@@ -81,3 +81,14 @@ Workflow público `Cotativa Platform — Public Source QA`:
 O fluxo incremental atual usa a API de conteúdos do GitHub para baixar arquivos individualmente. Leituras públicas sem token têm limite de requisições; portanto **não se deve considerar o One-Click instalável para um pacote grande** sem testar as cotas e preparar uma alternativa segura de download em lote (arquivo de release pinado e validado) ou uma credencial de leitura dedicada, sem aproveitar silenciosamente o token privado.
 
 A validação do CI cobre sintaxe, segurança de publicação e contratos offline, mas **não substitui** teste em hospedagem com banco fictício, dependências, cron, SMTP/IMAP em modo bloqueado, staging, integridade dos arquivos e rollback.
+
+## Etapa 4 — Transporte ZIP imutável para GitHub público (em revisão)
+
+- O fluxo público opt-in passa a utilizar **um único snapshot ZIP do commit `source_ref`** via `codeload.github.com` durante o staging, evitando uma requisição GitHub por arquivo alterado. Não altera o mecanismo autenticado do repositório privado.
+- O ZIP **não é extraído diretamente**: cada arquivo é lido por caminho permitido, com limite de tamanho, hash Git obrigatório e SHA-256 quando definido no manifesto. A rotina de staging preserva lint PHP, reaproveitamento do staging validado, backup, escrita atômica e rollback.
+- Sem extensão `zip`/cURL, arquivo ausente, fonte divergente, ZIP inválido, hash divergente ou download excessivo, o fluxo **falha fechado**. Há limite de 64 MiB para o ZIP e de 24 MiB por entrada.
+- Teste offline `tests/deploy_public_archive_smoke.php` simula ZIP, rejeição de caminho proibido, hash divergente, commit diferente e ausência de arquivo; executado sob PHP 8.3 e 8.5 no CI.
+- `.gitignore` e verificação de publicação bloqueiam o caminho `storage/deploy/` usado para staging e backups temporários.
+- **Nenhuma release nova foi publicada**, a origem do Deploy Center não foi trocada e não houve deploy, execução de worker ou envio de e-mail.
+
+**Pendências obrigatórias:** terminar a revisão de direitos das 40 mídias, recuperar dependências aprovadas, gerar e auditar manifesto de release, executar teste de transporte HTTP real no ambiente de homologação com PHP zip e cURL e verificar rollback. A taxa e a disponibilidade de rede da hospedagem ainda precisam de teste.
