@@ -173,7 +173,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Validação CI PR #10:** cinco jobs aprovados (publicação/segredos, PHP 8.3 e PHP 8.5, JavaScript e ZIP HTTPS real). O teste de relatório com configuração sintética imprimiu `HOSTGATOR_READINESS_SMOKE_OK`; a rotina externa confirmou `HOSTGATOR_NETWORK_LIVE_QA_OK files=2 downloads=1`. No pré-flight, 37 mídias disponíveis e 20 WebP pendentes; `production_release_ready=false`. A HostGator real permanece não testada e nenhum arquivo foi instalado na produção.
 
 
-## Etapa 11 — Auditoria das dependências locais e entrada do site (em revisão)
+## Etapa 11 — Auditoria das dependências locais e entrada do site (integrada à main em 04/12/2026 via PR #11)
 
 - **Descoberta importante:** `index.php` da raiz está ausente das árvores Git atuais de `Cotativa/cotativa-platform` e `Cotativa/cotativa-admin`. Isso não comprova ausência na hospedagem, mas impede tratar a árvore pública como **release completa** do site. O gate estrito agora requer `index.php` no commit público.
 - **Dependência funcional:** `app/helpers.php::send_contact_email()` faz `require config/mail.php`, que não é distribuído. Esse arquivo deve permanecer privado e presente na HostGator para não quebrar o formulário de contato.
@@ -183,3 +183,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Novo script `scripts/runtime_dependency_audit.py` audita os includes diretos/literais de PHP rastreados no Git e destaca dependências ausentes ou que não podem ser instaladas. Includes dinâmicos não são cobertos e permanecem sujeitos a homologação.
 
 **Nenhuma validação na HostGator ocorreu nesta etapa.** As 20 imagens hero seguem ausentes do público e com direitos pendentes; `deploy/release.json` permanece inexistente.
+
+**Validação CI PR #11:** cinco jobs aprovados (publicação/segredos, PHP 8.3, PHP 8.5, JavaScript e ZIP HTTPS). Auditoria direta PHP: `static_literal_require_edges=231`, `present_in_release=226`, `host_only=5`, `missing_unclassified=0`, `root_index_tracked=false`. O `index.php` principal permanece uma **dependência separada não versionada**, verificada apenas na hospedagem real, ainda não testada. O audit estrito totaliza **41 bloqueios** (20 mídias ausentes, 20 direitos pendentes e 1 front controller não versionado); o ensaio de upgrade existente registra `host_verified=false`. Nenhuma release ou implantação publicada.
