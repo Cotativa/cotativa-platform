@@ -1,0 +1,2 @@
+# cotativa-platform
+Plataforma Cotativa
