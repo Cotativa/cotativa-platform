@@ -8,12 +8,12 @@ import runtime_dependency_audit as audit
 p = "admin/app/demo.php"
 code = '''<?php
 require __DIR__.'/lib.php';
-require_once __DIR__ . '/../../config/mail.php';
+require_once __DIR__ . '/../../config/app.php';
 include __DIR__ . '/missing.php';
 '''
 refs = audit.extract_direct_requires(p, code)
 assert refs == {
-    "admin/app/lib.php", "config/mail.php", "admin/app/missing.php"
+    "admin/app/lib.php", "config/app.php", "admin/app/missing.php"
 }, refs
 
 fake = {
@@ -29,13 +29,19 @@ contents = {
 report, errors = audit.audit_tree(fake, lambda sha: contents[sha])
 assert len(errors) == 1 and "MISSING_DEPENDENCY" in errors[0], errors
 assert report["root_index_tracked"] is True
-assert report["host_only_dependencies"] == ["config/mail.php"]
+assert report["host_only_dependencies"] == ["config/app.php"]
 assert report["classified"]["present_in_release"] == 1
 
 fake["admin/app/missing.php"] = ("100644", "missing")
 contents["missing"] = b"<?php"
 report, errors = audit.audit_tree(fake, lambda sha: contents[sha])
 assert not errors and report["blockers"] == 0, errors
+
+# Reintroducing an unconditional mail override breaks upgrade portability.
+contents["demo"] = (code + "\nrequire __DIR__ . '/../../config/mail.php';\n").encode()
+report, errors = audit.audit_tree(fake, lambda sha: contents[sha])
+assert any("config/mail.php" in entry for entry in errors), errors
+contents["demo"] = code.encode()
 
 del fake["index.php"]
 report, errors = audit.audit_tree(fake, lambda sha: contents[sha])
