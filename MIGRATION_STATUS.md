@@ -136,7 +136,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Validação CI do PR #7:** publicação/segredos, verificação das mídias, teste sintético de manifesto, PHP 8.3 e 8.5 (incluindo fallback WebP) e sintaxe JavaScript concluídos com sucesso. Pré-flight no PR: 319 arquivos instaláveis, 37 mídias presentes, 20 WebP ausentes e direitos pendentes. Nenhuma release foi publicada.
 
 
-## Etapa 8 — Ensaio de upgrade sem republicar mídias privadas (em revisão)
+## Etapa 8 — Ensaio de upgrade sem republicar mídias privadas (integrada à main em 04/12/2026 via PR #8)
 
 - **Simulação offline `scripts/public_upgrade_rehearsal.py --assert`:** verifica o commit público e permite **omitir somente** imagens `assets/img/heroes/` ausentes, explicitamente `pending_rights_review`, já cobertas pelo fallback visual da Etapa 7. Não republica imagens, não altera direitos, não gera manifesto de release e não aprova produção.
 - Demais mídias faltantes, mídia pendente publicada, configuração privada acidental, falta de fallback ou integridade inválida **bloqueiam** a simulação.
@@ -147,3 +147,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - A configuração atual do cotativa.com/admin não foi alterada.
 
 **Pendências reais:** decidir a autoria/licença ou substituição das 20 imagens hero; testar transporte ZIP no ambiente de homologação; conferir runtime da instalação atual, diffs, backup, rollback, qualidade e permissões; liberar manifesto somente após autorização e verificações.
+
+**Validação CI PR #8:** jobs de segurança, JS, PHP 8.3 e PHP 8.5 concluídos com sucesso. Pré-flight do commit testado: `installable_files=320`, `optional_omitted_heroes=20`, `other_blockers=0`, `upgrade_only_candidate=true`, `production_release_ready=false`. O código não gera ou publica `deploy/release.json`, e nenhuma mudança ocorreu na hospedagem.
