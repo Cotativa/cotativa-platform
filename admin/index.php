@@ -1155,12 +1155,21 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
             $token=trim((string)($_POST['deploy_token']??''));
             if(!preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#',$repo)) throw new RuntimeException('Repositório GitHub inválido.');
             if($branch==='' || strlen($branch)>190) throw new RuntimeException('Branch inválida.');
+            $publicSource=strcasecmp($repo,'Cotativa/cotativa-platform')===0;
+            if(!$publicSource && !empty($_POST['deploy_enabled']) && $token===''){
+                $previous=adm_integration('deploy_github');
+                if((string)($previous['secret']??'')===''){
+                    throw new RuntimeException('Repositório privado requer token GitHub com Contents: Read-only.');
+                }
+            }
             adm_save_integration('deploy_github','Cotativa Deploy GitHub',!empty($_POST['deploy_enabled']),[
                 'repo'=>$repo,'branch'=>$branch,'manifest_path'=>'deploy/release.json'
             ],$token!==''?$token:null);
             adm_set_setting('deploy_remote_enabled',!empty($_POST['deploy_enabled']),'bool');
             adm_audit('deploy_github_saved','deploy','github',['repo'=>$repo,'branch'=>$branch,'enabled'=>!empty($_POST['deploy_enabled'])]);
-            adm_flash('success','Conexão do Deploy Center salva. O token permanece criptografado no servidor.');
+            adm_flash('success',$publicSource
+                ? 'Origem pública salva. Nenhum token será enviado ao GitHub público. O One-Click exige release validada antes de implantar.'
+                : 'Conexão privada salva. O token permanece protegido no servidor.');
             header('Location: '.adm_url('deploy-center')); exit;
         }
         if($action==='deploy_check_remote'){
