@@ -64,7 +64,7 @@ def audit_upgrade() -> tuple[dict, list[str]]:
         "config/app.php", "config/database.php", "config/secrets.php",
         "storage/install.lock", "data/services.php",
     ):
-        if path in eligible:
+        if path in tree:
             blockers.append("Private runtime file unexpectedly included: " + path)
     status = {
         "source_ref": sha,
