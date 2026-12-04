@@ -70,7 +70,11 @@ function adm_prospector_screening_assess(string $segment,array $company): array
     // Hold explicit heating/HVAC mismatches before any paid mailbox validation.
     $nicheGate=adm_prospector_niche_send_gate($segment,$company);
     if(empty($nicheGate['allowed'])){
-        return ['status'=>'review','score'=>0,
+        // A confirmed off-topic company is rejected; ambiguous evidence
+        // remains in review. Neither state authorizes mailbox checks or SMTP.
+        $relevance=adm_prospector_niche_relevance_assess($segment,$company);
+        $offTopic=($relevance['status']??'')==='off_topic';
+        return ['status'=>$offTopic?'rejected':'review','score'=>0,
             'reason'=>(string)($nicheGate['detail']??'Nicho não confirmado.'),
             'evidence'=>[(string)($nicheGate['reason']??'niche_review_required')]];
     }
