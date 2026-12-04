@@ -73,7 +73,7 @@ function adm_deploy_path_allowed(string $path): bool
 
     $allowedPrefixes=['admin/','app/','cron/','includes/','templates/','assets/','diagnostico-site/','webhooks/'];
     $ok=in_array($path,[
-        'index.php','robots.txt','sitemap.php','pagamento.php',
+        'index.php','robots.txt','sitemap.php','pagamento.php','recibo.php',
         'diagnostico-site.php','site-intelligence-api.php'
     ],true);
     foreach($allowedPrefixes as $prefix) if(str_starts_with($path,$prefix)) $ok=true;
