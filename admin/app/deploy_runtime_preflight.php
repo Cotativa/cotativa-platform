@@ -23,9 +23,12 @@ function adm_deploy_public_upgrade_readiness(
     $missing=[];
     $checked=[];
     foreach([
+        // Untracked host-owned configuration and route entrypoints must survive the upgrade.
         'config/app.php',
         'config/database.php',
+        'config/mail.php',
         'storage/install.lock',
+        'index.php',
         'admin/index.php',
     ] as $file){
         $location=rtrim($root,'/').'/'.$file;
