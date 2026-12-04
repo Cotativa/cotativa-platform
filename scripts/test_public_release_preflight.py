@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 GENERATOR = Path(__file__).with_name("public_release_preflight.py")
-ESSENTIAL = ("admin/index.php", "admin/api/deploy.php",
+ESSENTIAL = ("index.php", "admin/index.php", "admin/api/deploy.php",
              "admin/app/deploy_center.php", "admin/app/deploy_public_archive.php",
              "admin/app/core.php", "app/bootstrap.php", "cron/worker.php",
              "recibo.php")
