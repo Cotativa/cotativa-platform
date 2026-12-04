@@ -56,5 +56,5 @@ try{
     foreach(['seo-hero.webp','empty-hero.webp','linked-hero.webp'] as $file){
         @unlink($dir.'/'.$file);
     }
-    @rmdir($dir);@rmdir(dirname($dir));@rmdir(dirname(dirname($dir)));
+    @rmdir($dir);@rmdir(dirname($dir));@rmdir(dirname(dirname($dir)));@rmdir($root);
 }
