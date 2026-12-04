@@ -187,7 +187,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Validação CI PR #11:** cinco jobs aprovados (publicação/segredos, PHP 8.3, PHP 8.5, JavaScript e ZIP HTTPS). Auditoria direta PHP: `static_literal_require_edges=231`, `present_in_release=226`, `host_only=5`, `missing_unclassified=0`, `root_index_tracked=false`. O `index.php` principal permanece uma **dependência separada não versionada**, verificada apenas na hospedagem real, ainda não testada. O audit estrito totaliza **41 bloqueios** (20 mídias ausentes, 20 direitos pendentes e 1 front controller não versionado); o ensaio de upgrade existente registra `host_verified=false`. Nenhuma release ou implantação publicada.
 
 
-## Etapa 12 — Adaptador público de e-mail preservando configuração do host (em revisão)
+## Etapa 12 — Adaptador público de e-mail preservando configuração do host (integrada à main em 04/12/2026 via PR #12)
 
 - Verificado que `config/mail.php` **não tem histórico rastreado** nos repositórios privado e público consultados; não é possível afirmar que o arquivo real não contenha credenciais sem inspecioná-lo na HostGator. **Não copiamos esse arquivo.**
 - Criado `app/contact_mail_config.php` público e instalado pelo allowlist, sem credenciais: carrega o `config/mail.php` existente quando presente e aceita o retorno atual `to`/`from`; quando ausente usa o e-mail do site (alimentado por `runtime_setting('site_email')`) e o remetente `site@` mais domínio. Não escreve banco, não envia SMTP e não altera a função original `mail()`.
@@ -198,3 +198,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Documentação: `migration/RELEASE_READINESS.md` e `migration/HOSTGATOR_COMPATIBILITY.md`.
 
 **Pendente:** inspecionar e testar o override real da HostGator e o formulário em homologação; auditar/versão do roteador raiz `index.php`; revisão de direitos das 20 WebP hero; a release pública segue bloqueada e produção intacta.
+
+**Validação CI PR #12:** cinco jobs concluídos com sucesso — publicação/segredos, PHP 8.3, PHP 8.5, JavaScript e ZIP HTTPS público. `CONTACT_MAIL_CONFIG_SMOKE_OK`, `DEPLOY_RUNTIME_PREFLIGHT_SMOKE_OK` e `HOSTGATOR_READINESS_SMOKE_OK` confirmados em ambas versões PHP. `installable_files=321`, `public_contact_mail_adapter=true`, `other_blockers=0` no ensaio de upgrade existente. A auditoria de inclusão PHP identificou 231 includes literais: **227 públicos, 4 locais, 0 não classificados**. Release completa ainda tem **41 bloqueios**: 20 mídias ausentes, 20 direitos pendentes e `index.php` raiz não versionado. **Sem validação na hospedagem, sem manifesto e sem deploy.**
