@@ -1,0 +1,433 @@
+/* Pavibem · módulo financeiro isolado */
+.pav-shell{max-width:1500px;margin:0 auto;padding:8px 4px 42px;color:var(--text,#152c45)}
+.pav-hero{display:flex;align-items:center;justify-content:space-between;padding:25px 28px;margin:0 0 18px;border-radius:20px;background:linear-gradient(120deg,#101e34,#143a57);color:white;gap:22px}
+.pav-hero small{font-weight:800;letter-spacing:.11em;color:#87d4bd;font-size:10px}
+.pav-hero h1{font-size:clamp(22px,3vw,32px);margin:6px 0}
+.pav-hero p{color:#c9d9e6;font-size:12px;margin:0;max-width:800px}
+.pav-mark{display:grid;place-items:center;border:2px solid #71c9ad;color:#71c9ad;width:65px;height:65px;border-radius:18px;font-weight:950;font-size:34px}
+.pav-panel{margin-bottom:17px;padding:20px 22px;border:1px solid #dce6ed;background:var(--card,#fff);border-radius:18px;box-shadow:0 4px 18px rgba(11,34,54,.035)}
+.pav-panel-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.pav-panel-header h2{font-size:17px;margin:0;letter-spacing:-.02em}
+.pav-muted{color:#698094;font-size:11px;line-height:1.5;margin:6px 0 14px}
+.pav-pill{border-radius:15px;background:#e5f4f1;color:#166b54;font-size:10px;font-weight:800;padding:6px 10px}
+.pav-green{color:#0d7a52!important}
+.pav-amber{color:#a36b0c!important}
+.pav-panel input:not([type=checkbox]):not([type=file]),.pav-panel select{display:block;width:100%;min-width:0;min-height:37px;border:1px solid #d5e1e8;background:var(--card,#fff);color:inherit;border-radius:9px;padding:8px 10px;box-sizing:border-box}
+.pav-panel input[type=file]{padding:9px 0;max-width:100%;font-size:11px}
+.pav-panel input[type=checkbox]{margin-right:5px;vertical-align:middle}
+.pav-panel label{font-size:10px;color:#52667c;font-weight:700;display:block}
+.pav-panel label input,.pav-panel label select{margin-top:6px;font-size:12px}
+.pav-inline-form,.pav-upload-form,.pav-import-actions,.pav-report-actions{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.pav-inline-form label{min-width:180px;flex:1}
+.pav-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+.pav-form-grid button{min-height:39px}
+.pav-form-drawer{border:1px solid #dce6ee;border-radius:12px;margin-top:14px;padding:12px;background:rgba(117,151,174,.04)}
+.pav-form-drawer summary{cursor:pointer;font-size:12px;font-weight:850;color:#1d5b7d}
+.pav-form-drawer .pav-form-grid{margin-top:14px}
+.pav-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pav-stats article{border:1px solid #dce6ed;border-radius:15px;background:var(--card,#fff);padding:16px;display:flex;flex-direction:column;gap:4px}
+.pav-stats small{font-size:10px;color:#75879b}
+.pav-stats strong{font-size:clamp(16px,1.7vw,23px);font-weight:900;letter-spacing:-.04em}
+.pav-stats span{font-size:10px;color:#8496a4}
+.pav-scroll{width:100%;overflow-x:auto;border-radius:10px;border:1px solid #e1e8ef}
+.pav-table{border-collapse:collapse;width:100%;font-size:11px;min-width:900px}
+.pav-table th{background:#eef3f6;text-transform:uppercase;letter-spacing:.04em;color:#5e7187;font-size:9px;text-align:left;padding:10px;white-space:nowrap}
+.pav-table td{border-top:1px solid #e5edf2;padding:10px;vertical-align:middle}
+.pav-table td strong{display:block}
+.pav-table td small{display:block;font-size:9px;color:#8a9bab;margin-top:4px}
+.pav-table td form{display:inline}
+.pav-table .btn{padding:7px 10px;font-size:10px}
+.pav-actions{white-space:nowrap}
+.pav-actions form{margin:0 3px}
+.pav-review-grid{display:grid;grid-template-columns:minmax(300px,43%) minmax(0,57%);gap:18px;align-items:start}
+.pav-document{position:sticky;top:20px;background:#eef2f4;border-radius:12px;padding:9px;max-height:72vh;overflow:auto}
+.pav-document img{display:block;max-width:100%;height:auto;border-radius:8px;margin:0 auto}
+.pav-document iframe{width:100%;min-height:680px;border:0;border-radius:8px}
+.pav-review-form{display:flex;flex-direction:column;gap:12px}
+.pav-edit-days{min-width:970px}
+.pav-edit-days input,.pav-edit-days select{font-size:11px!important;min-width:90px!important}
+.pav-warning{border-left:3px solid #d9a146;background:#fff8e7;color:#815a13;padding:12px;font-size:11px;border-radius:8px}
+.pav-warning p{margin:5px 0}
+.pav-import-actions{margin:15px 0}
+.pav-import-actions #pav-ai-progress{font-size:11px;color:#58738b}
+.pav-upload-form label{flex:1;min-width:200px}
+.pav-empty{border:1px dashed #a5bbc8;border-radius:16px;text-align:center;padding:40px 16px;margin-top:16px}
+.pav-report-actions{align-items:center}
+.pav-report-actions form{margin:0}
+.pav-panel .btn{white-space:nowrap}
+#pav-search{max-width:380px;margin:8px 0 12px}
+@media(max-width:1050px){.pav-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pav-review-grid{grid-template-columns:1fr}.pav-document{position:relative;max-height:420px}}
+@media(max-width:620px){.pav-panel{padding:15px 12px}.pav-hero{padding:21px 15px}.pav-mark{display:none}.pav-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pav-stats article{padding:12px}.pav-stats strong{font-size:17px}.pav-inline-form{align-items:stretch}.pav-inline-form label{width:100%}.pav-panel-header{align-items:flex-start;flex-direction:column}.pav-review-grid{display:block}.pav-document{margin-bottom:16px}.pav-document iframe{min-height:370px}}
+/* v4.29.3 · Envio único de muitas fichas e monitoramento da IA */
+.pav-batch-monitor{margin:14px 0 18px;padding:14px 16px;border:1px solid #dce8ee;border-radius:12px;background:rgba(236,247,250,.62)}
+.pav-batch-track{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:11px;margin:7px 0}
+.pav-batch-track span{font-weight:800;color:#49647b}
+.pav-batch-track strong{font-weight:750;text-align:right;font-size:11px;color:#153d54;max-width:74%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pav-batch-monitor progress{display:block;width:100%;height:12px;border-radius:10px;overflow:hidden;appearance:auto;accent-color:#138269}
+.pav-batch-monitor .pav-muted{margin:8px 0 2px}
+#pav-upload-button:disabled,.pav-batch-monitor button:disabled{opacity:.6;cursor:progress}
+@media(max-width:680px){.pav-batch-track strong{font-size:10px}.pav-batch-monitor{padding:12px}.pav-upload-form .btn{width:100%}}
+
+/* v4.29.4 · revisão de possíveis fichas e funcionários duplicados */
+.pav-dup-indicator{display:block;margin-top:6px!important;padding:6px 7px;border-radius:7px;background:#fff3d9;color:#91571b!important;font-weight:800;line-height:1.35;max-width:340px}
+.pav-dup-review{border:1px solid #e1b45b;border-left:4px solid #bf7721;border-radius:12px;padding:14px;background:#fff9ed;color:#68420d;margin:12px 0}
+.pav-dup-review>strong{font-size:13px}
+.pav-dup-review>p{font-size:11px;line-height:1.5;margin:7px 0 12px}
+.pav-dup-list{display:flex;flex-direction:column;gap:8px}
+.pav-dup-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #ecd8b3;border-radius:10px;padding:9px 11px;font-size:11px}
+.pav-dup-item span{font-weight:800}
+.pav-dup-item small{display:block;font-weight:500;color:#765d3c;font-size:10px;margin-top:3px}
+.pav-dup-red{color:#b44229!important;font-weight:700!important}
+.pav-dup-confirm{display:block!important;font-size:11px!important;font-weight:650!important;line-height:1.5!important;padding:10px;border:1px solid #dce6ed;border-radius:9px;background:#f9fbfd}
+.pav-dup-confirm input{width:auto!important;height:auto!important;min-height:0!important}
+@media(max-width:670px){.pav-dup-item{align-items:flex-start;flex-direction:column}.pav-dup-item .btn{width:100%}}
+
+/* v4.29.5: datas reais da obra, domingos e feriados destacados em vermelho */
+.pav-work-window{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:14px;padding:12px 14px;border-radius:10px;background:#eff6f9;border:1px solid #d9e6ed}
+.pav-work-window strong{font-size:12px;color:#19465b}
+.pav-work-window span{font-size:11px;color:#617c90}
+.pav-day-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.pav-day-chips .pav-red-day{display:inline-flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:10px;background:#fff0f0;color:#aa2431;border:1px solid #f0b7bb;font-size:10px;font-weight:650}
+.pav-day-chips .pav-red-day strong{font-size:13px;font-weight:850}
+.pav-red-text,.pav-red-text strong{color:#bd2634!important;font-weight:800!important}
+.pav-table tr.pav-premium-row td{background:#fff3f3}
+.pav-table tr.pav-premium-row td:first-child{border-left:3px solid #c62e3c}
+.pav-table tr.pav-premium-row input[name="day_date[]"]{color:#a91b29;border-color:#eaa7ab;font-weight:800}
+.pav-table .pav-date-badge{display:block;margin-top:6px;white-space:normal;min-width:110px;line-height:1.4;font-size:10px}
+.pav-table tr.pav-date-outside td{background:#fff6e5!important}
+.pav-table tr.pav-date-outside td:first-child{border-left:3px solid #cb840f}
+@media(max-width:620px){.pav-day-chips .pav-red-day{flex:1 1 130px}.pav-work-window{flex-direction:column}}
+
+/* Exportação operacional: informações financeiras só aparecem por escolha explícita. */
+.pav-export-form{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0}
+.pav-export-choice{display:flex;align-items:flex-start;gap:10px;max-width:365px;cursor:pointer;line-height:1.35;font-size:12px}
+.pav-export-choice input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#146e63}
+.pav-export-choice span{display:grid;gap:3px}
+.pav-export-choice small{font-size:11px;font-weight:400;color:#6c8091}
+@media(max-width:760px){.pav-export-form{width:100%;align-items:stretch}.pav-export-form .btn{width:100%}.pav-export-choice{max-width:none}}
+
+/* Seções alfabéticas por função, com valores-padrão visíveis no cadastro. */
+.pav-role-rates{display:flex;flex-wrap:wrap;gap:7px 10px;margin:0 0 15px}
+.pav-role-rates span{font-size:11px;background:#eff7f6;border:1px solid #d7e9e7;border-radius:10px;padding:7px 10px;color:#315367}
+.pav-role-group td{background:#e9f0f5!important;color:#123a52!important;font-size:11px;font-weight:700!important;letter-spacing:.02em}
+.pav-role-group td strong{font-size:12px}
+
+/* Reinício explícito e restrito ao lote atual, com arquivos originais preservados. */
+.pav-reset-form{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:12px 0 17px;padding:12px;border:1px dashed #d8b0a9;background:#fff9f6;border-radius:12px}
+.pav-reset-form .pav-muted{margin:0;max-width:560px}
+.pav-reset-button{border-color:#c77a6e!important;color:#a33f34!important}
+@media(max-width:760px){.pav-reset-form .btn{width:100%}}
+
+
+/* Triagem de duplicidades conservadora — itens novos permanecem para revisão. */
+.pav-dupe-triage{margin:16px 0;padding:16px;border:1px solid #cfe0df;border-radius:15px;background:linear-gradient(140deg,#f5faf9,#ffffff)}
+.pav-dupe-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pav-dupe-heading strong{display:block;font-size:14px;color:#153e47}
+.pav-dupe-heading p{max-width:750px;color:#56737b;font-size:12px;line-height:1.6;margin:5px 0 10px}
+.pav-dupe-counter{white-space:nowrap;background:#e1f3ed;color:#176853;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800}
+.pav-dupe-action{display:flex;justify-content:flex-end;margin-top:12px}
+.pav-dupe-table small{display:block;margin-top:3px;font-size:11px;color:#657a83}
+.pav-dupe-attention{font-size:12px;background:#fff6e8;padding:11px 13px;border-radius:9px;border:1px solid #f0d5a5;color:#765422;line-height:1.5}
+@media(max-width:760px){.pav-dupe-heading{flex-direction:column;gap:4px}.pav-dupe-action .btn{width:100%}}
+
+
+/* Fichas: identificação visível e descarte localizável sem procurar arquivo. */
+.pav-import-filter{display:grid;gap:5px;margin:10px 0 13px;max-width:420px;font-size:12px;font-weight:700}
+.pav-import-filter input{width:100%;min-width:0;padding:11px 13px;border:1px solid #cadbdc;border-radius:10px;font:inherit;font-weight:400}
+.pav-imports-table{width:100%}
+.pav-imports-table tbody tr[hidden]{display:none}
+.pav-ficha-id{display:inline-flex;align-items:center;justify-content:center;min-width:48px;font-size:14px;font-weight:800;padding:7px 10px;border-radius:9px;background:#e7f1f4;color:#16455c;white-space:nowrap}
+.pav-imports-table td:last-child{min-width:160px}
+.pav-imports-table .pav-actions{display:flex;flex-wrap:wrap;gap:6px}
+.pav-imports-table .pav-actions form{margin:0}
+.pav-discard-visible{border:1px solid #d6a29c!important;color:#a53c34!important;background:#fff8f6!important;font-weight:700}
+.pav-discard-visible:hover{background:#ffe8e4!important}
+.pav-dup-inline-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:380px}
+.pav-dup-inline-actions form{margin:0}
+.pav-dup-inline-actions .pav-dup-red{max-width:260px;line-height:1.4}
+@media(max-width:650px){.pav-imports-table td:last-child{min-width:128px}.pav-ficha-id{font-size:12px}}
+
+
+/* Pavibem · Dry-run de consolidação de fichas, sem gravar até confirmação. */
+.pav-auto-test{margin:18px 0;padding:18px;border:1px solid #c6d9e1;background:#f8fbfd;border-radius:15px}
+.pav-auto-test-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.pav-auto-test-header h3{font-size:17px;margin:5px 0;color:#183b55}
+.pav-auto-kicker{font-size:10px;font-weight:800;color:#267c78;letter-spacing:.06em}
+.pav-auto-test-header p{font-size:12px;line-height:1.55;max-width:610px;color:#577084;margin:0 0 10px}
+.pav-auto-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:16px 0}
+.pav-auto-summary div{background:#fff;border:1px solid #e0e8ee;border-radius:12px;padding:11px 12px}
+.pav-auto-summary small{display:block;font-size:10px;color:#56748a}
+.pav-auto-summary strong{display:block;font-size:22px;color:#153b53;margin-top:4px}
+.pav-auto-result strong{white-space:nowrap}
+.pav-auto-result td small{display:block;color:#667c8d;font-size:10px;margin-top:3px;max-width:400px;line-height:1.45}
+.pav-auto-ready{color:#136e57}
+.pav-auto-review{color:#9a5c27}
+.pav-auto-submit{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:15px}
+.pav-auto-note{color:#567184;font-size:11px;line-height:1.55;margin:12px 0 0}
+@media(max-width:800px){.pav-auto-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pav-auto-test-header form,.pav-auto-test-header button,.pav-auto-submit button{width:100%}}
+
+
+/* Pavibem · consolidação contínua após leitura IA */
+.pav-autopilot-control{margin:16px 0;padding:16px 18px;border:1px solid #b9d8d2;border-radius:15px;background:linear-gradient(120deg,#eff8f6,#fff)}
+.pav-autopilot-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.pav-autopilot-top h3{font-size:17px;margin:4px 0 7px;color:#173d40}
+.pav-autopilot-top p{font-size:12px;line-height:1.6;color:#557478;margin:0;max-width:710px}
+.pav-pilot-state{display:inline-flex;white-space:nowrap;border-radius:100px;padding:8px 11px;font-size:10px;font-weight:800;letter-spacing:.02em}
+.pav-pilot-on{background:#d6f0e4;color:#186348}
+.pav-pilot-off{background:#e6edf1;color:#536b78}
+.pav-autopilot-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.pav-autopilot-actions form{margin:0}
+.pav-autopilot-metrics{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.pav-autopilot-metrics span{border:1px solid #d7e9e5;border-radius:8px;background:#fff;font-size:11px;color:#506d70;padding:9px 12px}
+.pav-autopilot-metrics strong{color:#154b4b;font-size:15px;padding-right:4px}
+.pav-auto-alerts{margin-top:12px;border:1px solid #ecd6b0;background:#fffaf1;border-radius:10px;padding:10px 13px}
+.pav-auto-alerts summary{cursor:pointer;color:#895b24;font-weight:700;font-size:12px}
+.pav-auto-alert-list{max-height:320px;overflow:auto;display:grid;gap:7px;margin-top:10px}
+.pav-auto-alert-list>div{display:flex;flex-direction:column;gap:4px;background:#fff;padding:9px 11px;border-radius:8px;border:1px solid #f1e0c5;font-size:11px}
+.pav-auto-alert-list span{line-height:1.5;color:#755336}
+@media(max-width:760px){.pav-autopilot-top{flex-direction:column}.pav-autopilot-actions form,.pav-autopilot-actions .btn{width:100%}.pav-pilot-state{white-space:normal}}
+
+
+/* Painel compacto por pessoa: não confundir múltiplas fotos com múltiplos pagamentos. */
+.pav-person-groups{margin:15px 0;padding:16px;background:#f6fafb;border:1px solid #cfdee3;border-radius:13px}
+.pav-person-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.pav-person-head strong{font-size:15px;color:#194b5a}
+.pav-person-head p{font-size:12px;color:#5d7781;line-height:1.5;margin:5px 0 0;max-width:750px}
+.pav-person-count{font-size:11px;font-weight:750;white-space:nowrap;border-radius:100px;background:#e4f0f2;color:#1e6170;padding:7px 10px}
+.pav-person-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pav-person-metrics span{font-size:11px;color:#576f79;background:#fff;border:1px solid #dee9ec;border-radius:9px;padding:9px 11px}
+.pav-person-metrics strong{font-size:15px;color:#1d5767;margin-right:4px}
+.pav-person-details{margin-top:13px;border:1px solid #d8e5e9;border-radius:9px;background:#fff}
+.pav-person-details>summary,.pav-dupe-advanced>summary,.pav-dup-review>summary{cursor:pointer;font-size:12px;font-weight:750;line-height:1.5}
+.pav-person-details>summary{padding:12px;color:#20566b}
+.pav-person-items{padding:0 9px 10px;display:grid;gap:8px}
+.pav-person-entry{border:1px solid #e3ebef;border-radius:9px;background:#fafcfc}
+.pav-person-entry>summary{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;cursor:pointer;font-size:12px;list-style:inside}
+.pav-person-entry>summary strong{color:#205264}
+.pav-person-entry>summary span{font-size:10px;color:#657f87}
+.pav-person-entry>summary .pav-person-pending{color:#a05b2e;font-weight:700}
+.pav-person-entry>summary .pav-person-done{color:#18705b;font-weight:700}
+.pav-person-entry>summary .pav-person-warning{color:#a83a34;font-weight:800}
+.pav-person-content{padding:0 12px 11px;font-size:11px;color:#59707c;line-height:1.55}
+.pav-person-content p{margin:5px 0}
+.pav-person-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.pav-person-links a{font-weight:700;text-decoration:underline}
+.pav-person-alert-text{color:#95432f}
+.pav-dupe-advanced>summary{color:#356773;margin:0 0 5px}
+.pav-dupe-advanced:not([open]){padding:12px 15px;background:#f9fbfc}
+.pav-dup-review>summary{color:#76511d;margin-bottom:4px}
+.pav-dup-review:not([open]){padding:11px 13px}
+.pav-import-filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
+.pav-import-filters .pav-import-filter{margin:0;flex:1 1 255px}
+.pav-history-toggle{font-size:12px;color:#335566;display:inline-flex;align-items:center;gap:7px;padding-bottom:7px;cursor:pointer;font-weight:650}
+.pav-history-toggle input{width:auto!important;min-height:0!important;height:auto!important}
+@media(max-width:760px){.pav-person-head{flex-direction:column}.pav-person-count{white-space:normal}.pav-person-entry>summary{align-items:flex-start}}
+
+
+/* Correção assistida da ficha: prévia editável sem gravar lançamentos. */
+.pav-ai-review-toolbar{margin:14px 0;padding:13px 15px;border:1px solid #c0d7e4;background:linear-gradient(130deg,#f0f8fc,#fff);border-radius:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pav-ai-review-toolbar strong{color:#1a506c;font-size:14px}
+.pav-ai-review-toolbar p{max-width:570px;font-size:11px;color:#5b7988;line-height:1.55;margin:5px 0 0}
+.pav-ai-review-toolbar button{max-width:280px;white-space:normal}
+.pav-ai-review-result{padding:13px 15px;border:1px solid #b2d6c3;background:#f2fbf4;border-radius:12px;margin:8px 0 13px;color:#1c5b46;font-size:12px;line-height:1.55}
+.pav-ai-review-result strong{font-size:13px}
+.pav-ai-review-result p{margin:7px 0}
+.pav-ai-review-result ul{margin:7px 0;padding-left:19px}
+.pav-ai-review-result li{padding:2px 0}
+.pav-ai-review-result[hidden]{display:none!important}
+.pav-edit-days tr.pav-review-duplicated{background:#ffebe8!important;box-shadow:inset 3px 0 #bd3932}
+.pav-edit-days tr.pav-review-duplicated [name="day_date[]"]{border:2px solid #b43b33!important}
+.pav-remove-review-day{min-width:106px;font-size:11px!important}
+.pav-add-review-day{margin:8px 0 12px}
+#pav-review-duplicate-notice[hidden]{display:none!important}
+@media(max-width:700px){.pav-ai-review-toolbar button{width:100%;max-width:none}.pav-edit-days .pav-remove-review-day{min-width:0}}
+
+
+/* Ficha manuscrita: jamais apresentar placeholder de data como lançamento. */
+.pav-edit-days tr.pav-review-missing-date{background:#fff7e7!important;box-shadow:inset 4px 0 #d89029}
+.pav-edit-days tr.pav-review-missing-date [name="day_date[]"]{border:1px solid #ddaa68!important;background:#fffef9}
+.pav-edit-days [name="day_date[]"]::placeholder{color:#996e3f;opacity:1;font-size:11px}
+.pav-ai-review-result .pav-ai-warning-detail{font-size:11px}
+
+
+/* Consolidação conjunta de fotografias por pessoa: sem lista repetida. */
+.pav-group-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0 8px;padding:12px;background:#fff;border:1px solid #d8e6e9;border-radius:12px}
+.pav-group-actions label{display:grid;gap:6px;flex:1 1 240px;max-width:430px;font-size:12px;font-weight:750;color:#255368}
+.pav-group-actions select{border:1px solid #c9d9df;border-radius:9px;padding:11px 12px;font-size:13px;background:#fff;width:100%}
+.pav-group-actions button{flex:0 1 auto;max-width:370px;min-height:42px}
+.pav-group-feedback{border:1px solid #b9d8e3;color:#205569;background:#eff8fc;border-radius:9px;margin:10px 0;padding:12px;font-size:12px;line-height:1.5}
+.pav-group-feedback.pav-group-error{border-color:#e6bb9b;color:#944a29;background:#fff6ef}
+.pav-group-feedback[hidden],.pav-group-preview[hidden],.pav-group-warnings[hidden]{display:none!important}
+.pav-group-preview{margin-top:12px;background:#fff;padding:15px;border-radius:12px;border:1px solid #bed8de;scroll-margin-top:60px}
+.pav-group-preview h3{font-size:17px;margin:2px 0 14px;color:#234b61}
+.pav-group-images{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 0 14px}
+.pav-group-photo{flex:0 0 min(360px,85vw);display:grid;gap:8px;scroll-snap-align:start;border:1px solid #dfe7eb;background:#f6f9fa;border-radius:10px;padding:9px}
+.pav-group-photo strong{font-size:12px;color:#3b5c6b}
+.pav-group-photo img,.pav-group-photo iframe{width:100%;height:280px;object-fit:contain;border:0;border-radius:8px;background:#fff}
+.pav-group-preview>p{font-size:12px;color:#466b76;margin:10px 0}
+.pav-group-warnings{background:#fff9ea;border:1px solid #efdcb8;border-radius:9px;padding:12px;margin:12px 0;color:#805629;font-size:12px}
+.pav-group-warnings strong{font-size:12px}
+.pav-group-warnings ul{padding-left:18px;margin:8px 0 0}
+.pav-group-warnings li{margin:4px 0}
+.pav-group-table{min-width:760px}
+.pav-group-table input,.pav-group-table select{min-width:90px;max-width:225px;border:1px solid #d3e0e5;border-radius:8px;padding:9px;background:#fff;font-size:12px}
+.pav-group-table [name="day_note[]"]{min-width:200px}
+.pav-group-table .pav-group-day-badge{display:block;font-size:10px;color:#66818e;line-height:1.4;margin-top:3px}
+.pav-group-table .pav-group-sources{font-size:11px;color:#56717d;white-space:nowrap}
+.pav-group-table tr.pav-group-premium{background:#fff1f1!important}
+.pav-group-table .pav-group-day-badge.pav-group-red-date,.pav-group-table tr.pav-group-premium [name="day_date[]"]{color:#b7272b!important;font-weight:800}
+.pav-group-table tr.pav-group-conflict{box-shadow:inset 4px 0 #be6d18}
+.pav-group-save-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+.pav-group-save-controls label{font-size:12px;display:inline-flex;align-items:center;gap:7px;color:#7d4b2b}
+.pav-group-save-controls label[hidden]{display:none!important}
+.pav-group-save-controls label input{width:auto!important}
+.pav-group-save-controls button:last-of-type{margin-left:auto}
+@media(max-width:680px){.pav-group-actions button{max-width:none;width:100%}.pav-group-save-controls button{width:100%;margin:0!important}.pav-group-photo{flex-basis:85vw}}
+
+
+/* Pavibem: botão realmente único para o lote e acompanhamento do worker. */
+.pav-oneclick-panel{border:1px solid #a7d4c9;border-radius:15px;padding:16px 18px;margin:14px 0;background:linear-gradient(120deg,#ecf8f4,#fff)}
+.pav-oneclick-head{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.pav-oneclick-head strong{font-size:17px;color:#175d51;display:block}
+.pav-oneclick-head p{font-size:12px;color:#517b72;line-height:1.55;max-width:690px;margin:6px 0}
+.pav-oneclick-start-form{margin:0;flex-shrink:0}
+.pav-oneclick-start-form button{font-size:13px!important;white-space:normal;padding:13px 17px!important}
+.pav-oneclick-note{font-size:11px;color:#54766e;line-height:1.55;margin:10px 0}
+.pav-oneclick-progress{background:#fff;border:1px solid #d4e7e0;border-radius:11px;padding:13px;margin-top:12px}
+.pav-oneclick-progress[hidden]{display:none!important}
+.pav-oneclick-stats{display:flex;flex-wrap:wrap;gap:8px}
+.pav-oneclick-stats span{border:1px solid #e0ede9;background:#f8fbfa;padding:8px 10px;border-radius:8px;font-size:11px;color:#57736c}
+.pav-oneclick-stats strong{font-size:17px;color:#1c6457;margin-right:5px}
+.pav-oneclick-track{height:9px;background:#e6f0ee;border-radius:30px;overflow:hidden;margin:13px 0 7px}
+.pav-oneclick-track>div{height:100%;background:#2e9b81;border-radius:30px;transition:width .4s ease}
+.pav-oneclick-status-text{font-size:12px;color:#526e65;line-height:1.5;margin:6px 0}
+.pav-oneclick-issues{border:1px solid #eddab8;background:#fffbf1;border-radius:10px;padding:10px 12px;margin-top:12px}
+.pav-oneclick-issues[hidden]{display:none!important}
+.pav-oneclick-issues>summary{font-size:12px;font-weight:800;color:#94602d;cursor:pointer}
+#pav-oc-review-list{max-height:500px;overflow:auto;display:grid;gap:8px;margin-top:10px}
+.pav-oc-issue{background:#fff;border:1px solid #efdfc8;border-radius:9px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+.pav-oc-issue strong{font-size:12px;color:#513d29}
+.pav-oc-issue span{font-size:11px;color:#7f674a;line-height:1.5;flex:1 1 180px}
+.pav-oc-issue button{font-size:11px!important}
+@media(max-width:720px){.pav-oneclick-head{flex-direction:column;align-items:stretch}.pav-oneclick-start-form button{width:100%}}
+
+
+/* Diagnóstico de baixa conversão da IA: não consumir a fila inteira sem saber por quê. */
+.pav-oc-diagnostics{margin:12px 0;padding:12px 14px;border:1px solid #d5dfe5;border-radius:10px;background:#f8fbfc}
+.pav-oc-diagnostics>strong{font-size:13px;color:#305468}
+.pav-oc-diagnostics p{display:grid;gap:3px;margin:8px 0 0;padding:9px 10px;background:#fff;border:1px solid #e2e9ed;border-radius:8px}
+.pav-oc-diagnostics b{font-size:12px;color:#3d5d70}
+.pav-oc-diagnostics small{font-size:11px;color:#637c89;line-height:1.5;overflow-wrap:anywhere}
+.pav-oc-safety{margin:12px 0 0;padding:14px;border:1px solid #e6bd99;background:#fff6ed;border-radius:10px;color:#8c562b}
+.pav-oc-safety strong{font-size:13px}
+.pav-oc-safety p{font-size:11px;line-height:1.6;margin:7px 0 12px}
+.pav-oc-safety button{white-space:normal}
+.pav-oc-diagnostics[hidden],.pav-oc-safety[hidden]{display:none!important}
+
+
+/* Pavibem · recuperação conservadora de duas remessas, sem descartar diárias. */
+.pav-recovery-panel{background:linear-gradient(120deg,#f0f7fa,#fff);border:1px solid #b8d5df;border-radius:14px;padding:17px;margin:13px 0 19px}
+.pav-recovery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.pav-recovery-head strong{font-size:17px;color:#225b6b}
+.pav-recovery-head p{font-size:12px;color:#557782;line-height:1.58;margin:7px 0;max-width:720px}
+.pav-recovery-head form{flex-shrink:0}
+.pav-recovery-frozen{font-size:11px;font-weight:750;color:#206353;background:#dbf1e8;padding:9px 11px;border-radius:25px}
+.pav-recovery-metrics{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.pav-recovery-metrics>span{border:1px solid #d5e6ea;border-radius:8px;background:#fff;padding:9px 12px;font-size:11px;color:#607983}
+.pav-recovery-metrics strong{font-size:18px;color:#215f6e;margin-right:5px}
+.pav-recovery-section{border:1px solid #dce9ed;background:#fff;border-radius:10px;margin:10px 0}
+.pav-recovery-section>summary{padding:12px 14px;cursor:pointer;font-size:12px;font-weight:750;color:#245b6b}
+.pav-recovery-list{padding:0 10px 12px;display:grid;gap:7px;max-height:340px;overflow:auto}
+.pav-recovery-list>div{border:1px solid #e1eced;border-radius:8px;background:#fcfefe;padding:10px 12px;display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 10px;font-size:12px}
+.pav-recovery-list strong{color:#244e60}
+.pav-recovery-list span{color:#597982}
+.pav-recovery-list small{width:100%;line-height:1.5;color:#72858e}
+.pav-recovery-list a{font-size:11px;font-weight:700;text-decoration:underline}
+.pav-recovery-list .pav-recovery-premium{color:#b62930;font-weight:800}
+.pav-recovery-apply{margin:12px 0}
+.pav-recovery-apply button{font-size:12px!important;white-space:normal}
+.pav-recovery-restore{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 13px;border-top:1px solid #edf2f4;font-size:12px}
+.pav-recovery-restore button{font-size:11px!important}
+@media(max-width:700px){.pav-recovery-head{flex-direction:column}.pav-recovery-head form,.pav-recovery-head button,.pav-recovery-apply button{width:100%}}
+
+
+/* Durante a recuperação, só a comparação e o histórico de fichas devem aparecer. */
+.pav-recovery-mode .pav-auto-test,
+.pav-recovery-mode .pav-person-groups,
+.pav-recovery-mode .pav-upload-form,
+.pav-recovery-mode .pav-batch-monitor,
+.pav-recovery-mode .pav-import-actions{display:none!important}
+
+
+/* Pavibem: comparação REAL das imagens no servidor, sempre sem descarte automático. */
+.pav-visual-panel{border:1px solid #c9dce3;background:#fff;border-radius:12px;padding:15px;margin:13px 0}
+.pav-visual-heading strong{font-size:15px;color:#22566c}
+.pav-visual-heading p{font-size:12px;color:#5c7581;line-height:1.6;margin:6px 0}
+.pav-visual-status{display:grid;gap:7px;margin:12px 0}
+.pav-visual-status span{font-size:12px;color:#3b7383}
+.pav-visual-status progress{display:block;width:100%;height:10px;accent-color:#348a94}
+.pav-visual-warning{font-size:12px;color:#915b2b;background:#fff5e8;border-radius:8px;padding:12px}
+.pav-visual-pairs{border:1px solid #dce6eb;border-radius:9px;margin:11px 0}
+.pav-visual-pairs>summary{font-size:12px;padding:11px 13px;color:#256174;font-weight:750;cursor:pointer}
+.pav-visual-pairs>p{font-size:11px;color:#627982;padding:0 13px;line-height:1.5}
+.pav-visual-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px;padding:12px}
+.pav-visual-pair{min-width:0;background:#fbfdfe;border:1px solid #dbe6e9;border-radius:10px;padding:10px;display:grid;gap:8px}
+.pav-visual-pair>strong{font-size:12px;color:#285466}
+.pav-visual-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pav-visual-photos figure{min-width:0;margin:0;display:grid;gap:6px}
+.pav-visual-photos img{width:100%;height:185px;object-fit:contain;border:1px solid #e0e9ed;border-radius:7px;background:#f3f6f7}
+.pav-visual-photos figcaption{font-size:10px;color:#647d86}
+.pav-visual-pair>small{font-size:11px;color:#946d34}
+@media(max-width:560px){.pav-visual-list{grid-template-columns:1fr}.pav-visual-photos img{height:155px}}
+
+.pav-visual-select{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.5;color:#245c53;cursor:pointer;border:1px solid #cee4db;background:#f3faf5;padding:9px;border-radius:8px}
+.pav-visual-select input{width:17px;min-width:17px;height:17px;margin:1px 0 0}
+.pav-visual-review-form>button{margin:0 0 8px;font-size:12px!important;white-space:normal}
+.pav-visual-review-form>p{font-size:11px;color:#71858e}
+
+
+
+/* Pavibem: UMA visão por trabalhador. Fotos e erros antigos ficam no histórico. */
+.pav-people-master{border:1px solid #b9d7d7;background:#fff;border-radius:15px;padding:16px 18px;margin:15px 0}
+.pav-people-header{display:flex;justify-content:space-between;align-items:start;gap:15px}
+.pav-people-header h2{margin:2px 0 7px;color:#174e59;font-size:20px}
+.pav-people-header p{font-size:12px;line-height:1.55;color:#51737c;max-width:740px;margin:0}
+.pav-people-period{font-size:12px;color:#235969;border:1px solid #c9e1e3;background:#f4fafa;border-radius:20px;padding:8px 12px;white-space:nowrap;font-weight:700}
+.pav-people-numbers{display:grid;grid-template-columns:repeat(5,minmax(105px,1fr));gap:9px;margin:15px 0}
+.pav-people-numbers>div{display:grid;gap:2px;padding:12px;background:#f3f9f9;border:1px solid #dcebea;border-radius:11px}
+.pav-people-numbers strong{font-size:24px;color:#205f69;font-variant-numeric:tabular-nums}
+.pav-people-numbers span{font-size:11px;line-height:1.4;color:#617f83}
+.pav-people-pdf-state{font-size:12px;line-height:1.5;padding:12px 14px;border:1px solid #e9cfac;border-radius:9px;background:#fffaec;color:#825527;margin:10px 0}
+.pav-people-pdf-state.pav-people-ready{background:#f1faf4;color:#26644a;border-color:#c5e5d3}
+.pav-people-pdf-state strong{margin-right:6px}
+.pav-people-search{display:grid;gap:6px;font-size:12px;font-weight:700;color:#315c69;margin:14px 0}
+.pav-people-search input{padding:11px 12px;border:1px solid #cbdfe3;background:#fff;border-radius:9px;max-width:520px;width:100%;font-size:13px}
+.pav-people-list{display:grid;gap:8px;max-height:840px;overflow-y:auto}
+.pav-people-entry{border:1px solid #d7e6e9;border-radius:10px;background:#fff}
+.pav-people-entry>summary{cursor:pointer;padding:12px 14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:12px;color:#507380}
+.pav-people-entry>summary strong{color:#204f60;font-size:13px;min-width:210px}
+.pav-people-entry>summary span:not(:last-child){background:#f3f8fa;padding:5px 8px;border-radius:7px}
+.pav-people-entry .pav-people-attention{color:#94642c;background:#fff5e7;padding:5px 9px;border-radius:7px}
+.pav-people-entry .pav-people-ok{color:#267454;background:#e9f8f0;padding:5px 9px;border-radius:7px}
+.pav-people-entry[hidden]{display:none!important}
+.pav-people-content{padding:13px 14px 16px;border-top:1px solid #e1edf0;display:grid;gap:11px;font-size:12px}
+.pav-people-content>p{margin:0;color:#536f79;line-height:1.55}
+.pav-people-content .pav-people-warning{background:#fff6ea;color:#8e622b;padding:10px;border-radius:8px}
+.pav-people-days{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pav-people-days>div{display:flex;align-items:center;align-content:start;gap:6px;flex-wrap:wrap;padding:10px;background:#f6fafb;border-radius:8px}
+.pav-people-days b{width:100%;font-size:11px;color:#375c69}
+.pav-people-days span{font-size:11px;border:1px solid #d8e5ea;border-radius:6px;padding:5px 7px;background:#fff;color:#486b77}
+.pav-people-days .pav-people-premium{color:#b82730!important;border-color:#eb9fa3!important;background:#fff0f0!important;font-weight:800}
+.pav-people-days small{font-size:11px;color:#708993}
+.pav-people-images{display:flex;align-items:start;gap:9px;overflow-x:auto;padding:5px 0;scroll-snap-type:x mandatory}
+.pav-people-images figure{margin:0;flex:0 0 165px;min-width:0;border:1px solid #dfe9ed;border-radius:8px;padding:7px;background:#f9fbfc;scroll-snap-align:start}
+.pav-people-images img{width:100%;height:194px;object-fit:contain;border-radius:5px}
+.pav-people-images figcaption{font-size:10px;color:#68828b;margin:5px 0}
+.pav-people-content>.btn{justify-self:start;font-size:12px}
+.pav-technical-archive{border:1px solid #e1eaed;background:#f9fbfc;border-radius:11px;margin:13px 0}
+.pav-technical-archive>summary{cursor:pointer;font-size:12px;font-weight:750;color:#536f7d;padding:12px 14px}
+.pav-technical-archive>.pav-recovery-panel{margin:9px}
+.pav-technical-sheet-history{margin-top:15px}
+.pav-technical-sheet-history>.pav-import-filters,.pav-technical-sheet-history>.pav-scroll{margin:10px}
+@media(max-width:980px){.pav-people-numbers{grid-template-columns:repeat(3,minmax(115px,1fr))}}
+@media(max-width:650px){.pav-people-header{flex-direction:column}.pav-people-period{white-space:normal}.pav-people-numbers{grid-template-columns:repeat(2,minmax(120px,1fr))}.pav-people-days{grid-template-columns:1fr}.pav-people-entry>summary strong{min-width:0;flex-basis:100%}}

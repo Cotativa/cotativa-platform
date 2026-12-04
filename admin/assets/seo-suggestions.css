@@ -1,0 +1,28 @@
+/* Cotativa v4.29.46 · Sugestões SEO / antirrepetição por nicho */
+.seo-dedup{display:grid;gap:16px;min-width:0}
+.seo-dedup-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:23px 25px;border:1px solid #cbdfe5;border-radius:17px;background:linear-gradient(110deg,rgba(19,94,112,.06),transparent 75%)}
+.seo-dedup-hero>div{min-width:0;max-width:1000px}
+.seo-dedup-hero .eyebrow{color:#378f85}
+.seo-dedup-hero h2{font-size:22px;letter-spacing:-.02em;margin:7px 0 8px}
+.seo-dedup-hero p{line-height:1.6;font-size:12px;margin:0;color:var(--muted,#758491)}
+.seo-dedup-hero>.pill{white-space:nowrap;flex:0 0 auto}
+.seo-dedup-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+.seo-dedup-metrics .metric-card{min-width:0}
+.seo-dedup-list{padding:20px}
+.seo-dedup-list>.panel-head{gap:15px;align-items:center}
+.seo-dedup-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seo-dedup-actions .btn{white-space:nowrap}
+.seo-dedup-intro{font-size:11px;line-height:1.55;margin:3px 0 20px}
+.seo-dedup-card{padding:20px;border:1px solid var(--border,#dfebef);border-radius:15px;background:var(--panel,#fff);margin-top:13px}
+.seo-dedup-card .ai-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.seo-dedup-card .ai-review-head strong{font-size:15px;line-height:1.35}
+.seo-dedup-card .ai-review-head small{line-height:1.5;margin-top:3px}
+.seo-dedup-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px}
+.seo-dedup-badges>.pill{max-width:100%;white-space:normal}
+.seo-dedup-history-link{display:inline-block;color:#27768b;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin:15px 0 3px}
+.seo-dedup-history{padding:20px}
+.seo-dedup-history .table-wrap{overflow:auto}
+.seo-dedup-history .data-table{min-width:650px}
+.seo-dedup-card .form-actions{margin-top:15px}
+@media(max-width:1190px){.seo-dedup-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.seo-dedup-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-dedup-hero{padding:18px;flex-direction:column}.seo-dedup-list,.seo-dedup-history{padding:14px}.seo-dedup-list>.panel-head{align-items:flex-start;flex-direction:column}.seo-dedup-card{padding:13px}.seo-dedup-card .ai-review-head{flex-direction:column}.seo-dedup-badges{justify-content:flex-start}.seo-dedup-actions{width:100%}.seo-dedup-actions .btn{flex:1 1 auto}}

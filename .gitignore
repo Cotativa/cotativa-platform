@@ -1,0 +1,11 @@
+config/database.php
+config/secrets.php
+.env
+.env.*
+*.log
+*.pem
+*.key
+storage/logs/*
+storage/sessions/*
+storage/cache/*
+storage/backups/*

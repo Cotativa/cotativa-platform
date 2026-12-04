@@ -1,0 +1,66 @@
+/* Cotativa v4.29.47 · Conversões e gerenciador UTM */
+.cot-marketing .cot-commercial-hero{margin-bottom:1px}
+.cot-marketing .cot-commercial-hero h2{max-width:790px}
+.cot-marketing .cot-commercial-hero p{max-width:900px}
+.cot-marketing .panel{min-width:0}
+.cot-marketing .panel-head{align-items:flex-start;gap:14px}
+.cot-marketing .panel-head p{font-size:11px;line-height:1.65;color:var(--muted,#788999);margin:6px 0 0;max-width:670px}
+.cot-marketing .cot-interest-columns .panel{padding:21px}
+.cot-marketing-note{font-size:11px;color:var(--muted,#778899);line-height:1.5}
+.cot-marketing .cot-commercial-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cot-marketing-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;overflow:hidden;padding:0!important}
+.cot-marketing-rates>div{padding:22px;min-width:0;display:grid;align-content:start;gap:8px}
+.cot-marketing-rates>div+div{border-left:1px solid var(--border,#e0e8ee)}
+.cot-marketing-rates .eyebrow{font-size:10px;line-height:1.4;letter-spacing:.065em;color:var(--muted,#748495)}
+.cot-marketing-rates strong{display:block;font-size:31px;line-height:1.12;letter-spacing:-.04em;color:var(--text,#123b4c);font-variant-numeric:tabular-nums}
+.cot-marketing-rates p{font-size:11px;line-height:1.65;color:var(--muted,#718293);margin:0}
+.cot-marketing .cot-interest-chart{min-height:225px}
+.cot-marketing-bar{width:120px;max-width:100%;height:7px;background:#e9eff4;border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:7px}
+.cot-marketing-bar i{display:block;height:100%;min-width:0;background:#289b80;border-radius:99px}
+.cot-marketing .cot-commercial-table td small{overflow-wrap:anywhere}
+.cot-marketing-signals{padding:21px}
+.cot-marketing-small-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.cot-utm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.cot-utm-builder,.cot-utm-result,.cot-utm-library{padding:22px}
+.cot-utm-builder .cot-crm-form-grid{gap:15px}
+.cot-utm-builder label>span{font-size:11px}
+.cot-utm-builder .cot-utm-form>.btn{margin-top:7px;padding:0 19px}
+.cot-utm-copy-row{display:flex;align-items:center;gap:10px;margin:16px 0 8px}
+.cot-utm-copy-row input{flex:1 1 auto;min-width:0;border-radius:11px;background:var(--panel,#fff);border:1px solid #b8d9e2;min-height:43px;padding:9px 13px;color:var(--text,#143b4d);font:500 12px/1.45 ui-monospace,SFMono-Regular,monospace}
+.cot-utm-copy-row button{flex:0 0 auto}
+.cot-utm-result{border-color:#b7d9ce;background:linear-gradient(110deg,rgba(52,172,122,.055),transparent)}
+.cot-utm-result h2{font-size:20px;margin:6px 0 4px;overflow-wrap:anywhere}
+.cot-utm-result .eyebrow{color:#27816b}
+.cot-utm-result small{font-size:11px;color:#267664}
+.cot-utm-table{min-width:900px}
+.cot-utm-table td:first-child{max-width:360px}
+.cot-utm-table td:first-child small{overflow-wrap:anywhere;word-break:break-word}
+.cot-utm-row-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.cot-utm-row-actions form{margin:0;display:inline-flex}
+.cot-utm-row-actions .btn{min-height:35px;padding:0 10px;white-space:nowrap}
+.cot-utm-row-actions .btn.ghost{color:#194b5c;background:var(--panel,#fff);border-color:#c7d8e1}
+.cot-utm-row-actions .btn.ghost:hover{color:#106c62;border-color:#48a690}
+.cot-utm-library>.panel-head{flex-wrap:wrap}
+.cot-utm-library .cot-periods{gap:6px}
+.cot-utm-library .cot-periods a{padding:7px 10px}
+@media(max-width:1250px){
+  .cot-marketing .cot-commercial-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cot-marketing-small-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:860px){
+  .cot-marketing-rates{grid-template-columns:1fr}
+  .cot-marketing-rates>div+div{border-left:0;border-top:1px solid var(--border,#e0e8ee)}
+  .cot-marketing .cot-commercial-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cot-utm-copy-row{align-items:stretch;flex-direction:column}
+  .cot-utm-copy-row button{width:100%}
+  .cot-marketing .cot-interest-columns{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .cot-marketing .cot-commercial-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cot-utm-kpis{grid-template-columns:1fr!important}
+  .cot-utm-builder,.cot-utm-result,.cot-utm-library{padding:15px}
+  .cot-marketing .panel-head{flex-direction:column;align-items:flex-start}
+  .cot-utm-builder .cot-crm-form-grid{grid-template-columns:1fr}
+  .cot-utm-builder .cot-utm-form>.btn{width:100%}
+  .cot-marketing-rates>div{padding:16px}
+}
