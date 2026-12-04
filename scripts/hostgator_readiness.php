@@ -61,7 +61,9 @@ function cotativa_qa_host_report(string $root, ?array $caps = null): array
     foreach([
         'config/app.php',
         'config/database.php',
+        'config/mail.php',
         'storage/install.lock',
+        'index.php',
         'admin/index.php',
         'admin/app/deploy_center.php',
     ] as $path) {
