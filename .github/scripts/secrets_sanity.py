@@ -7,7 +7,7 @@ import sys
 
 paths = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
 blocked_names = {"config/database.php", "config/secrets.php"}
-blocked_prefixes = ("storage/logs/", "storage/backups/", "storage/sessions/")
+blocked_prefixes = ("storage/logs/", "storage/backups/", "storage/sessions/", "storage/deploy/")
 blocked_extensions = (".pem", ".p12", ".pfx", ".sql", ".sqlite", ".dump", ".key")
 text_ext = (".php", ".yml", ".yaml", ".json", ".md", ".js", ".mjs", ".cjs", ".ts",
             ".tsx", ".css", ".py", ".txt", ".sh", ".tpl", ".htaccess")

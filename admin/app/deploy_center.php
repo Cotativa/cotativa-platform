@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/deploy_public_archive.php';
+
 /**
  * Cotativa Deploy Center / Remote v1
  * GitHub -> staging -> backup -> deploy -> healthcheck -> rollback.
@@ -544,6 +546,9 @@ function adm_deploy_stage_manifest(array $manifest,int $runId,bool $forceFull=fa
     $reuseRoot=(!$forceFull && $validatedRunId!==null)
         ?adm_deploy_validated_stage_root($validatedRunId,$manifest):null;
     $files=[];$downloaded=0;$reused=0;
+    $publicSource=adm_deploy_public_archive_mode(adm_deploy_config());
+    $archive=null;
+    try{
     foreach($plan['download'] as $item){
         $path=(string)$item['path'];
         $expectedGit=strtolower((string)($item['git_sha']??''));
@@ -562,15 +567,27 @@ function adm_deploy_stage_manifest(array $manifest,int $runId,bool $forceFull=fa
                 throw new RuntimeException('Não foi possível reaproveitar o staging de '.$path.'.');
             $reused++;
         }else{
-            $remote=adm_deploy_github_file($path,(string)$manifest['source_ref']);
-            $gitSha=adm_deploy_git_blob_sha($remote['content']);
-            if(!hash_equals(strtolower((string)$remote['git_sha']),$gitSha)
-                ||($expectedGit!==''&&!hash_equals($expectedGit,$gitSha))){
-                throw new RuntimeException('Conteúdo divergente do commit GitHub: '.$path);
+            if($publicSource){
+                // One pinned ZIP download, instead of a request for every file.
+                // The ZIP itself is never extracted: only allowlisted, hash-
+                // verified bytes may be written into the protected staging.
+                if($archive===null){
+                    $archive=adm_deploy_public_archive_open((string)$manifest['source_ref'],$stage);
+                }
+                $content=adm_deploy_public_archive_file($archive,$path,$expectedGit,$expected256);
+            }else{
+                // Preserve the existing authenticated private-repo transport.
+                $remote=adm_deploy_github_file($path,(string)$manifest['source_ref']);
+                $content=$remote['content'];
+                $gitSha=adm_deploy_git_blob_sha($content);
+                if(!hash_equals(strtolower((string)$remote['git_sha']),$gitSha)
+                    ||($expectedGit!==''&&!hash_equals($expectedGit,$gitSha))){
+                    throw new RuntimeException('Conteúdo divergente do commit GitHub: '.$path);
+                }
+                if($expected256!==''&&!hash_equals($expected256,(string)$remote['sha256']))
+                    throw new RuntimeException('Hash SHA-256 divergente em '.$path.'.');
             }
-            if($expected256!==''&&!hash_equals($expected256,(string)$remote['sha256']))
-                throw new RuntimeException('Hash SHA-256 divergente em '.$path.'.');
-            if(@file_put_contents($dest,$remote['content'],LOCK_EX)===false)
+            if(@file_put_contents($dest,$content,LOCK_EX)===false)
                 throw new RuntimeException('Falha ao preparar '.$path.'.');
             $downloaded++;
         }
@@ -579,6 +596,10 @@ function adm_deploy_stage_manifest(array $manifest,int $runId,bool $forceFull=fa
         $lint=adm_deploy_lint_file($dest);
         if(!$lint['ok'])throw new RuntimeException('PHP inválido em '.$path.': '.$lint['message']);
         $files[]=['path'=>$path];
+    }
+    }finally{
+        // Even failed validation must not leave a ZIP in the staging directory.
+        adm_deploy_public_archive_close($archive);
     }
     $summary=['dir'=>$stage,'files'=>$files,'total'=>(int)$plan['total'],
         'changed'=>count($files),'unchanged'=>count($plan['unchanged']),
