@@ -65,7 +65,7 @@ Workflow público `Cotativa Platform — Public Source QA`:
 - O parser de releases exige `schema: 1`, produto `cotativa-admin` e um `source_ref` de commit imutável. Gerar o novo `deploy/release.json` a partir do código auditado e de arquivos completos, **não** copiar o manifesto privado.
 - Preservar validação de arquivo, backup, staging, healthcheck, rollback, segurança de configuração e bloqueio de operações de e-mail durante os testes.
 
-## Etapa 3 — Compatibilidade do Deploy Center com GitHub público (em revisão)
+## Etapa 3 — Compatibilidade do Deploy Center com GitHub público (integrada em 04/12/2026 via PR #3)
 
 - **Opt-in de origem pública:** somente o repositório configurado exatamente como `Cotativa/cotativa-platform` usa API GitHub pública sem token. A origem privada atual continua a exigir token de leitura.
 - **Isolamento de credencial:** se houver token privado já salvo e o administrador escolher o repositório público, esse token **não é enviado** nas leituras do manifesto, arquivos ou árvore.
@@ -75,3 +75,9 @@ Workflow público `Cotativa Platform — Public Source QA`:
 - **Validação pendente:** imagens hero e modelos Dot Office, sanitização de testes remanescentes, revisão completa de dependências e segredos, testes com banco fictício e homologação com rollback antes de selecionar a nova origem no Deploy Center.
 
 **IMPORTANTE:** leitura pública habilitada no código não significa deploy ativado, pacote instalável, publicação de uma release ou alteração no `cotativa.com/admin`.
+
+### Limitação operacional a resolver antes da release pública
+
+O fluxo incremental atual usa a API de conteúdos do GitHub para baixar arquivos individualmente. Leituras públicas sem token têm limite de requisições; portanto **não se deve considerar o One-Click instalável para um pacote grande** sem testar as cotas e preparar uma alternativa segura de download em lote (arquivo de release pinado e validado) ou uma credencial de leitura dedicada, sem aproveitar silenciosamente o token privado.
+
+A validação do CI cobre sintaxe, segurança de publicação e contratos offline, mas **não substitui** teste em hospedagem com banco fictício, dependências, cron, SMTP/IMAP em modo bloqueado, staging, integridade dos arquivos e rollback.
