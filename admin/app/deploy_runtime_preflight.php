@@ -26,7 +26,6 @@ function adm_deploy_public_upgrade_readiness(
         // Untracked host-owned configuration and route entrypoints must survive the upgrade.
         'config/app.php',
         'config/database.php',
-        'config/mail.php',
         'storage/install.lock',
         'index.php',
         'admin/index.php',
