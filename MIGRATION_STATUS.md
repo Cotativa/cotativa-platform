@@ -4,7 +4,7 @@
 
 Origem: `Cotativa/cotativa-admin`, revisão privada base 4.29.93, sincronizada a partir do código atual, com a correção de status da Peneira validada no CI público. Este repositório foi inicializado com **histórico novo**.
 
-Até esta etapa: **369 arquivos rastreados** na branch pública (contra 522 no repositório privado de origem). O pacote contém o núcleo PHP/JS/CSS, o código de Caçador, Peneira, Guardião, Finance Lab, Site Intelligence e módulos restantes, biblioteca MailChecker, scripts, 3 testes offline obrigatórios, testes adicionais aprovados por revisão de endereços e recursos vetoriais SVG.
+No primeiro snapshot: **371 arquivos rastreados** na branch pública (contra 522 no repositório privado de origem). O pacote contém o núcleo PHP/JS/CSS, o código de Caçador, Peneira, Guardião, Finance Lab, Site Intelligence e módulos restantes, biblioteca MailChecker, scripts, 3 testes offline obrigatórios, testes adicionais aprovados por revisão de endereços e recursos vetoriais SVG.
 
 **Atenção:** é um snapshot para código-fonte e QA, não uma versão pronta para instalar na HostGator.
 
@@ -45,3 +45,14 @@ Workflow público `Cotativa Platform — Public Source QA`:
 - Repositório público: https://github.com/Cotativa/cotativa-platform
 - PR de migração: https://github.com/Cotativa/cotativa-platform/pull/1
 - Correção confirmada na Peneira privada: https://github.com/Cotativa/cotativa-admin/pull/347
+
+## Etapa 2 — Assets de marca e gate de publicação (branch em revisão)
+
+- Recuperados **17 arquivos de identidade visual Cotativa** (PNG/WebP) da origem privada, preservando **hash Git blob e tamanho**.
+- Os **40 binários restantes** (20 imagens hero de páginas e 20 arquivos de modelos Dot Office) continuam ausentes, aguardando conferência de direitos e procedência.
+- Inventário auditável em `migration/media-inventory.json`: 57 caminhos, tipo, tamanho, hash SHA-1 do blob original e estado de revisão.
+- O CI público verifica os arquivos rastreados, tamanho, integridade e impede importar binários não revisados. Ele admite faltantes registrados em modo **SOURCE_QA**.
+- Para um futuro pacote instalável, executar `python3 scripts/migration_assets_guard.py --release-check`. O modo RELEASE **falha intencionalmente** enquanto os 40 arquivos e as revisões estiverem pendentes.
+- Nenhum banco, credencial, workflow privado, serviço de e-mail, manifesto de deploy ou alteração de produção foi introduzido por esta etapa.
+
+**Nota:** a inclusão desses assets não equivale à homologação do pacote, à revisão completa de segredos ou à autorização de publicar conteúdo de terceiros.
