@@ -262,14 +262,28 @@
       "kind": "dot_office_model",
       "git_blob_sha1": "6e6507c85a4993e97d31f187b4d0715af300400d",
       "size_bytes": 990808,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender/blob/5821923af517ac5fdc82505faa92a0d575fc1b1a/Universal%20Base%20Characters%5BStandard%5D/Universal%20Base%20Characters%5BStandard%5D/Base%20Characters/Godot%20-%20UE/Superhero_Female_FullBody.bin",
+        "license_or_authorization": "Quaternius Universal Base Characters Standard — CC0 1.0 Universal; https://quaternius.com/packs/universalbasecharacters.html; original source License_Standard.txt",
+        "reviewed_by": "Cotativa — exact Git blob SHA1 and byte-size check against published Quaternius CC0 source assets",
+        "reviewed_at": "2026-12-04",
+        "verification": "Exact Git SHA-1 and length matched official-source mirror: Superhero_Female_FullBody.bin"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/human_male.bin",
       "kind": "dot_office_model",
       "git_blob_sha1": "54309de6c6ccad823a8ced11056f4013b197b1c6",
       "size_bytes": 720076,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender/blob/5821923af517ac5fdc82505faa92a0d575fc1b1a/Universal%20Base%20Characters%5BStandard%5D/Universal%20Base%20Characters%5BStandard%5D/Base%20Characters/Godot%20-%20UE/Superhero_Male_FullBody.bin",
+        "license_or_authorization": "Quaternius Universal Base Characters Standard — CC0 1.0 Universal; https://quaternius.com/packs/universalbasecharacters.html; original source License_Standard.txt",
+        "reviewed_by": "Cotativa — exact Git blob SHA1 and byte-size check against published Quaternius CC0 source assets",
+        "reviewed_at": "2026-12-04",
+        "verification": "Exact Git SHA-1 and length matched official-source mirror: Superhero_Male_FullBody.bin"
+      }
     },
     {
       "path": "assets/img/apple-touch-icon.png",
