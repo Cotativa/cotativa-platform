@@ -73,6 +73,7 @@ jobs:
           php tests/deploy_public_backup_rollback_smoke.php
           php tests/service_hero_fallback_smoke.php
           php tests/deploy_runtime_preflight_smoke.php
+          php tests/hostgator_readiness_smoke.php
           php tests/deploy_incremental_smoke.php
           php tests/quick_deploy_finance_mail_smoke.php
   javascript-syntax:
@@ -115,3 +116,4 @@ jobs:
           set -euo pipefail
           sha="$(git rev-parse --verify HEAD)"
           php tests/deploy_public_codeload_live_smoke.php "$sha"
+          php tests/hostgator_network_live_smoke.php "$sha"
