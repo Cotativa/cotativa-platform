@@ -20,7 +20,8 @@ HOST_ONLY = {
     "config/app.php",
     "config/database.php",
     "config/secrets.php",
-    "config/mail.php",
+    # config/mail.php is optional. A new unconditional require would regress
+    # the public adapter and must be treated as an unclassified dependency.
     "data/services.php",
     "data/articles.php",
     "data/cases.php",

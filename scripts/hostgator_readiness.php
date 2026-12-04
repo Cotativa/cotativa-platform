@@ -61,7 +61,6 @@ function cotativa_qa_host_report(string $root, ?array $caps = null): array
     foreach([
         'config/app.php',
         'config/database.php',
-        'config/mail.php',
         'storage/install.lock',
         'index.php',
         'admin/index.php',
@@ -70,6 +69,13 @@ function cotativa_qa_host_report(string $root, ?array $caps = null): array
         $abs=$root.'/'.$path;
         $add('installed:'.$path,is_file($abs) && !is_link($abs) && is_readable($abs),true);
     }
+
+    // Existing contact-mail adapter reads a local override when present,
+    // but the public source can safely fall back to the site email from DB.
+    $mailOverride=$root.'/config/mail.php';
+    $checks['optional:config/mail.php']=[
+        'status'=>(is_file($mailOverride) && is_readable($mailOverride))?'present':'optional-absent',
+    ];
 
     // No mkdir, touch, chmod or write: examine the nearest existing ancestor.
     // symlinks in the target path are denied to avoid following arbitrary roots.

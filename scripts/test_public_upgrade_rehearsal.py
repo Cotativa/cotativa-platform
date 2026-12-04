@@ -17,6 +17,7 @@ REQUIRED = (
     "app/bootstrap.php", "cron/worker.php", "recibo.php",
     "app/runtime.php", "admin/app/deploy_runtime_preflight.php",
     "app/service_hero_assets.php", "templates/service.php",
+    "app/contact_mail_config.php", "app/helpers.php",
 )
 
 
@@ -60,10 +61,14 @@ with tempfile.TemporaryDirectory(prefix="cotativa_upgrade_rehearsal_") as d:
         shutil.copyfile(script,root/"scripts"/script.name)
     for path in REQUIRED:
         put(root,path,b"<?php /* synthetic fixture */\n")
-    # Existing-host upgrade requires an explicit local preflight for untracked
-    # index.php and contact mail config; they must never be shipped to Git.
+    # Existing-host upgrade still requires a root index.php, while the
+    # mail override is optional because the public adapter supplies defaults.
     put(root,"admin/app/deploy_runtime_preflight.php",
-        b"<?php /* adm_deploy_public_upgrade_readiness( 'index.php' 'config/mail.php' */")
+        b"<?php /* adm_deploy_public_upgrade_readiness( 'index.php' */")
+    put(root,"app/contact_mail_config.php",
+        b"<?php function cot_contact_mail_config() {} /* config/mail.php site-default */")
+    put(root,"app/helpers.php",
+        b"<?php function send_contact_email() { require_once __DIR__.'/contact_mail_config.php'; cot_contact_mail_config([]); }")
     put(root,"templates/service.php",
         b"<?php cotativa_service_hero_asset('hero.webp',__DIR__); ?> service-hero-orbit")
     put(root,"app/service_hero_assets.php",b"<?php preg_match('/x/','y');")
@@ -89,7 +94,8 @@ with tempfile.TemporaryDirectory(prefix="cotativa_upgrade_rehearsal_") as d:
     assert '"production_release_ready": false' in okay,okay
     assert '"missing_source_root_index": true' in okay,okay
     assert '"host_verified": false' in okay,okay
-    assert "config/mail.php" in okay and "index.php" in okay,okay
+    assert '"public_contact_mail_adapter": true' in okay,okay
+    assert "config/mail.php" not in okay and "index.php" in okay,okay
     strict_output=run(root,[sys.executable,"scripts/public_release_preflight.py",
                             "--mode","audit"])
     assert '"ready": false' in strict_output,strict_output
@@ -101,8 +107,18 @@ with tempfile.TemporaryDirectory(prefix="cotativa_upgrade_rehearsal_") as d:
     commit(root,"synthetic missing host preflight")
     assert "Host-only index.php is not protected" in audit(1)
     put(root,"admin/app/deploy_runtime_preflight.php",
-        b"<?php /* adm_deploy_public_upgrade_readiness( 'index.php' 'config/mail.php' */")
+        b"<?php /* adm_deploy_public_upgrade_readiness( 'index.php' */")
     commit(root,"synthetic restored host preflight")
+    assert '"upgrade_only_candidate": true' in audit(0)
+
+    # An adapter that loses site-default fallback must block upgrade-only.
+    put(root,"app/contact_mail_config.php",
+        b"<?php function cot_contact_mail_config() {} /* config/mail.php */")
+    commit(root,"synthetic broken mail fallback")
+    assert "Public contact mail adapter fallback is missing" in audit(1)
+    put(root,"app/contact_mail_config.php",
+        b"<?php function cot_contact_mail_config() {} /* config/mail.php site-default */")
+    commit(root,"synthetic restored mail fallback")
     assert '"upgrade_only_candidate": true' in audit(0)
 
     # Unreviewed media must not be sneaked into a public checkout.

@@ -38,6 +38,14 @@ O formulário de contato chama `send_contact_email()`, que exige `config/mail.ph
 
 **Uma checagem de existência não comprova comportamento.** Homologar rotas do site e o formulário com destino de testes, sem enviar e-mails reais, somente após aprovar o ambiente isolado.
 
+## Ajuste da Etapa 12 — E-mail local opcional
+
+A exigência de `config/mail.php` descrita na Etapa 11 foi substituída por um adaptador público: `app/contact_mail_config.php`. Se o arquivo privado já existir, o adaptador o carrega **sem alterar sua execução**; na ausência, usa o endereço do site configurado por `app/bootstrap.php` e o remetente `site@<domínio>`. Isso não depende de senha SMTP no repositório.
+
+O relatório de HostGator agora apresenta `optional:config/mail.php` com `present` ou `optional-absent`, **sem bloquear o upgrade quando ausente**. O arquivo `index.php` da raiz, as credenciais de banco, o lock e a configuração do site seguem obrigatórios para a atualização de uma instalação existente.
+
+Não copiar o `config/mail.php` real para GitHub sem inspeção de código e credenciais. Homologar separadamente destinatário efetivo, remetente e funcionamento do formulário com dados sintéticos antes de qualquer troca de origem.
+
 ## O que exatamente o diagnóstico verifica
 
 | Item | Verificação | Limitação |

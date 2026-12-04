@@ -185,3 +185,16 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Nenhuma validação na HostGator ocorreu nesta etapa.** As 20 imagens hero seguem ausentes do público e com direitos pendentes; `deploy/release.json` permanece inexistente.
 
 **Validação CI PR #11:** cinco jobs aprovados (publicação/segredos, PHP 8.3, PHP 8.5, JavaScript e ZIP HTTPS). Auditoria direta PHP: `static_literal_require_edges=231`, `present_in_release=226`, `host_only=5`, `missing_unclassified=0`, `root_index_tracked=false`. O `index.php` principal permanece uma **dependência separada não versionada**, verificada apenas na hospedagem real, ainda não testada. O audit estrito totaliza **41 bloqueios** (20 mídias ausentes, 20 direitos pendentes e 1 front controller não versionado); o ensaio de upgrade existente registra `host_verified=false`. Nenhuma release ou implantação publicada.
+
+
+## Etapa 12 — Adaptador público de e-mail preservando configuração do host (em revisão)
+
+- Verificado que `config/mail.php` **não tem histórico rastreado** nos repositórios privado e público consultados; não é possível afirmar que o arquivo real não contenha credenciais sem inspecioná-lo na HostGator. **Não copiamos esse arquivo.**
+- Criado `app/contact_mail_config.php` público e instalado pelo allowlist, sem credenciais: carrega o `config/mail.php` existente quando presente e aceita o retorno atual `to`/`from`; quando ausente usa o e-mail do site (alimentado por `runtime_setting('site_email')`) e o remetente `site@` mais domínio. Não escreve banco, não envia SMTP e não altera a função original `mail()`.
+- `app/helpers.php::send_contact_email()` usa o novo adaptador; banco de dados e credenciais permanecem privados.
+- A exigência de `config/mail.php` foi retirada do pré-flight de upgrade público porque agora há fallback. `scripts/hostgator_readiness.php` informa o override como opcional, sem imprimir seus dados. `index.php` principal permanece obrigatório no host.
+- `scripts/runtime_dependency_audit.py` deixa de isentar `config/mail.php` de requires incondicionais, bloqueando regressões; `scripts/public_upgrade_rehearsal.py` exige o novo adaptador e mantém estrita a política de mídias. O manifesto completo também exige esse arquivo público.
+- Testes PHP 8.3/8.5 resolvem os e-mails com arquivo ausente, existente, parcial e arquivo PHP local que consulta funções do runtime — tudo com endereços sintéticos, **sem envio de e-mail**.
+- Documentação: `migration/RELEASE_READINESS.md` e `migration/HOSTGATOR_COMPATIBILITY.md`.
+
+**Pendente:** inspecionar e testar o override real da HostGator e o formulário em homologação; auditar/versão do roteador raiz `index.php`; revisão de direitos das 20 WebP hero; a release pública segue bloqueada e produção intacta.
