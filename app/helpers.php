@@ -264,9 +264,10 @@ function clean_multiline(string $value, int $max = 3000): string
 function send_contact_email(array $data): bool
 {
     global $config;
-    $mailConfig = require __DIR__ . '/../config/mail.php';
-    $to = (string)($mailConfig['to'] ?? $config['email']);
-    $from = (string)($mailConfig['from'] ?? ('site@' . parse_url($config['base_url'], PHP_URL_HOST)));
+    require_once __DIR__ . '/contact_mail_config.php';
+    $mailConfig = cot_contact_mail_config($config);
+    $to = $mailConfig['to'];
+    $from = $mailConfig['from'];
     $subject = 'Novo contato pelo site Cotativa — ' . ($data['service'] ?: 'Projeto digital');
 
     $body = "Novo contato recebido pelo cotativa.com\n\n";
