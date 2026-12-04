@@ -110,7 +110,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 
 **Validação do PR #5:** verificação de publicação, testes sintéticos de geração e adulteração de manifesto, sintaxe PHP 8.3/8.5 e JavaScript concluídos com sucesso. Auditoria do commit testado: 298 arquivos instaláveis; 40 mídias ausentes e 40 aprovações de direitos pendentes. O relatório distingue 80 bloqueios (duas condições por arquivo) e não publica release.
 
-## Etapa 6 — Proveniência CC0 e recuperação integral do Dot Office (em revisão)
+## Etapa 6 — Proveniência CC0 e recuperação integral do Dot Office (integrada à main em 04/12/2026 via PR #6)
 
 - **18 modelos GLB de móveis Kenney**: conferidos individualmente com `Hidencod/tge-assets` (pacote `furniture-kit`), com **SHA Git blob SHA-1 e tamanho idênticos em 18/18 arquivos**. A Kenney identifica o pacote como CC0 em https://kenney.nl/assets/furniture-kit.
 - **2 buffers BIN dos personagens Quaternius**: conferidos byte a byte via Git SHA contra a versão Standard de `NafisRayan/Animate-Rigged-Humanoid-No-Blender`. `human_female.bin` = `Superhero_Female_FullBody.bin`; `human_male.bin` = `Superhero_Male_FullBody.bin`. A fonte contém `License_Standard.txt` CC0 e o criador confirma em https://quaternius.com/packs/universalbasecharacters.html.
@@ -118,3 +118,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Documentação detalhada, fontes e ressalvas em `migration/ASSET_PROVENANCE.md`. A comparação exata dos personagens se refere aos BIN; os arquivos GLTF descritivos já eram públicos e não são idênticos à origem.
 - **20 imagens hero WebP continuam ausentes e aguardando prova de direitos**: o commit privado de inclusão no baseline de setembro de 2026 não comprova autoria nem direito de redistribuição pública.
 - A release `deploy/release.json` permanece ausente, por segurança. Não houve alteração de origem, deploy, SMTP, filas, banco ou cron de produção.
+
+**Validação CI do PR #6:** segurança/publicação, inventário SHA, PHP 8.3, PHP 8.5 e JS concluídos com sucesso. Diagnóstico pós-recuperação: **57 arquivos de mídia esperados, 37 presentes, 20 ausentes e 0 erros de integridade**. Pré-flight de release: 318 caminhos instaláveis, 20 mídias ausentes e 20 aprovações pendentes, release bloqueada conforme política.
