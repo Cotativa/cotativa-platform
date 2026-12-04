@@ -20,6 +20,11 @@ REQUIRED_FALLBACK = (
     "app/runtime.php",
     "admin/app/deploy_runtime_preflight.php",
 )
+# Root index.php has not been included in either source tree. An upgrade of
+# an existing installation may preserve its host-owned router, but a full
+# source release cannot claim completeness without a tracked root controller.
+HOST_ONLY_REQUIRED = ("config/app.php", "config/database.php", "config/mail.php",
+                      "storage/install.lock")
 
 def audit_upgrade() -> tuple[dict, list[str]]:
     sha = strict.git("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
@@ -45,6 +50,19 @@ def audit_upgrade() -> tuple[dict, list[str]]:
     removable = {"PENDING_RIGHTS: " + p for p in omitted} | {
         "MISSING_MEDIA: " + p for p in omitted
     }
+    # Waive only the missing root controller during an EXISTING-HOST upgrade
+    # when the installed version is required by the local runtime preflight.
+    router_path = "index.php"
+    host_router_required = router_path not in eligible
+    preflight_path = "admin/app/deploy_runtime_preflight.php"
+    if host_router_required and preflight_path in tree:
+        preflight_bytes = strict.blob(tree[preflight_path][1])
+        if (b"'index.php'" in preflight_bytes
+                and b"'config/mail.php'" in preflight_bytes
+                and b"adm_deploy_public_upgrade_readiness(" in preflight_bytes):
+            removable.add("MISSING_RUNTIME_FILE: index.php")
+        else:
+            blockers.append("Host-only index.php is not protected by the runtime preflight")
     blockers.extend(x for x in errors if x not in removable)
     if not omitted and strict_status["rights_pending"]>0:
         blockers.append("Unresolved media rights not recognized as optional omissions")
@@ -75,6 +93,10 @@ def audit_upgrade() -> tuple[dict, list[str]]:
         "optional_omitted_heroes": len(omitted),
         "other_blockers": len(blockers),
         "requires_configured_host": True,
+        "host_verified": False,
+        "missing_source_root_index": host_router_required,
+        "host_only_required_paths": sorted(list(HOST_ONLY_REQUIRED)
+                                           + (["index.php"] if host_router_required else [])),
         "requires_host_rollback_test": True,
     }
     return status, blockers

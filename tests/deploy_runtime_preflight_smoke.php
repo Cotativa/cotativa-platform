@@ -37,9 +37,25 @@ try {
     foreach([
         'config/app.php'=>"<?php return ['name'=>'Synthetic'];",
         'config/database.php'=>"<?php return [];",
+        'config/mail.php'=>"<?php return ['to'=>'qa@example.invalid'];",
         'storage/install.lock'=>"fixture",
+        'index.php'=>"<?php /* fixture root router */",
         'admin/index.php'=>"<?php /* fixture */",
     ] as $path=>$value)$copy($path,$value);
+
+    @unlink($root.'/config/mail.php');
+    $missingMail=adm_deploy_public_upgrade_readiness($public,$root,true,'database',$fakeDb);
+    expect_runtime(!$missingMail['ok']
+        && in_array('config/mail.php',$missingMail['missing'],true),
+        'Missing contact-mail configuration must block public upgrade');
+    $copy('config/mail.php',"<?php return ['to'=>'qa@example.invalid'];");
+
+    @unlink($root.'/index.php');
+    $missingIndex=adm_deploy_public_upgrade_readiness($public,$root,true,'database',$fakeDb);
+    expect_runtime(!$missingIndex['ok']
+        && in_array('index.php',$missingIndex['missing'],true),
+        'Missing site root controller must block public upgrade');
+    $copy('index.php',"<?php /* fixture root router */");
 
     $ready=adm_deploy_public_upgrade_readiness($public,$root,true,'database',$fakeDb);
     expect_runtime($ready['ok']===true
@@ -80,7 +96,7 @@ try {
     echo "DEPLOY_RUNTIME_PREFLIGHT_SMOKE_OK\n";
 }finally{
     foreach([
-        'config/app.php','config/database.php','storage/install.lock','admin/index.php',
+        'config/app.php','config/database.php','config/mail.php','storage/install.lock','index.php','admin/index.php',
         'data/services.php','data/articles.php','data/cases.php',
         'data/segments.json','data/categories.json',
     ] as $f)@unlink($root.'/'.$f);

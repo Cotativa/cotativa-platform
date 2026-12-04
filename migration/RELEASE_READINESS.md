@@ -98,6 +98,22 @@ O teste externo é **opcional e explicitamente opt-in**: `--network-sha=<commit 
 
 Procedimento completo e cuidados em `migration/HOSTGATOR_COMPATIBILITY.md`.
 
+## Etapa 11 — Contrato do front controller e auditoria de dependências PHP
+
+Uma comparação da árvore pública e da árvore atual da origem privada constatou que **nenhuma delas contém `index.php` na raiz do repositório**. Isso não prova que o arquivo não exista na HostGator — apenas que **não há origem Git auditável** para substituir esse front controller num release completo.
+
+Também foi verificada a dependência de `app/helpers.php`: a função `send_contact_email()` carrega diretamente `config/mail.php`, que deve permanecer **privado/local à instalação**. Não publicar `config/mail.php` ou seu conteúdo no Git público.
+
+Proteções adicionadas:
+- **Release completa:** `scripts/public_release_preflight.py` inclui `index.php` nos arquivos essenciais de release. Até existir um `index.php` versão pública auditada, o modo estrito continuará bloqueado também por essa ausência.
+- **Upgrade de uma instalação existente:** o diagnóstico PHP do Deploy Center (`adm_deploy_public_upgrade_readiness`) passa a exigir que `index.php` e `config/mail.php` existam e sejam legíveis no **servidor que já funciona**, além dos requisitos anteriores. Não cria nenhum deles.
+- **Diagnóstico HostGator CLI:** informa `installed:index.php` e `installed:config/mail.php` sem ler nem expor conteúdo.
+- **Audit de links diretos PHP:** `python3 scripts/runtime_dependency_audit.py --assert` varre somente `require/include __DIR__ . '/arquivo-literal'` na árvore Git e rejeita dependências diretas ausentes, exceto arquivos classificados explicitamente como **host-only**. Inclui teste sintético. **Não valida includes dinâmicos**, front controller de produção, Composer, conteúdo do banco, SMTP ou a URL de roteamento.
+
+O relatório de upgrade separa uma exceção **somente para o `index.php` que já precisa existir na hospedagem** (`host_verified: false`); ele não promove isso a release completa e exige que o pré-check da hospedagem continue verificando os dois arquivos. Isso é um bloqueio de segurança auditável, não uma conclusão de homologação.
+
+**Próxima validação necessária:** conferir `index.php` e a configuração mail **sem copiar credenciais** para repositórios públicos; planejar como versionar um front controller próprio revisado, compatível com as rotas atuais, em revisão de código separada. Isso deverá ser feito antes de permitir release completa.
+
 ## Verificações externas que permanecem obrigatórias
 
 1. Revisão humana de segredos, licenças e dependências: os scanners heurísticos não cobrem todas as formas de credencial nem certificam direitos.

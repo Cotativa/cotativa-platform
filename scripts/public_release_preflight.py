@@ -27,7 +27,7 @@ ROOT_FILES = {"index.php", "robots.txt", "sitemap.php", "pagamento.php",
               "recibo.php", "diagnostico-site.php", "site-intelligence-api.php"}
 BLOCK_PREFIX = ("config/", "storage/", ".git/", ".github/", "vendor/", "node_modules/")
 BLOCK_NAME = {"secrets.php", "database.php", ".env", ".htaccess"}
-ESSENTIAL = {"admin/index.php", "admin/api/deploy.php", "admin/app/deploy_center.php",
+ESSENTIAL = {"index.php", "admin/index.php", "admin/api/deploy.php", "admin/app/deploy_center.php",
              "admin/app/deploy_public_archive.php", "admin/app/core.php",
              "app/bootstrap.php", "cron/worker.php", "recibo.php"}
 

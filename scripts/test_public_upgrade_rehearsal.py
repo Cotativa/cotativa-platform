@@ -60,6 +60,10 @@ with tempfile.TemporaryDirectory(prefix="cotativa_upgrade_rehearsal_") as d:
         shutil.copyfile(script,root/"scripts"/script.name)
     for path in REQUIRED:
         put(root,path,b"<?php /* synthetic fixture */\n")
+    # Existing-host upgrade requires an explicit local preflight for untracked
+    # index.php and contact mail config; they must never be shipped to Git.
+    put(root,"admin/app/deploy_runtime_preflight.php",
+        b"<?php /* adm_deploy_public_upgrade_readiness( 'index.php' 'config/mail.php' */")
     put(root,"templates/service.php",
         b"<?php cotativa_service_hero_asset('hero.webp',__DIR__); ?> service-hero-orbit")
     put(root,"app/service_hero_assets.php",b"<?php preg_match('/x/','y');")
@@ -83,9 +87,23 @@ with tempfile.TemporaryDirectory(prefix="cotativa_upgrade_rehearsal_") as d:
     assert '"upgrade_only_candidate": true' in okay,okay
     assert '"optional_omitted_heroes": 1' in okay,okay
     assert '"production_release_ready": false' in okay,okay
+    assert '"missing_source_root_index": true' in okay,okay
+    assert '"host_verified": false' in okay,okay
+    assert "config/mail.php" in okay and "index.php" in okay,okay
     strict_output=run(root,[sys.executable,"scripts/public_release_preflight.py",
                             "--mode","audit"])
     assert '"ready": false' in strict_output,strict_output
+
+    # If protection for the host-only controller disappears, source-only
+    # upgrades must no longer be categorized as valid candidates.
+    put(root,"admin/app/deploy_runtime_preflight.php",
+        b"<?php /* removed local runtime checks */")
+    commit(root,"synthetic missing host preflight")
+    assert "Host-only index.php is not protected" in audit(1)
+    put(root,"admin/app/deploy_runtime_preflight.php",
+        b"<?php /* adm_deploy_public_upgrade_readiness( 'index.php' 'config/mail.php' */")
+    commit(root,"synthetic restored host preflight")
+    assert '"upgrade_only_candidate": true' in audit(0)
 
     # Unreviewed media must not be sneaked into a public checkout.
     put(root,hero,b"unapproved synthetic hero")

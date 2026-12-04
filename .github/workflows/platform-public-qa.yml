@@ -32,6 +32,10 @@ jobs:
         run: python3 scripts/public_release_preflight.py --mode audit
       - name: Rehearse public upgrade with only unlicensed heroes omitted
         run: python3 scripts/public_upgrade_rehearsal.py --assert
+      - name: Check literal runtime includes and source-only prerequisites
+        run: |
+          python3 scripts/test_runtime_dependency_audit.py
+          python3 scripts/runtime_dependency_audit.py --assert
       - name: Block incomplete, modified, or unapproved production releases
         shell: bash
         run: |
