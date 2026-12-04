@@ -37,6 +37,32 @@ Para cada arquivo, registrar ao menos uma das seguintes evidências comprovávei
 
 Somente após conferir os arquivos, alterar seu `publication_status` para `reviewed_and_approved` e registrar `rights_evidence` individual com fonte, licença/autorização, responsável e data. Não inventar ou preencher automaticamente aprovações de imagens de origem incerta.
 
+## Etapa 7 — Auditoria dos contêineres WebP privados (04/12/2026)
+
+Uma leitura técnica **somente leitura** dos 20 blobs de `assets/img/heroes/` na origem `Cotativa/cotativa-admin` confirmou:
+
+- **20/20 arquivos WEBP válidos como contêiner RIFF**, com apenas o chunk `VP8 ` de pixels em cada arquivo.
+- **0/20 chunks de metadados EXIF, XMP, ICCP ou C2PA**. Não há metadados embutidos de fotógrafo, software, licença ou cadeia de geração que possam ser usados como prova de redistribuição.
+- Todos os hashes Git do inventário continuam correspondendo aos blobs da origem privada. A origem do commit baseline de 19/09/2026, já mencionada acima, é um **registro de entrada no Git**, não uma prova de autoria.
+- **Nenhuma das 20 imagens foi marcada como aprovada**, copiada para o público ou incluída em `deploy/release.json`.
+
+A ausência de metadados **não prova violação**; a ausência de evidência de licença **não autoriza** redistribuição. Não é adequado usar o nome do arquivo ou a aparência como declaração de direitos.
+
+### Fallback para site de serviços sem a mídia
+
+Em `templates/service.php`, uma página de serviço agora confirma que a imagem `.webp` existe no filesystem local antes de referenciá-la no CSS. Quando ela não existe, exibe o componente visual `service-hero-orbit` já existente no tema. Se a versão desktop existir, mas a versão mobile não, reutiliza a desktop, sem gerar URLs inexistentes.
+
+O verificador aceita apenas nomes locais `[a-z0-9-]+.webp` e rejeita caminhos arbitrários, arquivos vazios e links simbólicos. O fallback **não elimina** imagens já presentes na hospedagem: o mesmo template continua exibindo as WebP originais quando os arquivos locais existem.
+
+Esse ajuste é uma correção de **resiliência visual** e **não é autorização de publicação**. Os 20 arquivos continuam fora do repositório público e o gerador de release permanece bloqueado por direitos e completude.
+
+### Próximos caminhos comprováveis
+
+1. Documentar autoria/cessão/licença por arquivo original, com evidência do criador e permissão de republicação; ou
+2. Substituir as 20 mídias por novos materiais próprios ou de licença comercial inequívoca, registrar a origem, imagem, hash e revisão **sem copiar** a imagem antiga.
+
+Não é correto atribuir licença às imagens existentes com base apenas no histórico de commit ou metadados ausentes.
+
 ## Política de liberação
 
 O inventário final do Git público compreende **57 binários**: 17 de identidade visual, 20 do Dot Office aprovados nesta etapa e **20 imagens hero pendentes**.
