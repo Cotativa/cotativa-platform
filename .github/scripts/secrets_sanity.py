@@ -25,6 +25,11 @@ for item in paths:
     if not item:
         continue
     name = item.decode("utf-8", errors="replace")
+    if name == "storage/logs/.htaccess":
+        # Explicit deny-all rule is a security control, not an operational log.
+        if Path(name).read_bytes() != b"Require all denied\\n":
+            problems.append((name, "unapproved storage access-control file"))
+        continue
     if (name in blocked_names or name == ".env" or name.startswith(".env.")
             or name.startswith(blocked_prefixes) or name.lower().endswith(blocked_extensions)):
         problems.append((name, "forbidden file path"))
