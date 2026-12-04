@@ -40,6 +40,8 @@ final class SyntheticDeployStatement
             ];
         } elseif(str_contains($this->sql,'INSERT INTO deploy_events')){
             $this->db->events[]=$params;
+        } elseif(str_contains($this->sql,'SELECT * FROM deploy_backups WHERE run_id=')){
+            // Read-only query: fetchAll() returns the in-memory snapshots.
         } elseif(str_contains($this->sql,'UPDATE deploy_runs SET rolled_back_at')){
             $this->db->rolledBack[]=(int)$params[0];
         } else {
