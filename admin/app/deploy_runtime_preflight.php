@@ -68,7 +68,7 @@ function adm_deploy_public_upgrade_readiness(
             }else{
                 // Table name is a hardcoded constant from the allowlist above.
                 try{
-                    $row=adm_db()->query("SELECT slug,payload_json FROM \`$table\` LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+                    $row=adm_db()->query('SELECT slug,payload_json FROM `'.$table.'` LIMIT 1')->fetch(PDO::FETCH_ASSOC);
                     $databaseReady=is_array($row)
                         && trim((string)($row['slug']??''))!==''
                         && is_array(json_decode((string)($row['payload_json']??''),true));
