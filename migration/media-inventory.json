@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "origin": "Cotativa/cotativa-admin",
+  "origin_commit": "bba4e11cf90cff5564d53d48d19328fd0de4cd35",
+  "snapshot_date": "2026-12-04",
+  "policy": "Release requires every required file, exact Git blob SHA and explicit rights review.",
+  "assets": [
+    {
+      "path": "admin/assets/dot-office/models/furniture/bookcaseopen.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "9a0cce7691e94277f3409719e9e68c910c25aa2c",
+      "size_bytes": 18020,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/chairdesk.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "131101f3dbc72f41ca624ddd77ce53d8bafea9ed",
+      "size_bytes": 39016,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/computerscreen.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "c509093d35ee40bb6791dde9ad8e9de4bc3348dd",
+      "size_bytes": 6404,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/desk.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "8ca187070cd666239ab1d93dda2e98105f7de776",
+      "size_bytes": 15048,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/doorwayfront.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "3cddbff68df597aa34c2ce91b1e5d01119af758c",
+      "size_bytes": 13016,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/kitchencoffeemachine.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "f10641b44f34270570796a6115e524b53a4ecb71",
+      "size_bytes": 13332,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/lamproundfloor.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "69f7c9df4fb9e2fb327c59f3b20e8669faf7df0d",
+      "size_bytes": 6600,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/laptop.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "5a30fe5caac134e2c14aa9ee50a258bc11e456ba",
+      "size_bytes": 5540,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/loungechair.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "fb3537daa44d3fa6ae3d13344dff5e726c82df2f",
+      "size_bytes": 9648,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/loungesofa.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "7761b15cc9d53b9cd5e28d5a5dc5eaea72a648a7",
+      "size_bytes": 9644,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/plantsmall1.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "6c64ddaef49e831446cf673d9d8c6c37e446928b",
+      "size_bytes": 8224,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/pottedplant.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "774d659a2d2be3f9af3fea78e13b2f250fdbb262",
+      "size_bytes": 7576,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/rugrectangle.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "2ca3bb1a8a54f863d782c62d2bcc32bb15c9a733",
+      "size_bytes": 3188,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/sidetabledrawers.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "a801b290f9cd51a0dec7d5e0777ad839a727969d",
+      "size_bytes": 19072,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/table.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "8add1baf8a97bd813524a441c947a9e1457f4b13",
+      "size_bytes": 8196,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/tablecoffee.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "945caf455a089fcdd2dbe909db6f78326b9b4cc3",
+      "size_bytes": 8256,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/televisionmodern.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "f047576f3d77a469e59059b1ae0aa1cdbbae7d0f",
+      "size_bytes": 6368,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/trashcan.glb",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "7c7d381cd693c9ffcc37a520750f5eb6de56f462",
+      "size_bytes": 6452,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/human_female.bin",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "6e6507c85a4993e97d31f187b4d0715af300400d",
+      "size_bytes": 990808,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "admin/assets/dot-office/models/human_male.bin",
+      "kind": "dot_office_model",
+      "git_blob_sha1": "54309de6c6ccad823a8ced11056f4013b197b1c6",
+      "size_bytes": 720076,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/apple-touch-icon.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "ff23acf7521f0b65fe1422867ab5d0f4d1b0cf00",
+      "size_bytes": 6412,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/cotativa-logo-pdf-premium.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "f58fc3ae4ac48cbdfc6fffb0452dd55f798939ae",
+      "size_bytes": 7688,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/favicon-32.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "faf80b228c4038f5aeb08037947ffafe9395134b",
+      "size_bytes": 611,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/heroes/gestao-trafego-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "0ab42e0578f84237b1f261cc24acff999f2ed959",
+      "size_bytes": 49830,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/gestao-trafego-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "d01b90e30805ec4dcf106911ed3ed563295677b3",
+      "size_bytes": 62906,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/google-ads-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "eed7f9c33d57218e51e2a2f7f5d63d54a93518ef",
+      "size_bytes": 44700,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/google-perfil-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "d7c10f81fae780f2a12b2e9419c3045a55251171",
+      "size_bytes": 43660,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/google-perfil-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "b63da416ded479f057fc11365da8ab77284cc161",
+      "size_bytes": 60482,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/identidade-visual-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "a448c2f48bce355ef0568e683917588638bb91c6",
+      "size_bytes": 49752,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/identidade-visual-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "ee153cd12ddf7a6bb82d9275b87a5e9d22d1a1fb",
+      "size_bytes": 53090,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/landing-pages-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "b24345a9b3ceccc25030cb42c566bb7ec6b7be47",
+      "size_bytes": 35144,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/landing-pages-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "aecef371deca31bed1598a180cfb94275f99fa20",
+      "size_bytes": 37484,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/meta-ads-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "165edc9a14136df5472cde2665ce4b2844eace4a",
+      "size_bytes": 65772,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/otimizacao-sites-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "85cf68c427835762cfca85f0b1d0b9184b4eadb9",
+      "size_bytes": 45262,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/otimizacao-sites-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "4a3d0843138b276fd81808280bbf4a59a9b0849c",
+      "size_bytes": 42952,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/seo-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "8c7cb0226adba5a1851d049ebaae60407810d557",
+      "size_bytes": 64518,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/seo-local-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "60af8d97088f38ce647ed9518722917d68a7b42b",
+      "size_bytes": 80574,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/seo-local-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "1bdc18a9f237393c3185832ac158042f283c1ba5",
+      "size_bytes": 47160,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/site-institucional-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "58b638b0e74bb30fc1f5ca67980265918dcc8dec",
+      "size_bytes": 53676,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/site-institucional-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "69fa097fb78af3cb03baa8dd77b38dfa406221ee",
+      "size_bytes": 54820,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/sites-php-hero-mobile.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "48e81c3e4fbb1c3fc3be20634dafda3e6334122a",
+      "size_bytes": 35096,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/sites-php-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "e2384c540e33fb157ce90ce698c90a9fcc51cb3e",
+      "size_bytes": 50814,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/heroes/websites-hero.webp",
+      "kind": "site_hero",
+      "git_blob_sha1": "57ced459644892ccfb97ab194f6883c13127d0a3",
+      "size_bytes": 39448,
+      "publication_status": "pending_rights_review"
+    },
+    {
+      "path": "assets/img/icon-192.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "b6aa739c537a4a67df37e95e925fdf8be8260e5a",
+      "size_bytes": 7031,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/icon-512.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "0cbe59723e1ee086882eadc06728a76bbe8f98c2",
+      "size_bytes": 36308,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa-claro.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "eb17a96bfdf98c6e261e3043f7214fd795c0650c",
+      "size_bytes": 183491,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa-claro.webp",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "b98fd4af173b851545c827df96af1e6c75a06f85",
+      "size_bytes": 106074,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal-claro.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "e6e5827b7ba07ca87538ed4c2d4d22935d2f17e0",
+      "size_bytes": 28291,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal-claro.webp",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "6b732a5428fc55d02bac1ec74c3c25962dfad149",
+      "size_bytes": 19194,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "9839c17aaf012daf644203b03940a2f59cd1a4b8",
+      "size_bytes": 42059,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal.webp",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "a1788286f672aa578a060f46b3465c7166de32b4",
+      "size_bytes": 22610,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "48f4161a6f826e595fa096f1e7045de4ee08be81",
+      "size_bytes": 320074,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/logo-cotativa.webp",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "fec4b41c2b4ae0b8659501f6343860bb52e5e10e",
+      "size_bytes": 118014,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa-claro.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "02dac636be7411bc83a01dd719047a581cfae978",
+      "size_bytes": 50332,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa-claro.webp",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "0cee71d72ef3370cbf4fa722796a2153ecd0c0e1",
+      "size_bytes": 24176,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa.png",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "8424a8f886441736e0ad190605e1e0847fe8d262",
+      "size_bytes": 111276,
+      "publication_status": "migrated_brand"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa.webp",
+      "kind": "cotativa_brand",
+      "git_blob_sha1": "e99599a8e39f521e50f1e64f837e35d7fbec6a79",
+      "size_bytes": 30790,
+      "publication_status": "migrated_brand"
+    }
+  ]
+}
