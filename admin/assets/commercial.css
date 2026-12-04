@@ -1,0 +1,120 @@
+/* Cotativa Comercial · Painel de Interesse + CRM Leads, v4.29.45 */
+.cot-commercial-shell{display:grid;gap:19px;min-width:0}
+.cot-commercial-hero{display:flex;gap:25px;justify-content:space-between;align-items:flex-start;position:relative;overflow:hidden;padding:30px;border-radius:22px;border:1px solid #173e59;background:linear-gradient(122deg,#081b2b 0%,#113854 75%,#1a4f64 100%);color:#fff;box-shadow:0 15px 40px rgba(9,31,47,.13)}
+.cot-commercial-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(129,204,204,.21);border-radius:50%;right:-75px;top:-160px;pointer-events:none}
+.cot-commercial-hero>div{position:relative;z-index:1;max-width:850px;min-width:0}
+.cot-commercial-hero .eyebrow{color:#9adecf;font-size:11px;letter-spacing:.11em;font-weight:900}
+.cot-commercial-hero h2{color:#fff;font-size:30px;line-height:1.2;margin:8px 0 12px;letter-spacing:-.025em}
+.cot-commercial-hero p{margin:0;font-size:13px;line-height:1.75;color:#d1dee8}
+.cot-commercial-hero-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cot-commercial-live{z-index:1;flex:0 0 auto;padding:9px 12px;font-size:10px;font-weight:900;letter-spacing:.065em;border-radius:50px;white-space:nowrap;border:1px solid rgba(255,255,255,.24);color:#cddce8;background:rgba(255,255,255,.08)}
+.cot-commercial-live.on{color:#a9f8ce;border-color:#397f67}
+.cot-commercial-live.off{color:#f7d0a8;border-color:#ae7844}
+.cot-commercial-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.cot-commercial-kpis article{border:1px solid var(--border,#dce7ed);background:var(--panel,#fff);border-radius:15px;padding:18px;min-width:0}
+.cot-commercial-kpis article.good{box-shadow:inset 0 3px 0 #51b68a}
+.cot-commercial-kpis article.warn{box-shadow:inset 0 3px 0 #d79c50}
+.cot-commercial-kpis span{display:block;color:var(--muted,#768999);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:850;line-height:1.45}
+.cot-commercial-kpis strong{display:block;margin:7px 0 4px;color:var(--text,#16394f);font-size:27px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cot-commercial-kpis small{display:block;color:var(--muted,#748798);font-size:10px;line-height:1.45}
+.cot-commercial-table-wrap{overflow-x:auto;max-width:100%}
+.cot-commercial-table{border-collapse:collapse;width:100%;min-width:490px;font-size:12px}
+.cot-commercial-table th{font-size:10px;letter-spacing:.05em;font-weight:900;text-transform:uppercase;color:var(--muted,#758595);text-align:left;padding:12px;border-bottom:1px solid var(--border,#e0eaf0);white-space:nowrap}
+.cot-commercial-table td{padding:13px 12px;border-bottom:1px solid var(--border,#edf1f4);vertical-align:top;color:var(--text,#26485d)}
+.cot-commercial-table tr:last-child td{border-bottom:none}
+.cot-commercial-table td strong{display:block;font-weight:800;line-height:1.35}
+.cot-commercial-table td small{display:block;color:var(--muted,#798b9a);font-size:10px;margin-top:3px;line-height:1.45;overflow-wrap:anywhere}
+.cot-commercial-disclaimer{font-size:11px;line-height:1.65;color:var(--muted,#738492);margin:0;padding:8px 5px}
+.cot-interest-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 17px}
+.cot-periods{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cot-periods strong{font-size:12px;color:var(--muted,#758595);margin-right:8px}
+.cot-periods a{text-decoration:none;border-radius:10px;padding:9px 12px;color:var(--text,#224f67);border:1px solid var(--border,#dce7ed);font-size:12px;font-weight:850;background:var(--panel,#fff)}
+.cot-periods a.active{background:#174c68;border-color:#174c68;color:#fff}
+.cot-interest-toggle{margin:0}
+.cot-interest-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.cot-interest-columns>.panel{padding:20px;min-width:0}
+.cot-interest-trend{padding:21px}
+.cot-interest-chart{min-height:215px;display:flex;align-items:stretch;gap:4px;padding:16px 6px 3px;border-top:1px solid var(--border,#ebf0f4);overflow-x:auto}
+.cot-interest-chart-day{flex:1 0 22px;min-width:22px;max-width:90px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;text-align:center}
+.cot-interest-chart-bars{height:170px;display:flex;gap:3px;justify-content:center;align-items:flex-end}
+.cot-interest-chart-bars i{display:block;flex:0 1 13px;max-width:13px;min-width:5px;border-radius:5px 5px 1px 1px}
+.cot-interest-chart-bars i.views,.cot-interest-legend i.views{background:#478bb6}
+.cot-interest-chart-bars i.whatsapp,.cot-interest-legend i.whatsapp{background:#39b77e}
+.cot-interest-chart-day small{font-size:9px;color:var(--muted,#718393)}
+.cot-interest-legend{display:flex;gap:20px;margin:9px 8px 0}
+.cot-interest-legend span{font-size:11px;color:var(--muted,#758595);display:flex;align-items:center;gap:6px}
+.cot-interest-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.cot-interest-highlight{font-weight:900;color:#23835b!important;font-variant-numeric:tabular-nums}
+.cot-crm-stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.cot-crm-stages a{display:grid;gap:8px;text-decoration:none;padding:12px;border-radius:13px;border:1px solid var(--border,#dce7ed);background:var(--panel,#fff);color:var(--text,#203c50)}
+.cot-crm-stages a.active{border-color:#398d78;box-shadow:inset 0 3px 0 #4aba94}
+.cot-crm-stages a span{font-size:11px;color:var(--muted,#748597)}
+.cot-crm-stages a strong{font-size:19px;font-variant-numeric:tabular-nums}
+.cot-crm-new{padding:18px}
+.cot-crm-new summary{font-size:14px;font-weight:850;color:var(--text,#194761);cursor:pointer}
+.cot-crm-new details[open] summary{margin-bottom:15px}
+.cot-crm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cot-crm-form-grid label{display:grid;gap:6px;min-width:0}
+.cot-crm-form-grid label.wide{grid-column:1/-1}
+.cot-crm-form-grid label>span{font-size:11px;font-weight:850;color:var(--muted,#6f8294)}
+.cot-crm-form-grid input,.cot-crm-form-grid select,.cot-crm-form-grid textarea,.cot-crm-filters input,.cot-crm-filters select{width:100%;min-width:0;min-height:43px;padding:9px 11px;font:inherit;font-size:12px;color:var(--text,#1b3a50);background:var(--panel,#fff);border:1px solid var(--border,#d5e2eb);border-radius:10px}
+.cot-crm-form-grid textarea{min-height:90px;resize:vertical}
+.cot-crm-form-grid>.btn{justify-self:start;grid-column:1/-1}
+.cot-crm-list{padding:20px}
+.cot-crm-filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:15px}
+.cot-crm-filters label{display:grid;gap:6px;flex:1 1 150px;min-width:0}
+.cot-crm-filters label:first-of-type{flex:2 1 250px}
+.cot-crm-filters label>span{font-size:10px;font-weight:850;color:var(--muted,#6f8294)}
+.cot-crm-filters>.btn{min-height:43px}
+.cot-crm-stage-label{font-size:11px;font-weight:900;padding:4px 9px;border-radius:30px;color:#176d56;background:#e8f8ef}
+.cot-crm-overdue{font-weight:900;color:#b85d35!important}
+.cot-crm-table{min-width:850px}
+.cot-crm-pagination{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-top:15px;font-size:12px}
+.cot-crm-pagination a{color:#2b759a;font-weight:850;text-decoration:none}
+.cot-crm-detail{padding:23px}
+.cot-crm-detail-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px}
+.cot-crm-edit{display:grid;gap:15px}
+.cot-crm-timeline{border-left:1px solid var(--border,#e0e9ee);padding-left:20px;max-height:710px;overflow:auto}
+.cot-crm-timeline h3{font-size:15px;margin:0 0 12px;color:var(--text,#1d445a)}
+.cot-crm-timeline article{padding:10px 12px;border:1px solid var(--border,#e0e8ed);border-radius:11px;margin-bottom:10px;background:var(--panel,#fff)}
+.cot-crm-timeline article strong{font-size:12px;color:var(--text,#21475e);display:block}
+.cot-crm-timeline article small{display:block;color:var(--muted,#7b8d9b);font-size:10px;margin:3px 0}
+.cot-crm-timeline article p{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--text,#31556b);overflow-wrap:anywhere}
+@media(max-width:1250px){.cot-commercial-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cot-crm-stages{grid-template-columns:repeat(4,minmax(0,1fr))}.cot-crm-detail-grid{grid-template-columns:1fr}.cot-crm-timeline{border-left:0;border-top:1px solid var(--border,#e0e9ee);padding-left:0;padding-top:17px}}
+@media(max-width:870px){.cot-interest-columns{grid-template-columns:1fr}.cot-commercial-hero{padding:22px;flex-direction:column}.cot-commercial-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cot-crm-stages{grid-template-columns:repeat(3,minmax(0,1fr))}.cot-interest-toolbar{align-items:stretch;flex-wrap:wrap}.cot-crm-filters{flex-direction:column;align-items:stretch}.cot-crm-filters label,.cot-crm-filters label:first-of-type{width:100%}.cot-crm-filters>.btn{width:100%}}
+@media(max-width:560px){.cot-commercial-hero h2{font-size:25px}.cot-commercial-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cot-commercial-kpis article{padding:13px}.cot-commercial-kpis strong{font-size:24px}.cot-crm-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.cot-crm-form-grid{grid-template-columns:1fr}.cot-crm-list,.cot-crm-detail,.cot-interest-columns>.panel{padding:14px}.cot-commercial-hero-actions>.btn{width:100%}.cot-crm-detail .panel-head{align-items:flex-start;flex-direction:column}}
+
+.cot-crm-form-grid .cot-crm-contact-done{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:12px;line-height:1.45;font-weight:750;color:var(--text,#315166)}
+.cot-crm-form-grid .cot-crm-contact-done input{width:17px;height:17px;min-height:17px;flex:0 0 17px;accent-color:#208a62}
+.cot-interest-verified{padding:20px}
+.cot-interest-verified-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:690px){.cot-interest-verified-kpis{grid-template-columns:1fr}}
+
+
+/* Accessibility: contrast is explicit inside every navy hero.
+   The generic Admin .btn.ghost has a white background, which rendered white
+   letters on white buttons in Leads and Interest. */
+.cot-commercial-hero .cot-commercial-hero-actions a.btn.ghost,
+.cot-commercial-hero .cot-commercial-hero-actions button.btn.ghost{
+  color:#f9fcff!important;
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(212,240,248,.34)!important;
+  text-shadow:none;
+  box-shadow:none;
+}
+.cot-commercial-hero .cot-commercial-hero-actions a.btn.primary,
+.cot-commercial-hero .cot-commercial-hero-actions button.btn.primary{
+  color:#ffffff!important;
+  background:#226d82!important;
+  border:1px solid #4ca5b1!important;
+}
+.cot-commercial-hero .cot-commercial-hero-actions a.btn:hover,
+.cot-commercial-hero .cot-commercial-hero-actions button.btn:hover{
+  background:#287b8d!important;
+  color:#fff!important;
+  border-color:#b9e6e7!important;
+}
+.cot-commercial-hero .cot-commercial-hero-actions a.btn:focus-visible,
+.cot-commercial-hero .cot-commercial-hero-actions button.btn:focus-visible{
+  outline:3px solid #b5e8dc;outline-offset:3px;
+}

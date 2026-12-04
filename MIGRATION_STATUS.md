@@ -1,0 +1,47 @@
+# Cotativa Platform — Estado da migração pública
+
+## Snapshot da fonte
+
+Origem: `Cotativa/cotativa-admin`, revisão privada base 4.29.93, sincronizada a partir do código atual, com a correção de status da Peneira validada no CI público. Este repositório foi inicializado com **histórico novo**.
+
+Até esta etapa: **369 arquivos rastreados** na branch pública (contra 522 no repositório privado de origem). O pacote contém o núcleo PHP/JS/CSS, o código de Caçador, Peneira, Guardião, Finance Lab, Site Intelligence e módulos restantes, biblioteca MailChecker, scripts, 3 testes offline obrigatórios, testes adicionais aprovados por revisão de endereços e recursos vetoriais SVG.
+
+**Atenção:** é um snapshot para código-fonte e QA, não uma versão pronta para instalar na HostGator.
+
+## O que não foi publicado
+
+- Banco MySQL de produção, conteúdo de clientes no banco, segredos, tokens, sessões, cache, logs e backups de hospedagem.
+- Todo o histórico de commits e de logs de Actions do repositório privado.
+- 31 workflows privados anteriores, alguns com entradas/callbacks destinados à produção ou suítes dependentes de runners privados.
+- 41 arquivos Markdown internos, 20 testes não copiados por conter contatos fora dos domínios de exemplo, 4 marcadores de runtime, uma licença avulsa e o antigo manifesto de deploy.
+- **57 mídias binárias** (PNG, WebP, GLB e BIN) indisponíveis pelos métodos de leitura de arquivos binários da integração GitHub. O código foi preservado, mas algumas imagens/modelos não estão neste snapshot.
+- O manifesto `deploy/release.json` legado (aponta para origem privada e não pode ser usado como pacote de produção do novo repositório).
+
+## O que já foi testado
+
+Workflow público `Cotativa Platform — Public Source QA`:
+- Sintaxe PHP 8.3 e 8.5 de todos os arquivos PHP presentes.
+- Sintaxe JavaScript / Node.
+- Contratos offline de saúde do Caçador, auditoria de envio e Peneira.
+- A auditoria detectou divergência no status de rejeição da Peneira. A fonte foi corrigida também no repositório original pelo PR #347, **sem disparar e-mail e sem deploy**.
+
+## Segurança e validação de publicação
+
+- `.gitignore` protege `.env`, configuração real de banco/segredos, logs, backups e sessões.
+- Os arquivos importados passaram por uma varredura heurística de padrões reconhecíveis de tokens, PEM e senhas em literais. Essa varredura reduz risco, mas **não prova ausência de segredos inventados em formatos desconhecidos**.
+- A cópia pública contém somente código e testes escolhidos; não contém backups ou dados reais de produção.
+- GitHub Actions com `permissions: contents: read`, sem secrets e sem deploy automático.
+
+## Etapas restantes para a troca de origem do Deploy Center
+
+1. Completar a migração das mídias binárias obrigatórias, conferindo hashes e licenças.
+2. Sanitizar os testes excluídos e auditar as integrações/segredos com revisão manual.
+3. Adaptar o manifesto incremental `deploy/release.json` para uma revisão pública, preservando o fluxo One-Click e rollback.
+4. Rodar regressões e validar o ambiente de teste com banco fictício. Confirmar PHP, MySQL, cron/worker, SMTP, Guardião e filas **separadamente** no ambiente real.
+5. Somente depois alterar a origem do Deploy Center. O `cotativa-admin` privado permanece como referência e rollback até liberação.
+
+## Referências
+
+- Repositório público: https://github.com/Cotativa/cotativa-platform
+- PR de migração: https://github.com/Cotativa/cotativa-platform/pull/1
+- Correção confirmada na Peneira privada: https://github.com/Cotativa/cotativa-admin/pull/347

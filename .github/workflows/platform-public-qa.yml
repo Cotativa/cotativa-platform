@@ -1,0 +1,65 @@
+name: Cotativa Platform — Public Source QA
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platform-public-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publication-safety:
+    name: Verify no production credentials or private files
+    runs-on: ubuntu-22.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block production secrets and files
+        run: python3 .github/scripts/secrets_sanity.py
+  php-lint-and-synthetic-contracts:
+    needs: publication-safety
+    name: PHP ${{ matrix.php }} · Syntax + offline fixtures
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, iconv, curl, pdo_mysql
+          coverage: none
+      - name: Lint all public PHP source
+        shell: bash
+        run: |
+          set -euo pipefail
+          find . -name '*.php' -type f -print0 | xargs -0 -r -n1 php -l
+      - name: Synthetic and offline Prospector contracts
+        run: |
+          php tests/prospector_flow_health_smoke.php
+          php tests/prospector_outreach_audit_smoke.php
+          php tests/prospector_screening_smoke.php
+  javascript-syntax:
+    needs: publication-safety
+    name: JavaScript syntax
+    runs-on: ubuntu-22.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check dashboard and runtime JS syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          find admin/assets assets scripts video-engine -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -r -n1 node --check

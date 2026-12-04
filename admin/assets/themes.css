@@ -1,0 +1,657 @@
+/* Cotativa Admin Theme Engine v1
+   The existing admin.css remains the source of truth for the Original theme.
+   New themes only override presentation tokens/classes below. */
+
+.theme-switcher{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  padding:5px 8px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--muted);
+  box-shadow:0 6px 18px rgba(17,24,39,.04);
+}
+.theme-switcher>span{
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border-radius:8px;
+  background:#f1f4f8;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:900;
+}
+.theme-switcher select{
+  min-width:118px;
+  padding:6px 24px 6px 7px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--ink);
+  box-shadow:none;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+}
+.theme-switcher select:focus{box-shadow:none;border:0;outline:0}
+
+/* CLEAN PREMIUM
+   Inspired by modern SaaS dashboards: airy surfaces, soft depth and restrained pastels.
+   No functional selector or application logic depends on these styles. */
+html[data-theme="clean"]{
+  --bg:#f7f8fc;
+  --panel:#ffffff;
+  --ink:#171a24;
+  --muted:#7a8293;
+  --line:#eceff4;
+  --nav:#171922;
+  --nav2:#20232e;
+  --blue:#4e6589;
+  --green:#65c99a;
+  --green2:#edf9f3;
+  --warn:#ad7b30;
+  --warnbg:#fff8e9;
+  --danger:#bf5a6d;
+  --dangerbg:#fff1f4;
+  --shadow:0 12px 30px rgba(30,35,48,.055);
+  --radius:22px;
+}
+
+html[data-theme="clean"] body{
+  background:
+    radial-gradient(circle at 82% 3%,rgba(202,221,255,.24),transparent 27rem),
+    radial-gradient(circle at 25% 92%,rgba(210,244,226,.23),transparent 30rem),
+    var(--bg);
+}
+
+html[data-theme="clean"] .sidebar{
+  background:linear-gradient(180deg,#171922 0%,#1c1f29 58%,#171922 100%);
+  box-shadow:18px 0 42px rgba(19,21,29,.08);
+}
+html[data-theme="clean"] .side-brand{border-bottom-color:rgba(255,255,255,.055)}
+html[data-theme="clean"] .brand-mark{
+  background:linear-gradient(135deg,#7a73df 0%,#65c99a 100%);
+  box-shadow:0 8px 22px rgba(98,105,173,.24);
+}
+html[data-theme="clean"] .nav-group-title{color:#777f91}
+html[data-theme="clean"] .nav-link{color:#b9becc}
+html[data-theme="clean"] .nav-link:hover{
+  background:rgba(255,255,255,.055);
+  color:#fff;
+}
+html[data-theme="clean"] .nav-link.active{
+  background:linear-gradient(90deg,rgba(122,115,223,.17),rgba(101,201,154,.09));
+  border-color:rgba(150,145,232,.13);
+  color:#fff;
+  box-shadow:inset 3px 0 0 #8f88e8;
+}
+
+html[data-theme="clean"] .topbar{
+  height:80px;
+  background:rgba(249,250,253,.82);
+  border-bottom:1px solid rgba(230,233,240,.78);
+  backdrop-filter:blur(18px) saturate(1.16);
+}
+html[data-theme="clean"] .top-search{
+  background:rgba(255,255,255,.86);
+  border-color:#eceff4;
+  box-shadow:0 7px 22px rgba(38,43,58,.035);
+}
+html[data-theme="clean"] .profile>span{
+  background:linear-gradient(135deg,#f0edff,#e8f7ef);
+  color:#5b5a7f;
+}
+html[data-theme="clean"] .theme-switcher{
+  background:rgba(255,255,255,.9);
+  border-color:#eceff4;
+  box-shadow:0 8px 22px rgba(38,43,58,.04);
+}
+html[data-theme="clean"] .theme-switcher>span{
+  background:linear-gradient(135deg,#efedff,#e9f8f0);
+  color:#6862c4;
+}
+
+html[data-theme="clean"] .admin-main{padding-top:31px}
+html[data-theme="clean"] .page-head h1{
+  font-weight:780;
+  letter-spacing:-.045em;
+}
+html[data-theme="clean"] .kicker,
+html[data-theme="clean"] .eyebrow{
+  color:#9299a8;
+  letter-spacing:.14em;
+}
+
+html[data-theme="clean"] .metric-card,
+html[data-theme="clean"] .panel{
+  border-color:rgba(232,235,241,.9);
+  box-shadow:var(--shadow);
+}
+html[data-theme="clean"] .metric-card{
+  position:relative;
+  overflow:hidden;
+  padding:21px 22px;
+}
+html[data-theme="clean"] .metric-card::after{
+  content:"";
+  position:absolute;
+  width:82px;
+  height:82px;
+  right:-28px;
+  top:-30px;
+  border-radius:50%;
+  background:rgba(122,115,223,.055);
+  pointer-events:none;
+}
+html[data-theme="clean"] .metric-grid .metric-card:nth-child(4n+1){
+  background:linear-gradient(145deg,#f6f3ff 0%,#fff 62%);
+}
+html[data-theme="clean"] .metric-grid .metric-card:nth-child(4n+2){
+  background:linear-gradient(145deg,#effaf5 0%,#fff 62%);
+}
+html[data-theme="clean"] .metric-grid .metric-card:nth-child(4n+3){
+  background:linear-gradient(145deg,#fff7ef 0%,#fff 62%);
+}
+html[data-theme="clean"] .metric-grid .metric-card:nth-child(4n+4){
+  background:linear-gradient(145deg,#f0f6ff 0%,#fff 62%);
+}
+html[data-theme="clean"] .metric-card.good,
+html[data-theme="clean"] .metric-card.warn{border-top-width:1px}
+html[data-theme="clean"] .metric-card strong{font-weight:790}
+html[data-theme="clean"] .panel{background:rgba(255,255,255,.96)}
+html[data-theme="clean"] .content-summary div{
+  background:#fafbfe;
+  border-color:#f0f2f6;
+  border-radius:17px;
+}
+
+html[data-theme="clean"] input,
+html[data-theme="clean"] select,
+html[data-theme="clean"] textarea{
+  background:#fff;
+  border-color:#e6e9ef;
+  border-radius:13px;
+}
+html[data-theme="clean"] input:focus,
+html[data-theme="clean"] select:focus,
+html[data-theme="clean"] textarea:focus{
+  border-color:#aaa5e6;
+  box-shadow:0 0 0 4px rgba(122,115,223,.09);
+}
+html[data-theme="clean"] .btn{
+  border-color:#e4e7ed;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 5px 14px rgba(32,37,51,.035);
+}
+html[data-theme="clean"] .btn:hover{transform:translateY(-1px)}
+html[data-theme="clean"] .btn.primary{
+  background:linear-gradient(135deg,#313746,#252a36);
+  border-color:#2c313f;
+  color:#fff;
+  box-shadow:0 9px 20px rgba(30,35,48,.13);
+}
+html[data-theme="clean"] .soft-tag{background:#f4f5f9;color:#697182}
+html[data-theme="clean"] .data-table th{color:#969dab}
+html[data-theme="clean"] .data-table td{border-bottom-color:#f0f2f6}
+html[data-theme="clean"] .pill.on{background:#edf9f3;color:#33845c}
+html[data-theme="clean"] .pill.pending{background:#fff7e8;color:#9a6b26}
+html[data-theme="clean"] .pill.off{background:#fff1f4;color:#b95267}
+
+/* Keep the Matrix console deliberately dark and operational even in Clean. */
+html[data-theme="clean"] .matrix-page,
+html[data-theme="clean"] .matrix-console,
+html[data-theme="clean"] .matrix-feed{
+  color:inherit;
+}
+
+/* Login follows the selected theme without changing its structure. */
+html[data-theme="clean"] .login-body{
+  background:
+    radial-gradient(circle at 20% 20%,rgba(122,115,223,.14),transparent 28rem),
+    radial-gradient(circle at 82% 76%,rgba(101,201,154,.14),transparent 30rem),
+    #f7f8fc;
+}
+html[data-theme="clean"] .login-card{
+  border-radius:26px;
+  border:1px solid #eceff4;
+  box-shadow:0 28px 75px rgba(30,35,48,.13);
+}
+
+@media(max-width:760px){
+  .theme-switcher{padding:4px 6px}
+  .theme-switcher select{min-width:92px;width:92px}
+  html[data-theme="clean"] .top-actions{gap:9px}
+}
+
+
+/* =========================================================
+   SaaS Premium v4.5.1
+   Isolated presentation layer. Original and Clean keep the
+   exact v4.4 markup and visual system.
+   Icon family: Phosphor Icons (official @phosphor-icons/web).
+   ========================================================= */
+html[data-theme="saas"]{
+  --bg:#f4f6f9;
+  --panel:#ffffff;
+  --ink:#181c24;
+  --muted:#707a8b;
+  --line:#dfe5ec;
+  --nav:#ffffff;
+  --nav2:#f7f9fc;
+  --blue:#2d5f94;
+  --green:#35bd78;
+  --green2:#eaf8f1;
+  --warn:#a97121;
+  --warnbg:#fff6e5;
+  --danger:#b64d61;
+  --dangerbg:#fff0f3;
+  --shadow:0 10px 28px rgba(24,31,43,.06);
+  --radius:20px;
+  --side:268px;
+  color-scheme:light;
+}
+
+html[data-theme="saas"] body{
+  background:
+    radial-gradient(circle at 88% 3%,rgba(220,228,255,.24),transparent 30rem),
+    radial-gradient(circle at 18% 98%,rgba(211,241,224,.24),transparent 30rem),
+    var(--bg);
+}
+
+/* Sidebar: icon + text are always visible. */
+html[data-theme="saas"] .sidebar,
+html[data-theme="saas"].sidebar-collapsed .sidebar{
+  width:268px;
+  background:rgba(255,255,255,.98);
+  color:#26303e;
+  border-right:1px solid #e1e6ed;
+  box-shadow:10px 0 32px rgba(27,34,45,.045);
+}
+html[data-theme="saas"] .main-wrap,
+html[data-theme="saas"].sidebar-collapsed .main-wrap{margin-left:268px}
+html[data-theme="saas"] .side-brand{
+  height:78px;
+  padding:0 18px;
+  gap:11px;
+  border-bottom:1px solid #edf0f4;
+}
+html[data-theme="saas"] .brand-mark{
+  width:40px;
+  min-width:40px;
+  height:40px;
+  border-radius:12px;
+  background:#f3f6f6 url('/assets/img/simbolo-cotativa.webp') center/31px auto no-repeat;
+  color:transparent;
+  font-size:0;
+  box-shadow:inset 0 0 0 1px #e3e9e7;
+}
+html[data-theme="saas"] .side-brand strong{color:#17202b;letter-spacing:.12em}
+html[data-theme="saas"] .side-brand small{color:#8993a2;letter-spacing:.16em}
+html[data-theme="saas"] .side-collapse{display:none}
+
+html[data-theme="saas"] .side-nav{padding:14px 12px 18px}
+html[data-theme="saas"] .nav-group{margin-bottom:18px}
+html[data-theme="saas"] .nav-group-title{
+  gap:7px;
+  padding:5px 10px;
+  color:#8c96a5;
+  font-size:9px;
+  letter-spacing:.12em;
+}
+html[data-theme="saas"] .nav-group-title svg{
+  width:14px;height:14px;
+  stroke:#93a0ae;
+}
+html[data-theme="saas"] .nav-link,
+html[data-theme="saas"].sidebar-collapsed .nav-link{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-height:44px;
+  margin:3px 0;
+  padding:6px 10px;
+  border:1px solid transparent;
+  border-radius:13px;
+  color:#4b5665;
+  font-size:12px;
+  font-weight:650;
+  transition:background .16s,border-color .16s,color .16s,transform .16s;
+}
+html[data-theme="saas"] .nav-link>span,
+html[data-theme="saas"].sidebar-collapsed .nav-link>span{
+  display:block!important;
+  opacity:1!important;
+  transform:none!important;
+  white-space:nowrap;
+}
+html[data-theme="saas"] .nav-link:before,
+html[data-theme="saas"].sidebar-collapsed .nav-link:before{display:none!important;content:none!important}
+html[data-theme="saas"] .nav-link:hover{
+  color:#17212d;
+  background:#f5f7fa;
+  border-color:#edf0f4;
+  transform:translateX(1px);
+}
+html[data-theme="saas"] .nav-link.active{
+  color:#173524;
+  background:linear-gradient(90deg,#edf9f3 0%,#f0f5ff 100%);
+  border-color:#dcebe2;
+  box-shadow:inset 3px 0 0 #42bf7e;
+}
+html[data-theme="saas"] .nav-link .badge{margin-left:auto}
+
+html[data-theme="saas"] .saas-nav-icon{
+  width:30px;
+  min-width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  background:#f0f3f7;
+  color:#64748a;
+  font-size:17px;
+  line-height:1;
+  transition:.16s;
+}
+html[data-theme="saas"] .nav-link:hover .saas-nav-icon{transform:translateY(-1px)}
+html[data-theme="saas"] .nav-group:nth-child(1) .saas-nav-icon{background:#edf4ff;color:#3970bd}
+html[data-theme="saas"] .nav-group:nth-child(2) .saas-nav-icon{background:#f3efff;color:#7961be}
+html[data-theme="saas"] .nav-group:nth-child(3) .saas-nav-icon{background:#eaf8f1;color:#359668}
+html[data-theme="saas"] .nav-group:nth-child(4) .saas-nav-icon{background:#fff3e6;color:#c47829}
+html[data-theme="saas"] .nav-group:nth-child(5) .saas-nav-icon{background:#f3efff;color:#7d62c3}
+html[data-theme="saas"] .nav-group:nth-child(6) .saas-nav-icon{background:#e9f7fa;color:#2f8190}
+html[data-theme="saas"] .nav-group:nth-child(7) .saas-nav-icon{background:#f0f2f5;color:#66717f}
+html[data-theme="saas"] .nav-link.active .saas-nav-icon{background:#dff4e9;color:#26895a}
+
+html[data-theme="saas"] .side-footer{
+  padding:12px 14px;
+  border-top:1px solid #edf0f4;
+  background:#fff;
+}
+html[data-theme="saas"] .side-footer a{color:#5f6978}
+html[data-theme="saas"] .side-footer svg{stroke:#798493}
+
+/* Header remains familiar but cleaner. */
+html[data-theme="saas"] .topbar{
+  height:72px;
+  padding:0 22px;
+  background:rgba(246,248,251,.88);
+  border-bottom:1px solid #e3e8ee;
+  backdrop-filter:blur(18px) saturate(1.12);
+}
+html[data-theme="saas"] .top-search{
+  height:42px;
+  width:min(480px,44vw);
+  border:1px solid #e1e6ed;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 5px 16px rgba(31,39,51,.035);
+}
+html[data-theme="saas"] .theme-switcher,
+html[data-theme="saas"] .visit-site,
+html[data-theme="saas"] .profile{
+  border-color:#e1e6ed;
+  background:#fff;
+  box-shadow:0 5px 16px rgba(31,39,51,.035);
+}
+html[data-theme="saas"] .profile>span{
+  width:42px;height:34px;
+  border-radius:10px;
+  background:#f2f5f4 url('/assets/img/simbolo-cotativa.webp') center/30px auto no-repeat;
+  color:transparent;
+  font-size:0;
+}
+
+/* Content hierarchy */
+html[data-theme="saas"] .admin-main{padding:28px 30px 44px}
+html[data-theme="saas"] .page-head h1{
+  font-size:27px;
+  font-weight:790;
+  letter-spacing:-.04em;
+}
+html[data-theme="saas"] .kicker,
+html[data-theme="saas"] .eyebrow{color:#8a94a2;letter-spacing:.11em}
+
+/* Premium cards: keep the expressive borders instead of flattening them. */
+html[data-theme="saas"] .panel,
+html[data-theme="saas"] .metric-card,
+html[data-theme="saas"] .integration-card{
+  border:1px solid #dfe5ec;
+  background:rgba(255,255,255,.97);
+  box-shadow:0 12px 30px rgba(28,36,48,.055);
+}
+html[data-theme="saas"] .panel{border-radius:20px}
+html[data-theme="saas"] .metric-card{border-radius:18px}
+
+html[data-theme="saas"] .command-kpis{gap:14px}
+html[data-theme="saas"] .command-kpis article{
+  min-height:142px;
+  padding:19px 64px 18px 20px;
+  border:1px solid #dfe5ec;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 11px 26px rgba(28,36,48,.055);
+}
+html[data-theme="saas"] .command-kpis article:before{
+  display:block;
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;bottom:auto;
+  width:auto;
+  height:4px;
+  border-radius:18px 18px 0 0;
+  background:linear-gradient(90deg,#38c77d,#3a81bd);
+}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+1):before{background:linear-gradient(#5f82d7,#7f68ce)}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+2):before{background:linear-gradient(#efa75c,#df7f42)}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+3):before{background:linear-gradient(#45c987,#2fa66b)}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+4):before{background:linear-gradient(#4ea5d6,#3976c1)}
+html[data-theme="saas"] .command-kpis article.warn:before{background:linear-gradient(#f1bb58,#d88e31)}
+html[data-theme="saas"] .command-kpis article.good:before{background:linear-gradient(#54ce8e,#2daa69)}
+html[data-theme="saas"] .command-kpis span{font-size:9px;color:#707c8d}
+html[data-theme="saas"] .command-kpis strong{font-size:31px}
+html[data-theme="saas"] .saas-kpi-icon{
+  position:absolute;
+  top:17px;
+  right:17px;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid #e7ebf0;
+  border-radius:12px;
+  background:linear-gradient(145deg,#f7f9fc,#eef2f7);
+  color:#657792;
+  font-size:21px;
+  line-height:1;
+}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+1) .saas-kpi-icon{background:#f1efff;color:#765fc0}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+2) .saas-kpi-icon{background:#fff2e8;color:#bd6c2f}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+3) .saas-kpi-icon{background:#eaf8f1;color:#2e9464}
+html[data-theme="saas"] .command-kpis article:nth-child(4n+4) .saas-kpi-icon{background:#edf5ff;color:#3977bd}
+
+/* Keep borders visible on generic KPI cards too. */
+html[data-theme="saas"] .metric-card.good{border-top:3px solid #37bf79}
+html[data-theme="saas"] .metric-card.warn{border-top:3px solid #e9ab43}
+html[data-theme="saas"] .metric-grid .metric-card:nth-child(4n+1){box-shadow:inset 0 3px 0 #738dd3,0 12px 30px rgba(28,36,48,.05)}
+html[data-theme="saas"] .metric-grid .metric-card:nth-child(4n+2){box-shadow:inset 0 3px 0 #e6a65d,0 12px 30px rgba(28,36,48,.05)}
+html[data-theme="saas"] .metric-grid .metric-card:nth-child(4n+3){box-shadow:inset 0 3px 0 #44be82,0 12px 30px rgba(28,36,48,.05)}
+html[data-theme="saas"] .metric-grid .metric-card:nth-child(4n+4){box-shadow:inset 0 3px 0 #5a9bd0,0 12px 30px rgba(28,36,48,.05)}
+
+html[data-theme="saas"] .module-health-grid>a{
+  position:relative;
+  grid-template-columns:38px minmax(0,1fr);
+  gap:10px;
+  min-height:64px;
+  padding:11px;
+  border:1px solid #e1e6ed;
+  border-radius:15px;
+  background:#fbfcfd;
+}
+html[data-theme="saas"] .saas-module-icon{
+  width:36px;height:36px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  background:#eef3f8;
+  color:#5d7596;
+  font-size:19px;
+}
+html[data-theme="saas"] .module-health-grid>a>i:not(.saas-module-icon){
+  position:absolute;
+  left:36px;
+  top:10px;
+  width:8px;height:8px;
+  border:2px solid #fff;
+  box-sizing:content-box;
+}
+
+html[data-theme="saas"] .content-summary div,
+html[data-theme="saas"] .command-results>div,
+html[data-theme="saas"] .attention-live-item{
+  border-color:#e2e7ed;
+  background:#fbfcfd;
+}
+
+/* Forms / buttons / tables */
+html[data-theme="saas"] input,
+html[data-theme="saas"] select,
+html[data-theme="saas"] textarea{
+  border-color:#dce3eb;
+  border-radius:12px;
+}
+html[data-theme="saas"] input:focus,
+html[data-theme="saas"] select:focus,
+html[data-theme="saas"] textarea:focus{
+  border-color:#80a1c6;
+  box-shadow:0 0 0 4px rgba(73,119,168,.09);
+}
+html[data-theme="saas"] .btn{
+  border-radius:12px;
+  border-color:#dce2e9;
+  background:#fff;
+  box-shadow:0 4px 12px rgba(29,36,48,.035);
+}
+html[data-theme="saas"] .btn.primary{
+  border-color:#1f2a37;
+  background:linear-gradient(135deg,#273443,#1e2732);
+  color:#fff;
+}
+html[data-theme="saas"] .data-table th{color:#8f99a7}
+html[data-theme="saas"] .data-table td{border-bottom-color:#e8ecf1}
+html[data-theme="saas"] .pill.on{background:#eaf8f1;color:#2d865c}
+html[data-theme="saas"] .pill.pending{background:#fff6e5;color:#96671f}
+html[data-theme="saas"] .pill.off{background:#fff0f3;color:#ad4e61}
+
+/* Preserve Matrix as a deliberate operational console. */
+html[data-theme="saas"] .matrix-mini,
+html[data-theme="saas"] .matrix-terminal-shell{box-shadow:inset 0 0 35px rgba(0,0,0,.45)}
+
+/* Login gets Cotativa branding without changing shared markup. */
+html[data-theme="saas"] .login-body{
+  background:
+    radial-gradient(circle at 18% 20%,rgba(210,220,255,.26),transparent 28rem),
+    radial-gradient(circle at 82% 78%,rgba(208,241,222,.30),transparent 30rem),
+    #f3f5f8;
+}
+html[data-theme="saas"] .login-card{
+  border:1px solid #dfe5ec;
+  border-radius:26px;
+  box-shadow:0 28px 72px rgba(31,39,51,.12);
+}
+html[data-theme="saas"] .login-brand .brand-mark.big{
+  width:150px;
+  height:52px;
+  background:url('/assets/img/simbolo-cotativa-claro.webp') left center/contain no-repeat;
+  color:transparent;
+  font-size:0;
+}
+
+@media(max-width:1100px){
+  html[data-theme="saas"] .command-kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:980px){
+  html[data-theme="saas"] .sidebar,
+  html[data-theme="saas"].sidebar-collapsed .sidebar{
+    width:280px;
+    transform:translateX(-100%);
+  }
+  html[data-theme="saas"] .sidebar.mobile-open{transform:translateX(0)}
+  html[data-theme="saas"] .main-wrap,
+  html[data-theme="saas"].sidebar-collapsed .main-wrap{margin-left:0}
+  html[data-theme="saas"] .admin-main{padding:22px 16px 36px}
+  html[data-theme="saas"] .topbar{padding:0 14px}
+}
+@media(max-width:650px){
+  html[data-theme="saas"] .command-kpis{grid-template-columns:1fr}
+  html[data-theme="saas"] .command-kpis article{min-height:126px}
+  html[data-theme="saas"] .theme-switcher select{min-width:96px;width:96px}
+}
+
+
+/* v4.27.45 · Prospector submenu fix for SaaS/light sidebar */
+html[data-theme="saas"] .nav-submenu,
+html[data-theme="saas"].sidebar-collapsed .nav-submenu{
+  margin:3px 0 5px;
+}
+html[data-theme="saas"] .nav-submenu>summary,
+html[data-theme="saas"].sidebar-collapsed .nav-submenu>summary{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-height:44px;
+  margin:3px 0;
+  padding:6px 10px;
+  border:1px solid transparent;
+  border-radius:13px;
+  color:#4b5665;
+  font-size:12px;
+  font-weight:650;
+  opacity:1;
+}
+html[data-theme="saas"] .nav-submenu>summary span,
+html[data-theme="saas"].sidebar-collapsed .nav-submenu>summary span{
+  display:block!important;
+  opacity:1!important;
+  color:#4b5665!important;
+  white-space:nowrap;
+}
+html[data-theme="saas"] .nav-submenu>summary b,
+html[data-theme="saas"].sidebar-collapsed .nav-submenu>summary b{
+  display:block!important;
+  margin-left:auto;
+  color:#8b96a6;
+}
+html[data-theme="saas"] .nav-submenu>summary:hover{
+  color:#17212d;
+  background:#f5f7fa;
+  border-color:#edf0f4;
+}
+html[data-theme="saas"] .nav-submenu>summary.active{
+  color:#173524;
+  background:linear-gradient(90deg,#edf9f3 0%,#f0f5ff 100%);
+  border-color:#dcebe2;
+  box-shadow:inset 3px 0 0 #42bf7e;
+}
+html[data-theme="saas"] .nav-submenu>summary.active span{
+  color:#173524!important;
+}
+html[data-theme="saas"] .nav-submenu-items,
+html[data-theme="saas"].sidebar-collapsed .nav-submenu-items{
+  display:grid!important;
+  gap:2px;
+  padding:3px 0 4px 10px;
+  margin-left:0;
+  border-left:0;
+}
+html[data-theme="saas"] .nav-sub-link,
+html[data-theme="saas"].sidebar-collapsed .nav-sub-link{
+  min-height:44px;
+  padding:6px 10px!important;
+}
