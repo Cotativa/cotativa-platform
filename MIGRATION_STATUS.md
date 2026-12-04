@@ -134,3 +134,16 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Sem manifesto novo, troca de origem, envio de e-mail, migração de banco ou deploy de produção.** Os bloqueios de publicação das 20 imagens hero permanecem ativos.
 
 **Validação CI do PR #7:** publicação/segredos, verificação das mídias, teste sintético de manifesto, PHP 8.3 e 8.5 (incluindo fallback WebP) e sintaxe JavaScript concluídos com sucesso. Pré-flight no PR: 319 arquivos instaláveis, 37 mídias presentes, 20 WebP ausentes e direitos pendentes. Nenhuma release foi publicada.
+
+
+## Etapa 8 — Ensaio de upgrade sem republicar mídias privadas (em revisão)
+
+- **Simulação offline `scripts/public_upgrade_rehearsal.py --assert`:** verifica o commit público e permite **omitir somente** imagens `assets/img/heroes/` ausentes, explicitamente `pending_rights_review`, já cobertas pelo fallback visual da Etapa 7. Não republica imagens, não altera direitos, não gera manifesto de release e não aprova produção.
+- Demais mídias faltantes, mídia pendente publicada, configuração privada acidental, falta de fallback ou integridade inválida **bloqueiam** a simulação.
+- **Novo pré-flight local de upgrade público:** `admin/app/deploy_runtime_preflight.php` confere instalação/credenciais locais existentes sem lê-las para logs, DB em `SELECT` e disponibilidade de dados de serviços, artigos, casos, segmentos e categorias (arquivos locais ou banco, conforme modo configurado), além de cURL/ZIP.
+- O Deploy Center verifica esses requisitos **antes de validar e antes de aplicar** uma release da origem pública. A origem privada existente não sofre alteração de comportamento.
+- Testes sintéticos PHP/Python criam apenas diretórios temporários, sem banco real, sem chamadas HTTP, sem SMTP e sem worker.
+- A guarda **estrita** de `deploy/release.json` continua exigindo as 20 imagens e suas aprovações. Este ensaio de upgrade é um diagnóstico, não uma liberação de instalação.
+- A configuração atual do cotativa.com/admin não foi alterada.
+
+**Pendências reais:** decidir a autoria/licença ou substituição das 20 imagens hero; testar transporte ZIP no ambiente de homologação; conferir runtime da instalação atual, diffs, backup, rollback, qualidade e permissões; liberar manifesto somente após autorização e verificações.
