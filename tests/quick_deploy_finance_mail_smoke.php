@@ -19,7 +19,7 @@ $mailer=$read('admin/app/finance_mailer.php');
 $required=[
  'Botão da barra dispara ação'=>str_contains($view,'data-quick-deploy-trigger')&&!str_contains($view,'class="topbar-deploy-link" href='),
  'Modal reutiliza API de deploy'=>str_contains($view,'data-deploy-one-click data-deploy-endpoint="/admin/api/deploy.php"'),
- 'Cliente reutiliza o gatilho One-Click'=>str_contains($js,'trigger.click()')&&str_contains($js,"const check = await postStep('check')")&&str_contains($js,"const validate = await postStep('validate', pin)")&&str_contains($js,"const deploy = await postStep('deploy', pin)"),
+ 'Cliente reutiliza o gatilho One-Click'=>str_contains($js,'trigger.click()')&&str_contains($js,"const check = await postStep('check')")&&str_contains($js,"const validate = await postStep('validate', pin)")&&str_contains($js,"const deploy = await postStep('deploy', {...pin, validated_run_id: validate.run_id})"),
  'Deploy mantém CSRF'=>str_contains($api,'adm_csrf_check();'),
  'Deploy exige administrador'=>str_contains($api,"'administrator','admin','superadmin','owner'"),
  'Site Intelligence expõe e-mail comercial'=>str_contains($si,"adm_url('diagnostic-sales')"),
