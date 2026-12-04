@@ -10,140 +10,280 @@
       "kind": "dot_office_model",
       "git_blob_sha1": "9a0cce7691e94277f3409719e9e68c910c25aa2c",
       "size_bytes": 18020,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/bookcaseopen.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/chairdesk.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "131101f3dbc72f41ca624ddd77ce53d8bafea9ed",
       "size_bytes": 39016,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/chairdesk.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/computerscreen.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "c509093d35ee40bb6791dde9ad8e9de4bc3348dd",
       "size_bytes": 6404,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/computerscreen.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/desk.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "8ca187070cd666239ab1d93dda2e98105f7de776",
       "size_bytes": 15048,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/desk.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/doorwayfront.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "3cddbff68df597aa34c2ce91b1e5d01119af758c",
       "size_bytes": 13016,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/doorwayfront.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/kitchencoffeemachine.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "f10641b44f34270570796a6115e524b53a4ecb71",
       "size_bytes": 13332,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/kitchencoffeemachine.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/lamproundfloor.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "69f7c9df4fb9e2fb327c59f3b20e8669faf7df0d",
       "size_bytes": 6600,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/lamproundfloor.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/laptop.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "5a30fe5caac134e2c14aa9ee50a258bc11e456ba",
       "size_bytes": 5540,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/laptop.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/loungechair.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "fb3537daa44d3fa6ae3d13344dff5e726c82df2f",
       "size_bytes": 9648,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/loungechair.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/loungesofa.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "7761b15cc9d53b9cd5e28d5a5dc5eaea72a648a7",
       "size_bytes": 9644,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/loungesofa.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/plantsmall1.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "6c64ddaef49e831446cf673d9d8c6c37e446928b",
       "size_bytes": 8224,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/plantsmall1.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/pottedplant.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "774d659a2d2be3f9af3fea78e13b2f250fdbb262",
       "size_bytes": 7576,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/pottedplant.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/rugrectangle.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "2ca3bb1a8a54f863d782c62d2bcc32bb15c9a733",
       "size_bytes": 3188,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/rugrectangle.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/sidetabledrawers.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "a801b290f9cd51a0dec7d5e0777ad839a727969d",
       "size_bytes": 19072,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/sidetabledrawers.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/table.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "8add1baf8a97bd813524a441c947a9e1457f4b13",
       "size_bytes": 8196,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/table.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/tablecoffee.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "945caf455a089fcdd2dbe909db6f78326b9b4cc3",
       "size_bytes": 8256,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/tablecoffee.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/televisionmodern.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "f047576f3d77a469e59059b1ae0aa1cdbbae7d0f",
       "size_bytes": 6368,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/televisionmodern.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/furniture/trashcan.glb",
       "kind": "dot_office_model",
       "git_blob_sha1": "7c7d381cd693c9ffcc37a520750f5eb6de56f462",
       "size_bytes": 6452,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/Hidencod/tge-assets/blob/e5bd31ec8b339b25d66dd5816a21dd517bd1ae87/packs/furniture-kit/trashcan.glb",
+        "license_or_authorization": "Kenney Furniture Kit — CC0 1.0 Universal, https://kenney.nl/assets/furniture-kit",
+        "reviewed_by": "Cotativa — automated exact Git blob SHA1 and size comparison against licensed public source",
+        "reviewed_at": "2026-12-04",
+        "verification": "Identical Git blob SHA-1 and byte size to Hidencod/tge-assets CC0 mirror and Cotativa private source"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/human_female.bin",
       "kind": "dot_office_model",
       "git_blob_sha1": "6e6507c85a4993e97d31f187b4d0715af300400d",
       "size_bytes": 990808,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender/blob/5821923af517ac5fdc82505faa92a0d575fc1b1a/Universal%20Base%20Characters%5BStandard%5D/Universal%20Base%20Characters%5BStandard%5D/Base%20Characters/Godot%20-%20UE/Superhero_Female_FullBody.bin",
+        "license_or_authorization": "Quaternius Universal Base Characters Standard — CC0 1.0 Universal; https://quaternius.com/packs/universalbasecharacters.html; original source License_Standard.txt",
+        "reviewed_by": "Cotativa — exact Git blob SHA1 and byte-size check against published Quaternius CC0 source assets",
+        "reviewed_at": "2026-12-04",
+        "verification": "Exact Git SHA-1 and length matched official-source mirror: Superhero_Female_FullBody.bin"
+      }
     },
     {
       "path": "admin/assets/dot-office/models/human_male.bin",
       "kind": "dot_office_model",
       "git_blob_sha1": "54309de6c6ccad823a8ced11056f4013b197b1c6",
       "size_bytes": 720076,
-      "publication_status": "pending_rights_review"
+      "publication_status": "reviewed_and_approved",
+      "rights_evidence": {
+        "source": "https://github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender/blob/5821923af517ac5fdc82505faa92a0d575fc1b1a/Universal%20Base%20Characters%5BStandard%5D/Universal%20Base%20Characters%5BStandard%5D/Base%20Characters/Godot%20-%20UE/Superhero_Male_FullBody.bin",
+        "license_or_authorization": "Quaternius Universal Base Characters Standard — CC0 1.0 Universal; https://quaternius.com/packs/universalbasecharacters.html; original source License_Standard.txt",
+        "reviewed_by": "Cotativa — exact Git blob SHA1 and byte-size check against published Quaternius CC0 source assets",
+        "reviewed_at": "2026-12-04",
+        "verification": "Exact Git SHA-1 and length matched official-source mirror: Superhero_Male_FullBody.bin"
+      }
     },
     {
       "path": "assets/img/apple-touch-icon.png",

@@ -14,7 +14,7 @@ No primeiro snapshot: **371 arquivos rastreados** na branch pública (contra 522
 - Todo o histórico de commits e de logs de Actions do repositório privado.
 - 31 workflows privados anteriores, alguns com entradas/callbacks destinados à produção ou suítes dependentes de runners privados.
 - 41 arquivos Markdown internos, 20 testes não copiados por conter contatos fora dos domínios de exemplo, 4 marcadores de runtime, uma licença avulsa e o antigo manifesto de deploy.
-- **40 mídias binárias ainda pendentes**: 20 imagens hero WebP e 20 modelos Dot Office (GLB/BIN), sujeitos a revisão de procedência e direitos. Os outros 17 arquivos de identidade visual Cotativa já foram recuperados com hash idêntico à origem.
+- **Situação atual: apenas 20 mídias ainda pendentes** — as imagens hero WebP, sem evidência de direitos de redistribuição. Os 20 arquivos Dot Office (18 GLB + 2 BIN) foram recuperados e conferidos por hash contra fontes públicas CC0 na Etapa 6; os 17 arquivos de identidade visual Cotativa seguem íntegros.
 - O manifesto `deploy/release.json` legado (aponta para origem privada e não pode ser usado como pacote de produção do novo repositório).
 
 ## O que já foi testado
@@ -49,7 +49,7 @@ Workflow público `Cotativa Platform — Public Source QA`:
 ## Etapa 2 — Assets de marca e gate de publicação (integrada à main em 04/12/2026)
 
 - Recuperados **17 arquivos de identidade visual Cotativa** (PNG/WebP) da origem privada, preservando **hash Git blob e tamanho**.
-- Os **40 binários restantes** (20 imagens hero de páginas e 20 arquivos de modelos Dot Office) continuam ausentes, aguardando conferência de direitos e procedência.
+- **Na conclusão daquela etapa**, 40 binários (20 imagens hero e 20 arquivos de modelos Dot Office) ainda estavam ausentes. **Atualizado na Etapa 6:** os 20 arquivos 3D foram recuperados e auditados; apenas as imagens hero permanecem pendentes.
 - Inventário auditável em `migration/media-inventory.json`: 57 caminhos, tipo, tamanho, hash SHA-1 do blob original e estado de revisão.
 - O CI público verifica os arquivos rastreados, tamanho, integridade e impede importar binários não revisados. Ele admite faltantes registrados em modo **SOURCE_QA**.
 - Para um futuro pacote instalável, executar `python3 scripts/migration_assets_guard.py --release-check`. O modo RELEASE **falha intencionalmente** enquanto os 40 arquivos e as revisões estiverem pendentes.
@@ -72,7 +72,7 @@ Workflow público `Cotativa Platform — Public Source QA`:
 - **Sem mudança automática de origem:** configuração persistida do Deploy Center permanece intacta até uma ação explícita do administrador no painel.
 - **CI de regressão ampliado:** entram `deploy_public_source_smoke.php`, `deploy_incremental_smoke.php` e `quick_deploy_finance_mail_smoke.php`; tudo offline, sem banco de produção ou envio de e-mail.
 - **Release de produção continua bloqueada:** enquanto faltar mídia ou revisão de direitos, nenhum `deploy/release.json` novo deve ser publicado. Se o arquivo for adicionado, o CI executará obrigatoriamente o gate `--release-check`.
-- **Validação pendente:** imagens hero e modelos Dot Office, sanitização de testes remanescentes, revisão completa de dependências e segredos, testes com banco fictício e homologação com rollback antes de selecionar a nova origem no Deploy Center.
+- **Àquela altura:** imagens hero e modelos Dot Office estavam pendentes. Na etapa atual, Dot Office foi recuperado; persistem direitos das 20 imagens hero, testes sanitizados, revisão de dependências/segredos e homologação com rollback antes de trocar a origem.
 
 **IMPORTANTE:** leitura pública habilitada no código não significa deploy ativado, pacote instalável, publicação de uma release ou alteração no `cotativa.com/admin`.
 
@@ -91,7 +91,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - `.gitignore` e verificação de publicação bloqueiam o caminho `storage/deploy/` usado para staging e backups temporários.
 - **Nenhuma release nova foi publicada**, a origem do Deploy Center não foi trocada e não houve deploy, execução de worker ou envio de e-mail.
 
-**Pendências obrigatórias:** terminar a revisão de direitos das 40 mídias, recuperar dependências aprovadas, gerar e auditar manifesto de release, executar teste de transporte HTTP real no ambiente de homologação com PHP zip e cURL e verificar rollback. A taxa e a disponibilidade de rede da hospedagem ainda precisam de teste.
+**Pendências obrigatórias à época do PR #4:** revisar 40 mídias. **Agora restam 20 imagens hero** após a Etapa 6. Permanecem: recuperar dependências aprovadas, gerar e auditar manifesto de release, testar transporte HTTP real na homologação com PHP zip/cURL e verificar rollback.
 
 **Validação do PR #4:** segurança e integridade de mídias, sintaxe JavaScript, PHP 8.3 e PHP 8.5 com os testes offline concluídos com sucesso. O teste de download real pela hospedagem permanece pendente.
 
@@ -101,7 +101,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - O antigo `deploy/release.json` privado é **incremental e incompleto para distribuição pública**. Não será copiado nem usado como snapshot completo.
 - Criado `scripts/public_release_preflight.py` com três modos: `audit` (apenas leitura, lista bloqueios), `write` (somente se tudo aprovado e commit limpo) e `verify` (compara manifesto contra commit Git imutável e hashes dos arquivos).
 - A lista do pacote deriva da allowlist real do Deploy Center, com exclusão de banco, configs, sessões, backups e scripts de CI. O arquivo `recibo.php` agora está incluído explicitamente nos caminhos de deploy permitidos.
-- O manifestador confere mídia ausente, hashes e declarações de revisão de direitos. As 20 imagens hero e 20 modelos 3D/BIN permanecem **bloqueados**, sem presunção de licença ou origem.
+- O manifestador confere mídia ausente, hashes e declarações de revisão de direitos. No PR #5 havia 20 imagens hero e 20 modelos 3D/BIN bloqueados. **A Etapa 6 resolveu os 20 arquivos do Dot Office por correspondência exata com fontes CC0.**
 - Novo teste sintético em repositório Git temporário cobre arquivo ausente, publicação bloqueada, registro de direitos, geração pinada, exclusão de segredo e adulteração de SHA. Testes são offline.
 - A segurança de CI **não permite** `deploy/release.json` ativo sem media gate e verificação completa do manifesto.
 - Documentação de checklist e próximos passos: `migration/RELEASE_READINESS.md`.
@@ -109,3 +109,12 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Nenhuma release pública foi criada nem publicada nesta etapa.** A homologação no servidor e aprovação da origem permanecem pendentes.
 
 **Validação do PR #5:** verificação de publicação, testes sintéticos de geração e adulteração de manifesto, sintaxe PHP 8.3/8.5 e JavaScript concluídos com sucesso. Auditoria do commit testado: 298 arquivos instaláveis; 40 mídias ausentes e 40 aprovações de direitos pendentes. O relatório distingue 80 bloqueios (duas condições por arquivo) e não publica release.
+
+## Etapa 6 — Proveniência CC0 e recuperação integral do Dot Office (em revisão)
+
+- **18 modelos GLB de móveis Kenney**: conferidos individualmente com `Hidencod/tge-assets` (pacote `furniture-kit`), com **SHA Git blob SHA-1 e tamanho idênticos em 18/18 arquivos**. A Kenney identifica o pacote como CC0 em https://kenney.nl/assets/furniture-kit.
+- **2 buffers BIN dos personagens Quaternius**: conferidos byte a byte via Git SHA contra a versão Standard de `NafisRayan/Animate-Rigged-Humanoid-No-Blender`. `human_female.bin` = `Superhero_Female_FullBody.bin`; `human_male.bin` = `Superhero_Male_FullBody.bin`. A fonte contém `License_Standard.txt` CC0 e o criador confirma em https://quaternius.com/packs/universalbasecharacters.html.
+- **20/20 arquivos 3D de volta ao Git público**, sem alterações de bytes: dados de licença, origem, correspondência de hash, revisor técnico e data registrados individualmente em `migration/media-inventory.json` com `reviewed_and_approved`.
+- Documentação detalhada, fontes e ressalvas em `migration/ASSET_PROVENANCE.md`. A comparação exata dos personagens se refere aos BIN; os arquivos GLTF descritivos já eram públicos e não são idênticos à origem.
+- **20 imagens hero WebP continuam ausentes e aguardando prova de direitos**: o commit privado de inclusão no baseline de setembro de 2026 não comprova autoria nem direito de redistribuição pública.
+- A release `deploy/release.json` permanece ausente, por segurança. Não houve alteração de origem, deploy, SMTP, filas, banco ou cron de produção.
