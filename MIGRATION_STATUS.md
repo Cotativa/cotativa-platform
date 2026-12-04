@@ -96,7 +96,7 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Validação do PR #4:** segurança e integridade de mídias, sintaxe JavaScript, PHP 8.3 e PHP 8.5 com os testes offline concluídos com sucesso. O teste de download real pela hospedagem permanece pendente.
 
 
-## Etapa 5 — Auditoria de release e geração segura de manifesto (em revisão)
+## Etapa 5 — Auditoria de release e geração segura de manifesto (integrada à main em 04/12/2026 via PR #5)
 
 - O antigo `deploy/release.json` privado é **incremental e incompleto para distribuição pública**. Não será copiado nem usado como snapshot completo.
 - Criado `scripts/public_release_preflight.py` com três modos: `audit` (apenas leitura, lista bloqueios), `write` (somente se tudo aprovado e commit limpo) e `verify` (compara manifesto contra commit Git imutável e hashes dos arquivos).
@@ -107,3 +107,5 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Documentação de checklist e próximos passos: `migration/RELEASE_READINESS.md`.
 
 **Nenhuma release pública foi criada nem publicada nesta etapa.** A homologação no servidor e aprovação da origem permanecem pendentes.
+
+**Validação do PR #5:** verificação de publicação, testes sintéticos de geração e adulteração de manifesto, sintaxe PHP 8.3/8.5 e JavaScript concluídos com sucesso. Auditoria do commit testado: 298 arquivos instaláveis; 40 mídias ausentes e 40 aprovações de direitos pendentes. O relatório distingue 80 bloqueios (duas condições por arquivo) e não publica release.
