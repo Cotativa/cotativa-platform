@@ -17,6 +17,7 @@ $root=sys_get_temp_dir().'/cotativa_contact_mail_'.bin2hex(random_bytes(7));
 if(!mkdir($root,0700,true))throw new RuntimeException('Cannot create fixture directory');
 $site=['email'=>'contato@example.invalid','base_url'=>'https://cotativa.example.invalid'];
 $mail=$root.'/mail.php';
+function cot_test_db_email():string { return 'db-settings@example.invalid'; }
 try {
     // No local host override; public adapter uses already available site config.
     $fallback=cot_contact_mail_config($site,$mail);
@@ -46,8 +47,7 @@ try {
 
     // A database-aware host override remains executable but no DB is used
     // in this smoke; it can read values already supplied by PHP scope.
-    $siteFromDb='db-settings@example.invalid';
-    file_put_contents($mail,"<?php return ['to'=>\$siteFromDb];");
+    file_put_contents($mail,"<?php return ['to'=>cot_test_db_email()];");
     $dbLike=cot_contact_mail_config($site,$mail);
     contact_expect($dbLike['to']==='db-settings@example.invalid',
         'Pre-existing local PHP adapter behavior must remain available');
