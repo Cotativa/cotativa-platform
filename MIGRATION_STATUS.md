@@ -120,3 +120,15 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - A release `deploy/release.json` permanece ausente, por segurança. Não houve alteração de origem, deploy, SMTP, filas, banco ou cron de produção.
 
 **Validação CI do PR #6:** segurança/publicação, inventário SHA, PHP 8.3, PHP 8.5 e JS concluídos com sucesso. Diagnóstico pós-recuperação: **57 arquivos de mídia esperados, 37 presentes, 20 ausentes e 0 erros de integridade**. Pré-flight de release: 318 caminhos instaláveis, 20 mídias ausentes e 20 aprovações pendentes, release bloqueada conforme política.
+
+
+## Etapa 7 — Auditoria dos WebP e fallback visual seguro (em revisão)
+
+- Reabertos **os 20 WebP originais** do repositório privado para inspeção de contêiner: **20/20 RIFF WEBP + chunk único VP8; sem metadados EXIF, XMP, ICCP ou C2PA**. Os arquivos contêm pixels, mas não prova documental de autoria, licença ou cessão.
+- **Imagens hero continuam retidas:** baseline de setembro/2026 e ausência de metadados não autorizam publicar ou redistribuir os 20 arquivos. Nenhuma mudança no inventário de status de direitos.
+- `templates/service.php` passa a testar apenas arquivo WebP local que existe e não é symlink antes de construir URL CSS. **Se faltar**, reutiliza a ilustração `service-hero-orbit` do próprio tema. Se existir na hospedagem, mantém a arte original; imagens mobile ausentes usam desktop disponível.
+- Novo módulo `app/service_hero_assets.php` limita caminhos a slugs `.webp` sem traversal, com teste offline de caminhos maliciosos, existência local e fallback sob PHP 8.3/8.5.
+- Encontrada dependência independente de mídia: `app/bootstrap.php` carrega `config/app.php` e dados locais `data/*` em fallback de conteúdo; tais dados não estão no Git público. **Instalação limpa ainda não foi homologada**: o pacote precisa ser tratado como atualização de uma instância já configurada, mantendo config/DB/conteúdo privados.
+- Documentação detalhada: `migration/ASSET_PROVENANCE.md` e `migration/RELEASE_READINESS.md`.
+
+**Sem manifesto novo, troca de origem, envio de e-mail, migração de banco ou deploy de produção.** Os bloqueios de publicação das 20 imagens hero permanecem ativos.
