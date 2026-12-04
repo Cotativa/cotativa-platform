@@ -94,6 +94,9 @@ def analyze(ref: str) -> tuple[dict, list[str], dict]:
             errors.append("Invalid or duplicate media inventory path")
             continue
         media[p] = entry
+        status = entry.get("publication_status")
+        if status == "pending_rights_review":
+            errors.append("PENDING_RIGHTS: " + p)
         recorded = files.get(p)
         if recorded is None:
             errors.append("MISSING_MEDIA: " + p)
@@ -104,7 +107,6 @@ def analyze(ref: str) -> tuple[dict, list[str], dict]:
             errors.append("Media blob hash mismatch: " + p)
         if len(blob(recorded[1])) != entry.get("size_bytes"):
             errors.append("Media byte size mismatch: " + p)
-        status = entry.get("publication_status")
         if status == "migrated_brand" and entry.get("kind") != "cotativa_brand":
             errors.append("Brand-only exemption used for other media: " + p)
         elif status == "reviewed_and_approved":
@@ -115,7 +117,7 @@ def analyze(ref: str) -> tuple[dict, list[str], dict]:
                            or len(evidence[k].strip()) < 3 for k in needed)):
                 errors.append("Missing rights review evidence: " + p)
         elif status == "pending_rights_review":
-            errors.append("PENDING_RIGHTS: " + p)
+            pass  # Already recorded, including when the file is missing.
         elif status != "migrated_brand":
             errors.append("Unrecognized media approval status: " + p)
 
