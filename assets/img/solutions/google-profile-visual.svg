@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">Presença local no Google</title><desc id="d">Ilustração escura de mapa, perfil comercial e localização.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111d"/><stop offset="1" stop-color="#0c1c2c"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8ff2f"/><stop offset="1" stop-color="#38d91b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<rect width="1200" height="760" rx="34" fill="url(#bg)"/>
+<circle cx="890" cy="365" r="230" fill="#62d71f" opacity=".08" filter="url(#glow)"/>
+<path d="M610 126h408a40 40 0 0 1 40 40v468a40 40 0 0 1-40 40H610a40 40 0 0 1-40-40V166a40 40 0 0 1 40-40z" fill="#0d1c2c" stroke="#294056"/>
+<rect x="616" y="180" width="396" height="70" rx="22" fill="#132538"/><circle cx="658" cy="215" r="13" fill="#62d71f"/><rect x="690" y="201" width="190" height="14" rx="7" fill="#486174"/><rect x="690" y="224" width="125" height="10" rx="5" fill="#263d50"/>
+<path d="M640 520c120-95 223-116 347-66M650 448c84-61 177-78 326-38M659 584c92-54 177-60 304-23" fill="none" stroke="#31475b" stroke-width="16" stroke-linecap="round"/>
+<path d="M846 303c-52 0-94 42-94 94 0 76 94 166 94 166s94-90 94-166c0-52-42-94-94-94z" fill="url(#g)"/><circle cx="846" cy="397" r="32" fill="#0b1724"/>
+<g transform="translate(170 185)"><rect width="300" height="390" rx="36" fill="#0e1c2a" stroke="#2a4154"/><rect x="28" y="35" width="244" height="54" rx="18" fill="#15283a"/><circle cx="58" cy="62" r="12" fill="#62d71f"/><rect x="85" y="52" width="128" height="12" rx="6" fill="#607486"/><rect x="30" y="118" width="240" height="112" rx="20" fill="#1b3144"/><rect x="48" y="248" width="122" height="14" rx="7" fill="#dfe8ee"/><rect x="48" y="276" width="188" height="10" rx="5" fill="#566b7c"/><g fill="none" stroke="#62d71f" stroke-width="8" stroke-linecap="round"><circle cx="70" cy="332" r="17"/><path d="M119 332h118"/></g></g>
+<g opacity=".6" fill="#62d71f"><circle cx="1040" cy="105" r="4"/><circle cx="1100" cy="160" r="3"/><circle cx="550" cy="670" r="4"/></g>
+</svg>
