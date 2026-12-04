@@ -149,3 +149,11 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 **Pendências reais:** decidir a autoria/licença ou substituição das 20 imagens hero; testar transporte ZIP no ambiente de homologação; conferir runtime da instalação atual, diffs, backup, rollback, qualidade e permissões; liberar manifesto somente após autorização e verificações.
 
 **Validação CI PR #8:** jobs de segurança, JS, PHP 8.3 e PHP 8.5 concluídos com sucesso. Pré-flight do commit testado: `installable_files=320`, `optional_omitted_heroes=20`, `other_blockers=0`, `upgrade_only_candidate=true`, `production_release_ready=false`. O código não gera ou publica `deploy/release.json`, e nenhuma mudança ocorreu na hospedagem.
+
+
+## Etapa 9 — Teste de ZIP HTTP público e rollback isolado (em revisão)
+
+- O CI executa **uma requisição real a `codeload.github.com`** para um ZIP do próprio commit fixo de QA, lendo arquivos com o mesmo parser seguro do Deploy Center, validando SHA Git e SHA-256, rejeitando alteração e verificando limpeza do ZIP. **Não acessa HostGator nem usa credenciais de produção.**
+- Um segundo teste executa as funções reais de staging manual, **backup, escrita atômica e rollback** sobre diretórios temporários, com banco simulado em memória, para arquivos alterados, arquivos novos e falha parcial induzida. **Não acessa MySQL, SMTP ou filas reais.**
+- Sem `deploy/release.json`, sem mudança na configuração do Deploy Center, sem publicação das 20 hero WebP e sem deploy.
+- Resultado de sucesso no CI demonstra transporte pela rede **do GitHub Actions**, não a conectividade ou as permissões da hospedagem; testes na HostGator ainda serão necessários.
