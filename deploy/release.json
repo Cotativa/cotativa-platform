@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "product": "cotativa-admin",
-  "version": "4.29.96",
+  "version": "4.29.97",
   "min_version": "4.29.94",
-  "source_ref": "f666dad3355a89abf5d7cbf74bc961b2b54b4a4f",
+  "source_ref": "3822372c64de04244dd5cff0ecba61345ea79882",
   "notes": [
     "Public source: audited, commit-pinned full release; existing database and runtime secrets excluded."
   ],
@@ -160,8 +160,8 @@
     },
     {
       "path": "admin/app/core.php",
-      "git_sha": "98b3030aaf0cb2bf4be7303d0f14aa42b04f1b11",
-      "sha256": "a36f12c9474744129cab94d041c58413814d4a5d614bb18d7c0edabe18ac5f0f"
+      "git_sha": "5394c613026ec60160fa277e939bc1dd0e3e85e2",
+      "sha256": "50faa318eb54fb538e67de4d08a2e3a99280718b9c6af223fe052f9f64ade2b6"
     },
     {
       "path": "admin/app/deploy_center.php",
@@ -330,8 +330,8 @@
     },
     {
       "path": "admin/app/migrations.php",
-      "git_sha": "736e1fce78471af4d8cc9191bc7874820682c864",
-      "sha256": "22f70caa78ec70f08b38ebe4f6b781c19fc6056eb3012abc02280cb29369ac55"
+      "git_sha": "6145ac2dbb91cbbf0a0564eb185de248e9659eae",
+      "sha256": "7caf2c7191c90800b51c6adc5c3392deeab887d643b2addb349723686ba383cd"
     },
     {
       "path": "admin/app/operations.php",
@@ -430,8 +430,8 @@
     },
     {
       "path": "admin/app/prospector_agents/diagnosis.php",
-      "git_sha": "da40d63226c77b83265c1b451ad3e86b3ca942c3",
-      "sha256": "f7c1014f22ae1af55d122c59f2265a095a11f29291bdc19fae26b92bff1e0a36"
+      "git_sha": "16e2e837b44bfc4c4b16c52e2a5bebf35ae46e67",
+      "sha256": "49817b6738b6678585a1b6392961f60a8f7bfbf020f0599d9248a08e9bd76d0d"
     },
     {
       "path": "admin/app/prospector_agents/email.php",
@@ -450,8 +450,8 @@
     },
     {
       "path": "admin/app/prospector_agents/hunter.php",
-      "git_sha": "02c7b5b7ae75795f3077ff7615a2026f8fb6a697",
-      "sha256": "96ba97fbb977066178ec80bb40255947262a34ce1716aaa8d66f5bfcd1440433"
+      "git_sha": "d641c664b739d77ba5f147f1091633174f6da0e3",
+      "sha256": "0ff9892f581ceb9800befb71870683d8d0b0389b415d05d0bb6263d8ca7b04e0"
     },
     {
       "path": "admin/app/prospector_agents/inbound_reader.php",
