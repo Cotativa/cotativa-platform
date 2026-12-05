@@ -19,6 +19,7 @@ REQUIRED_FALLBACK = (
     "app/service_hero_assets.php",
     "app/runtime.php",
     "admin/app/deploy_runtime_preflight.php",
+    "admin/app/deploy_host_audit.php",
     "app/contact_mail_config.php",
     "app/helpers.php",
 )
