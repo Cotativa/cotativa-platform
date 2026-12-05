@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
-const COTATIVA_ADMIN_VERSION='4.29.96';
+const COTATIVA_ADMIN_VERSION='4.29.97';
+const COTATIVA_SCHEMA_VERSION='4.29.96';
 class AuditSchemaStmt {
     private string $value;
     public function __construct(string $value){$this->value=$value;}
