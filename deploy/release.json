@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "product": "cotativa-admin",
-  "version": "4.29.94",
-  "min_version": "4.29.93",
-  "source_ref": "836741b16def10e0bef6c7f5f7153f6f67d2cfbb",
+  "version": "4.29.95",
+  "min_version": "4.29.94",
+  "source_ref": "1197e37dc1d93492936334de5c98ea665710a1bd",
   "notes": [
     "Public source: audited, commit-pinned full release; existing database and runtime secrets excluded."
   ],
@@ -160,8 +160,8 @@
     },
     {
       "path": "admin/app/core.php",
-      "git_sha": "45db8b1c718b45a4073987afc2a93779b238f810",
-      "sha256": "3095a08ad79f5b774356bd86326b333b292d202920430fdcba106978e80ab304"
+      "git_sha": "eaa80b7e16811c22689dfd1c48ae89e97d55d203",
+      "sha256": "0f88c9bcb1764ff8226b5937356ecd05d73ce427ded1c6d5ce5e9d56fe259571"
     },
     {
       "path": "admin/app/deploy_center.php",
@@ -420,8 +420,8 @@
     },
     {
       "path": "admin/app/prospector_agents/approved_outreach.php",
-      "git_sha": "8d3b917c29611398d0854c37a166d7ab653c348c",
-      "sha256": "05e2d122fbf92b4d2f740d9163992ecfc15e8f18da530ad778e51079cd0a7076"
+      "git_sha": "8b65b4818d9fda823a0c4e1bf3ac1c10adc58379",
+      "sha256": "7a9f0988a0f44cd41f0706a1c38d70d07cf6e503d49e3192b0d3273aacf719af"
     },
     {
       "path": "admin/app/prospector_agents/diagnosis.php",
@@ -430,13 +430,13 @@
     },
     {
       "path": "admin/app/prospector_agents/email.php",
-      "git_sha": "a94cce9cd89432dcd56d446ceb9473bd07c52434",
-      "sha256": "be423f9aad83e8df484674fa0a54dc961f9c4d2026aaa989d342a3bf4445b51d"
+      "git_sha": "a6b250611ee04402a25dbd69ade10981e36a4506",
+      "sha256": "9a66c53ffcb2c19cda1fbdef1d2ed50d8ba492bd2d114e6976d8a3a98c33611a"
     },
     {
       "path": "admin/app/prospector_agents/followup.php",
-      "git_sha": "7f8f30d796ae3b676d2bad96977f8831d07de59d",
-      "sha256": "a2a94b1d13c23fb23e94ddf70d13e144b52ce2b4d1839838f29afe69a8506324"
+      "git_sha": "4a03c29bd9fce416671f195cb63a9e72848f243e",
+      "sha256": "b06cce1d894632bc33803f775f693a57c7a8e2ce0259ca693225281dd3ae203e"
     },
     {
       "path": "admin/app/prospector_agents/guardian.php",
@@ -505,13 +505,13 @@
     },
     {
       "path": "admin/app/prospector_delivery_readiness.php",
-      "git_sha": "82260d2806db5cc9df23bd7b014ea6d04288010d",
-      "sha256": "f789af99a69179c9c527e5455239774ae44a6215f2893585d4e1ac09e29b12d0"
+      "git_sha": "c3b68387582b6335e87c4dadfcc97e1d78e5cac3",
+      "sha256": "e528da93f029022649eb7dafafa0ba1202a68bf5364019c4e8b74bc3954d860e"
     },
     {
       "path": "admin/app/prospector_email_verification.php",
-      "git_sha": "e8c04cdac549fa5efad621cfa559713e3a487cff",
-      "sha256": "cf695e08ecc36368b4eb4b651d0a3b94dae5f0303292bd81ca318a229ef2acff"
+      "git_sha": "245d683684b922a07493b76e625c1e920fe0f6a6",
+      "sha256": "b49e0facfe767ede4e411d89156b793228c4e9ff86eb2e84f7fffa5ff1d66d3c"
     },
     {
       "path": "admin/app/prospector_flow_health.php",
@@ -540,8 +540,8 @@
     },
     {
       "path": "admin/app/prospector_mail_intelligence.php",
-      "git_sha": "0bd41d0557d1bc4cf40103c039d47e69a771d351",
-      "sha256": "1c7a3c6cfb8625d0f1328a13cda22cc374361e78455e5437f54aa7d3d500e105"
+      "git_sha": "f9f0ff5963320d2c39ea4dc3cd40dc7432b71d82",
+      "sha256": "6d372404d3060ddfac215c7b6f5a772eaf23e0c61030c456de4e59edfb8f5958"
     },
     {
       "path": "admin/app/prospector_modules.php",
@@ -567,6 +567,11 @@
       "path": "admin/app/prospector_pipeline_views.php",
       "git_sha": "c20bf3a0729915008780134b5f2447880ea08fa2",
       "sha256": "a0900b8f0895650bd001bcb6bf08d2c90fbbb2c27245dcaedce86a2d3249f5bb"
+    },
+    {
+      "path": "admin/app/prospector_recipient_policy.php",
+      "git_sha": "285300fd4701bbcc7cfbf9849eeb7ea202db5b75",
+      "sha256": "e01e4217990ddb1269d5727a84b7c1d3f2886a51591678eeb0cbdc7462bb7a30"
     },
     {
       "path": "admin/app/prospector_relationship.php",
