@@ -607,6 +607,16 @@ if (($_SERVER['REQUEST_METHOD']??'GET')==='POST') {
             }
             header('Location: '.adm_url('radar')); exit;
         }
+        if(in_array($action,['radar_video_executor_save','radar_video_executor_check'],true)){
+            if($action==='radar_video_executor_save'){
+                adm_github_executor_save('radar_video',$_POST);
+                adm_flash('success','Executor de vídeo salvo separadamente do Deploy Center.');
+            }else{
+                adm_github_executor_check('radar_video');
+                adm_flash('success','Workflow de vídeo encontrado e ativo. Nenhum render foi iniciado.');
+            }
+            header('Location: '.adm_url('radar'));exit;
+        }
         if($action==='radar_video_sync_remote'){
             $r=adm_radar_video_github_poll_pending(3);
             adm_flash('success','Video Factory GitHub: '.(int)$r['ready'].' pronto(s), '.(int)$r['waiting'].' aguardando, '.(int)$r['failed'].' falha(s).');
