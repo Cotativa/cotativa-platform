@@ -12,6 +12,20 @@ Este documento delimita o ÚNICO estágio restante depois dos PRs públicos #14 
 - Não há `index.php` raiz, `.htaccess` principal ou `config/app.php` de produção em qualquer árvore Git. Os últimos são dados/configuração da hospedagem, não material publicável automaticamente.
 - O gate rigoroso de release continua bloqueado por **20 WebP hero ausentes, 20 pendências de direitos e 1 front controller raiz não versionado**; nenhuma release pública foi emitida.
 
+## 2A. Alternativa sem Terminal: diagnóstico autenticado no Deploy Center
+
+O código público agora também inclui `admin/app/deploy_host_audit.php` e uma opção **"Verificar esta instalação"** na tela **Admin → Deploy Center**, com resposta em JSON dentro do próprio painel. A opção:
+- usa a sessão autenticada de administrador, POST e CSRF do endpoint `admin/api/deploy.php`;
+- executa o pré-flight **somente leitura** em modo de upgrade público, independente da origem GitHub salva no Admin;
+- confere o PHP **da execução web** (não só CLI), extensões, SQL por `SELECT`, arquivos de conteúdo, presença/sintaxe do `index.php` principal e indícios das regras `.htaccess`;
+- informa apenas flags, hashes de arquivos e identificadores técnicos, **sem expor o PHP original, regras Apache, caminhos absolutos, configurações ou credenciais**;
+- permite **copiar o relatório** para análise sem abrir terminal;
+- em nenhuma hipótese muda a origem, cria manifesto, publica mídias, altera SMTP, executa atualização ou concede permissão de deploy.
+
+**Limite operacional crítico:** essa interface estará disponível **somente depois que os arquivos públicos dessa mudança estiverem instalados na hospedagem por uma atualização previamente homologada e autorizada**. O botão NÃO está presente no Admin atual apenas por constar no GitHub e NÃO resolve sozinho o primeiro acesso à versão real dos arquivos do host. Se for preciso analisar a instalação existente antes de qualquer deploy, usar o diagnóstico CLI abaixo ou uma cópia privada dos arquivos para auditoria.
+
+Um resultado `local_checks_ok: true` **não** libera publicação nem comprova funcionamento das rotas, da configuração Apache, do formulário, do SMTP ou do rollback. O relatório sempre mantém `production_deploy_authorized: false` e `staging_rollback_verified: false`.
+
 ## 2. Evidência mínima da HostGator (SSH, operador autorizado)
 
 Em uma instalação já configurada e **sem modificar origem Git, login, banco, SMTP, cron ou workers**, copiar apenas os dois arquivos de diagnóstico para `scripts/` e executar na raiz do projeto:
