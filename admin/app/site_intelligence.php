@@ -200,6 +200,37 @@ function adm_site_intelligence_public_ip(string $ip): bool
     return filter_var($ip,FILTER_VALIDATE_IP,FILTER_FLAG_NO_PRIV_RANGE|FILTER_FLAG_NO_RES_RANGE)!==false;
 }
 
+/**
+ * Resolve and validate every A/AAAA answer. Called again immediately before
+ * cURL connection so the selected public IP can be pinned via CURLOPT_RESOLVE.
+ * This closes the DNS rebind window between URL validation and the socket.
+ */
+function adm_site_intelligence_public_dns_ips(string $host): array
+{
+    $literal=trim($host,'[]');
+    if(filter_var($literal,FILTER_VALIDATE_IP)){
+        if(!adm_site_intelligence_public_ip($literal)){
+            throw new RuntimeException('IPs privados ou reservados não podem ser analisados.');
+        }
+        return [$literal];
+    }
+    $ips=[];
+    $a=@gethostbynamel($host);
+    if(is_array($a))$ips=array_merge($ips,$a);
+    if(function_exists('dns_get_record')){
+        $aaaa=@dns_get_record($host,DNS_AAAA);
+        if(is_array($aaaa))foreach($aaaa as $r)if(!empty($r['ipv6']))$ips[]=(string)$r['ipv6'];
+    }
+    $ips=array_values(array_unique(array_filter($ips)));
+    if(!$ips)throw new RuntimeException('O domínio não pôde ser resolvido no DNS.');
+    foreach($ips as $ip){
+        if(!adm_site_intelligence_public_ip((string)$ip)){
+            throw new RuntimeException('O domínio resolve para rede privada ou reservada e foi bloqueado.');
+        }
+    }
+    return $ips;
+}
+
 function adm_site_intelligence_normalize_url(string $value): array
 {
     $value=trim($value);
@@ -212,24 +243,16 @@ function adm_site_intelligence_normalize_url(string $value): array
     if(!in_array($scheme,['http','https'],true)||$host==='') throw new RuntimeException('Use somente URLs públicas HTTP ou HTTPS.');
     if(in_array($host,['localhost','localhost.localdomain'],true)||str_ends_with($host,'.local')) throw new RuntimeException('Hosts locais não podem ser analisados.');
 
-    if(filter_var($host,FILTER_VALIDATE_IP)){
-        if(!adm_site_intelligence_public_ip($host)) throw new RuntimeException('IPs privados ou reservados não podem ser analisados.');
-    }else{
-        $ips=[];
-        $a=@gethostbynamel($host);
-        if(is_array($a)) $ips=array_merge($ips,$a);
-        if(function_exists('dns_get_record')){
-            $aaaa=@dns_get_record($host,DNS_AAAA);
-            if(is_array($aaaa)) foreach($aaaa as $r) if(!empty($r['ipv6'])) $ips[]=(string)$r['ipv6'];
-        }
-        $ips=array_values(array_unique(array_filter($ips)));
-        if(!$ips) throw new RuntimeException('O domínio não pôde ser resolvido no DNS.');
-        foreach($ips as $ip){
-            if(!adm_site_intelligence_public_ip((string)$ip)) throw new RuntimeException('O domínio resolve para uma rede privada ou reservada e foi bloqueado.');
-        }
+    if(isset($parts['user'])||isset($parts['pass'])){
+        throw new RuntimeException('URLs com credenciais embutidas não são permitidas.');
     }
+    $portNum=(int)($parts['port']??($scheme==='https'?443:80));
+    if(!in_array($portNum,[80,443],true)){
+        throw new RuntimeException('O diagnóstico permite somente as portas HTTP/HTTPS 80 e 443.');
+    }
+    adm_site_intelligence_public_dns_ips($host);
 
-    $port=isset($parts['port'])?':'.(int)$parts['port']:'';
+    $port=isset($parts['port'])?':'.$portNum:'';
     $path=(string)($parts['path']??'/');
     if($path==='') $path='/';
     $url=$scheme.'://'.$host.$port.$path;
