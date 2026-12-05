@@ -20,6 +20,7 @@ $diagnosis=file_get_contents(dirname(__DIR__).'/admin/app/prospector_agents/diag
 $hunter=file_get_contents(dirname(__DIR__).'/admin/app/prospector_agents/hunter.php');
 $cron=file_get_contents(dirname(__DIR__).'/cron/worker.php');
 $delivery=file_get_contents(dirname(__DIR__).'/admin/app/prospector_agents/email.php');
+$approved=file_get_contents(dirname(__DIR__).'/admin/app/prospector_agents/approved_outreach.php');
 check_backlog(str_contains($diagnosis,"prospector_diagnosis_time_budget_seconds"),
     'shared-host time limit required');
 check_backlog(str_contains($diagnosis,"'pending_after'")||
@@ -33,6 +34,6 @@ check_backlog(str_contains($cron,'adm_prospector_diagnosis_cycle()')
     'central worker retains all business stages');
 check_backlog(str_contains($delivery,"prospector_pipeline_outreach_enabled")
     && str_contains($delivery,"adm_prospector_guardian_delivery_gate()")
-    && str_contains($delivery,"adm_prospector_email_assert_sendable("),
+    && str_contains($approved,"adm_prospector_email_assert_sendable("),
     'SMTP retains release, guardian and mailbox gates');
 echo "PROSPECTOR_BACKLOG_DRAIN_OK adaptive_batch=4 hunter_backpressure=40 smtp_gates=intact\n";
