@@ -92,8 +92,12 @@ function adm_site_intelligence_local_fetch(string $url,int $depth=0): array
 
     $headers=[];$body='';$maxBody=700000;
     $ch=curl_init($info['url']);
-    curl_setopt_array($ch,[
-        CURLOPT_RESOLVE=>[$resolveEntry],
+    $opts=[];
+    // Literal IP URLs are already validated and do not require DNS pinning.
+    if(!filter_var(trim($host,'[]'),FILTER_VALIDATE_IP)){
+        $opts[CURLOPT_RESOLVE]=[$resolveEntry];
+    }
+    curl_setopt_array($ch,$opts+ [
         CURLOPT_RETURNTRANSFER=>false,
         CURLOPT_FOLLOWLOCATION=>false,
         CURLOPT_CONNECTTIMEOUT=>5,
