@@ -35,7 +35,11 @@ function adm_github_executor_definition(string $kind): array
 function adm_github_executor_config(string $kind): array
 {
     $definition=adm_github_executor_definition($kind);
-    $integration=adm_integration($definition['slug']);
+    // Synthetic diagnostics may load the engine without the Admin DB helpers.
+    // No credentials are ever inferred from the Deploy Center in that case.
+    $integration=function_exists('adm_integration')
+        ?adm_integration($definition['slug'])
+        :['enabled'=>false,'secret'=>'','config'=>[]];
     $config=is_array($integration['config']??null)?$integration['config']:[];
     $repo=trim((string)($config['repo']??$definition['default_repo']));
     $branch=trim((string)($config['branch']??'main'));
