@@ -1203,3 +1203,16 @@ body.cot-quick-deploy-open{overflow:hidden}
 .si-sales-custom-secondary form{margin:0}
 @media(max-width:900px){.si-sales-finance-library{padding:20px!important}.si-sales-custom-fields{grid-template-columns:1fr 1fr}.si-sales-custom-fields>label:first-child{grid-column:1/-1}}
 @media(max-width:650px){.si-sales-finance-kpis{grid-template-columns:1fr}.si-sales-finance-kpis>div{padding:13px}.si-sales-finance-import{flex-direction:column;align-items:stretch}.si-sales-finance-import label,.si-sales-finance-import>button{width:100%}.si-sales-custom-plan-head{flex-direction:column}.si-sales-custom-fields{grid-template-columns:1fr}.si-sales-custom-fields>label:first-child{grid-column:auto}.si-sales-custom-actions>button{width:100%}.si-sales-custom-plan{padding:15px}}
+
+/* Cotativa Stage 16 — safe HostGator verification, independent of One-Click. */
+.deploy-host-audit-panel{margin:0 0 18px;border-color:var(--line,#dce6ed);background:linear-gradient(130deg,var(--panel,#fff),rgba(27,147,104,.045));overflow:hidden}
+.deploy-host-audit-panel .panel-head{align-items:center}
+.deploy-host-audit-panel .muted{font-size:12px;line-height:1.65}
+.deploy-host-audit-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 2px}
+.deploy-host-audit-actions small{color:var(--muted,#607185);font-size:11px}
+.deploy-host-audit-result{border:1px solid var(--line,#dce6ed);background:var(--panel,#fff);border-radius:16px;padding:17px;margin-top:17px;min-width:0}
+.deploy-host-audit-result[hidden]{display:none!important}
+.deploy-host-audit-result strong{display:block;font-size:15px;color:var(--text,#20364b)}
+.deploy-host-audit-result p{font-size:12px;line-height:1.6;color:var(--muted,#607185)}
+.deploy-host-audit-result pre{margin:15px 0 14px;padding:16px;border:1px solid #263c4a;background:#101b25;color:#d6eada;border-radius:12px;font:12px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:390px;overflow:auto}
+@media(max-width:650px){.deploy-host-audit-panel{padding:15px}.deploy-host-audit-actions{align-items:stretch;flex-direction:column}.deploy-host-audit-actions button{width:100%}}
