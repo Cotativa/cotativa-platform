@@ -26,6 +26,8 @@ jobs:
         run: python3 scripts/migration_assets_guard.py
       - name: Exercise synthetic, offline release creation and integrity checks
         run: python3 scripts/test_public_release_preflight.py
+      - name: Prove no excluded third-party hero may ship in a public release
+        run: python3 scripts/test_public_excluded_media_policy.py
       - name: Exercise synthetic, offline upgrade-only source validation
         run: python3 scripts/test_public_upgrade_rehearsal.py
       - name: Audit full public release readiness without activating deploy
