@@ -8,8 +8,32 @@ function adm_column_exists(string $table, string $column): bool {
 function adm_add_column(string $table,string $column,string $definition): void {
     if(!adm_column_exists($table,$column)) adm_db()->exec("ALTER TABLE `$table` ADD COLUMN `$column` $definition");
 }
+/**
+ * Fast read-only schema gate. Runs once per release and never marks partial DDL.
+ * Public (unauthenticated) requests must not initiate schema changes.
+ */
+function adm_schema_is_current($db): bool
+{
+    try{
+        $stmt=$db->prepare("SELECT setting_value FROM settings WHERE setting_key='cotativa_schema_version' LIMIT 1");
+        $stmt->execute();
+        return (string)$stmt->fetchColumn()===COTATIVA_ADMIN_VERSION;
+    }catch(Throwable){return false;}
+}
 function adm_run_migrations(): void {
-    static $done=false; if($done) return; $done=true; $db=adm_db();
+    static $done=false;
+    if($done)return;
+    // Authenticated administration or CLI maintenance only; HTTP workers
+    // and public diagnostic routes do not run DDL before authentication.
+    if(PHP_SAPI!=='cli' && (!function_exists('adm_user')||!adm_user()))return;
+    $db=adm_db();
+    if(adm_schema_is_current($db)){$done=true;return;}
+    $lockName=$db->quote('cotativa_schema_migration_v1');
+    if((int)$db->query('SELECT GET_LOCK('.$lockName.',15)')->fetchColumn()!==1){
+        throw new RuntimeException('Migração do banco já está em andamento.');
+    }
+    try{
+        if(adm_schema_is_current($db)){$done=true;return;}
     $db->exec("CREATE TABLE IF NOT EXISTS search_console_metrics (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,page_id INT UNSIGNED NULL,page_url VARCHAR(700) NOT NULL,clicks DECIMAL(14,2) NOT NULL DEFAULT 0,impressions DECIMAL(14,2) NOT NULL DEFAULT 0,ctr DECIMAL(10,6) NOT NULL DEFAULT 0,position DECIMAL(10,3) NOT NULL DEFAULT 0,period_start DATE NOT NULL,period_end DATE NOT NULL,updated_at DATETIME NOT NULL,UNIQUE KEY uq_sc_page(page_url(190)),INDEX idx_sc_page_id(page_id),INDEX idx_sc_clicks(clicks),INDEX idx_sc_impressions(impressions)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
     $db->exec("CREATE TABLE IF NOT EXISTS search_console_summary (id TINYINT UNSIGNED PRIMARY KEY,clicks DECIMAL(14,2) NOT NULL DEFAULT 0,impressions DECIMAL(14,2) NOT NULL DEFAULT 0,ctr DECIMAL(10,6) NOT NULL DEFAULT 0,position DECIMAL(10,3) NOT NULL DEFAULT 0,period_start DATE NOT NULL,period_end DATE NOT NULL,updated_at DATETIME NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
     $db->exec("CREATE TABLE IF NOT EXISTS ai_suggestions (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,page_id INT UNSIGNED NULL,segment_id INT UNSIGNED NULL,suggestion_type VARCHAR(80) NOT NULL DEFAULT 'seo_review',status VARCHAR(30) NOT NULL DEFAULT 'pending',model VARCHAR(120) NULL,input_hash CHAR(64) NULL,summary TEXT NULL,result_json LONGTEXT NULL,created_at DATETIME NOT NULL,reviewed_at DATETIME NULL,reviewed_by INT UNSIGNED NULL,INDEX idx_ai_status(status),INDEX idx_ai_page(page_id),INDEX idx_ai_segment(segment_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
@@ -7140,4 +7164,15 @@ function adm_run_migrations(): void {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
     adm_set_setting('app_version',COTATIVA_ADMIN_VERSION);
+    // Commit a schema-version marker last, after all table/column checks.
+    adm_set_setting('cotativa_schema_version',COTATIVA_ADMIN_VERSION);
+    $done=true;
+    }finally{
+        try{$db->query('SELECT RELEASE_LOCK('.$lockName.')');}
+        catch(Throwable $error){
+            if(function_exists('adm_log'))adm_log('SCHEMA_MIGRATION_UNLOCK_ERROR',[
+                'error'=>mb_substr($error->getMessage(),0,250)
+            ]);
+        }
+    }
 }
