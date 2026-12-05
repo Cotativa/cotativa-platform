@@ -2,6 +2,34 @@
 
 declare(strict_types=1);
 
+/**
+ * Backlog-aware bounded processing. The Hunter can approve up to 12 companies
+ * per screening pass; a fixed 2-per-cron diagnosis rate may grow indefinitely.
+ * Keep a hard ceiling to protect shared-host PHP/AI and avoid bursts.
+ */
+function adm_prospector_diagnosis_batch_limit(int $pending, int $base=2): int
+{
+    $base=max(1,min(5,$base));
+    if($pending>=25)return min(5,max($base,4));
+    if($pending>=8)return min(5,max($base,3));
+    return $base;
+}
+
+/** SELECT only; never wakes the worker, contacts APIs or dispatches mail. */
+function adm_prospector_diagnosis_backlog(): int
+{
+    if(!function_exists('adm_table_exists')||!adm_table_exists('prospector_stage_jobs'))return 0;
+    try{
+        return max(0,(int)(adm_db()->query("SELECT COUNT(*) FROM prospector_stage_jobs
+            WHERE stage='diagnosis' AND status='pending' AND attempts<3")->fetchColumn()?:0));
+    }catch(Throwable $e){
+        if(function_exists('adm_log'))adm_log('PROSPECTOR_DIAGNOSIS_BACKLOG_READ_ERROR',[
+            'error'=>mb_substr($e->getMessage(),0,200)
+        ]);
+        return 0;
+    }
+}
+
 function adm_prospector_diagnosis_cycle(int $limit = 2): array
 {
     if (!(bool)adm_setting('prospector_diagnosis_enabled', true)) {
@@ -21,7 +49,14 @@ function adm_prospector_diagnosis_cycle(int $limit = 2): array
     }
 
     try {
-        return adm_prospector_diagnosis_process($db, max(1, min(5, $limit)));
+        $base=max(1,min(5,(int)adm_setting('prospector_diagnosis_batch_size',$limit)));
+        $pending=adm_prospector_diagnosis_backlog();
+        $batch=adm_prospector_diagnosis_batch_limit($pending,$base);
+        $result=adm_prospector_diagnosis_process($db,$batch);
+        $result['batch_limit']=$batch;
+        $result['pending_before']=$pending;
+        $result['pending_after']=adm_prospector_diagnosis_backlog();
+        return $result;
     } finally {
         $db->prepare('SELECT RELEASE_LOCK(?)')->execute([$lock]);
     }
@@ -63,8 +98,17 @@ function adm_prospector_diagnosis_process(PDO $db, int $limit): array
           AND j.diagnosis_cached_at>=DATE_SUB(NOW(),INTERVAL 24 HOUR)
         ORDER BY j.diagnosis_cached_at DESC, j.id DESC LIMIT 1");
 
-    $stats = ['ran' => true, 'done' => 0, 'cached' => 0, 'retried' => 0, 'failed' => 0];
-    foreach ($jobs->fetchAll() as $job) {
+    $stats = ['ran' => true, 'done' => 0, 'cached' => 0, 'retried' => 0, 'failed' => 0, 'deferred' => 0];
+    $candidates=$jobs->fetchAll();
+    $started=microtime(true);
+    $budget=max(15,min(90,(int)adm_setting('prospector_diagnosis_time_budget_seconds',50)));
+    foreach ($candidates as $job) {
+        // Avoid starting another costly diagnosis after the shared-host cron
+        // budget has elapsed. Untouched rows remain pending for the next run.
+        if(microtime(true)-$started >=$budget){
+            $stats['deferred']=max(0,count($candidates)-($stats['done']+$stats['retried']+$stats['failed']));
+            break;
+        }
         $id = (int)$job['id'];
         $claim->execute([$id]);
         if ($claim->rowCount() !== 1) {
