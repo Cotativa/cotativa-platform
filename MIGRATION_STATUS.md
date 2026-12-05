@@ -212,3 +212,25 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 - Procedimento em `migration/HOSTGATOR_COMPATIBILITY.md`. A obtenção dos hashes/indicadores **na HostGator real** ainda exige execução por operador autorizado. Nenhuma origem do Deploy Center foi alterada, nenhuma instalação recebeu arquivos e nenhuma release pública foi liberada.
 
 **CI PR #13:** 5/5 jobs aprovados: segurança/publicação, PHP 8.3, PHP 8.5, JS, e transporte público SHA-pinned. `ROUTER_SOURCE_INSPECTION_SMOKE_OK` confirmado nas duas versões PHP. O diagnóstico deve ser executado por SSH autorizado sobre a instalação HostGator para obter evidências reais. **Nenhum acesso à hospedagem, manifesto de release ou deploy de produção** foi realizado.
+
+
+## Etapa 14 — Mapa de rotas e divergências público/privado (PR #14, concluída)
+
+- Comparação Git em `main`: **435 arquivos públicos e 522 privados**, **404** caminhos compartilhados, **395 idênticos**, **9 divergentes** e **118 apenas no privado**. Nenhum módulo PHP operacional exclusivo do privado foi identificado nessa comparação de arquivos rastreados. Isso **não** prova que os arquivos do host sejam idênticos.
+- Criado `app/site_route_contract.php`, função PHP pura de resolução de rotas com dados sintéticos e proteção de Admin/API/endpoints reservados, sem tocar `index.php` real.
+- `tests/site_route_contract_smoke.php` testa 11 rotas e 11 caminhos reservados; `migration/PHASE14_ROUTING_AND_PARITY.md` classifica as nove divergências.
+- CI público ampliado com dez verificações de módulos pré-existentes; PHP 8.3/8.5, JavaScript, transporte ZIP e segurança **5/5 jobs verdes no PR #14**.
+
+## Etapa 15 — Consolidação de testes públicos e mídias (PR #15, concluída)
+
+- Adicionados **nove testes PHP** e **seis testes Node**, cobrindo Prospector, Finance, Gastos, Dot Office, recuperação SMTP e indicadores do Caçador com fixtures sintéticas.
+- Na prova de CI foram corrigidos **três testes antigos desatualizados** (aspas do formulário SMTP, legenda de retomada da fila e interpolação de `$email`), sem alterar envio real, worker ou configuração de banco.
+- Dot Office Engine 3 tinha teste ligado ao `deploy/release.json` privado, ausente por segurança. Um teste **somente de código público** foi criado em `scripts/dot-office-engine3-public-smoke.mjs`, sem criar release falsa.
+- Mapeados 31 workflows privados e os 8 workflows dos dois repositórios públicos. Os gatilhos privados **não foram desabilitados**, pois apenas copiar testes não garante paridade nem reduz automaticamente consumo privado.
+- Inventário de 20 WebP hero continua pendente e não redistribuído. `migration/PHASE15_PUBLIC_CI_AND_MEDIA.md` documenta os bloqueios.
+
+**Validação PR #15:** cinco jobs verdes de publicação/segurança, PHP 8.3, PHP 8.5, JavaScript e ZIP codeload. A conclusão pós-merge de `main` depende do run correspondente.
+
+## Etapa 16 — Única etapa restante: HostGator real e liberação controlada (pendente)
+
+Procedimento de encerramento em `migration/PHASE16_HOSTGATOR_ACCEPTANCE.md`. Exige relatórios locais read-only, comparação do `index.php` e `.htaccess` de produção, direitos de mídia ou exclusão autorizada, homologação isolada, backup/rollback e autorização antes de ativar One-Click público. **Não realizada: nenhum acesso HostGator confirmado, sem manifesto público e sem deploy de produção.**
