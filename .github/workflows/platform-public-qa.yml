@@ -113,6 +113,7 @@ jobs:
           php tests/prospector_mail_ajax_bootstrap_smoke.php
           php tests/prospector_email_limit_smoke.php
           php tests/prospector_recipient_policy_smoke.php
+          php tests/github_executors_isolation_smoke.php
           php tests/diagnostic_sales_mail_test_smoke.php
           php tests/finance_smtp_retry_guard_smoke.php
           php tests/finance_smtp_recovery_layout_smoke.php

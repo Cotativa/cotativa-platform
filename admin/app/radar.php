@@ -235,6 +235,7 @@ function adm_view_radar(): void
         <em>v<?=COTATIVA_ADMIN_VERSION?></em>
       </div>
     </section>
+    <?php if(in_array(strtolower((string)(adm_user()['role']??'')),['administrator','admin','superadmin','owner'],true)) adm_github_executor_render_panel('radar_video');?>
 
     <div class="command-kpis">
       <article><span>Conteúdos</span><strong><?=number_format((int)$s['articles'],0,',','.')?></strong><small>registros editoriais</small></article>

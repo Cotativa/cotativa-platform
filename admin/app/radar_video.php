@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/github_executors.php';
+
 /**
  * Radar Video Factory v5.5.0 — Category DNA Video Director.
  * Business DNA → script/direction → template/theme/motion → HyperFrames/Revideo, preserving the free-quota guard.
@@ -48,13 +50,13 @@ function adm_radar_video_local_capability(): array
 
 function adm_radar_video_github_config(): array
 {
-    $cfg=function_exists('adm_deploy_config')?adm_deploy_config():['enabled'=>false,'repo'=>'','branch'=>'main','token'=>''];
+    $cfg=adm_github_executor_config('radar_video');
     return [
-        'enabled'=>(bool)adm_setting('radar_video_github_enabled',true)&&(bool)($cfg['enabled']??false),
-        'repo'=>(string)($cfg['repo']??'vitapetoncologia/cotativa-admin'),
-        'branch'=>(string)($cfg['branch']??'main'),
-        'token'=>(string)($cfg['token']??''),
-        'workflow'=>trim((string)adm_setting('radar_video_github_workflow','radar-video-factory.yml'))?:'radar-video-factory.yml',
+        'enabled'=>(bool)adm_setting('radar_video_github_enabled',true)&&(bool)$cfg['enabled'],
+        'repo'=>(string)$cfg['repo'],
+        'branch'=>(string)$cfg['branch'],
+        'token'=>(string)$cfg['token'],
+        'workflow'=>(string)$cfg['workflow'],
     ];
 }
 
