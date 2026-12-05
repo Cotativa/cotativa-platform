@@ -87,8 +87,31 @@ try{
         && str_contains($js,'textContent = JSON.stringify(report, null, 2)')
         && !str_contains($js,"innerHTML = JSON.stringify(report"),
         'Admin must expose a read-only action and render JSON as escaped text');
-    cot_host_assert(!is_file(dirname(__DIR__).'/deploy/release.json'),
-        'No unapproved public release manifest may be bundled');
+    // Before the initial public release this file was forbidden entirely.
+    // After publication a manifest is allowed ONLY as a separate, immutable,
+    // source-pinned artifact. The publication-safety CI separately verifies
+    // every blob SHA, SHA-256, media rights/exclusions and manifest equality.
+    $manifestFile=dirname(__DIR__).'/deploy/release.json';
+    if(is_file($manifestFile)){
+        $manifest=json_decode((string)file_get_contents($manifestFile),true);
+        $valid=is_array($manifest)
+            && ($manifest['schema']??null)===1
+            && ($manifest['product']??null)==='cotativa-admin'
+            && preg_match('/^[0-9]+[.][0-9]+[.][0-9]+$/D',(string)($manifest['version']??''))===1
+            && preg_match('/^[a-f0-9]{40}$/D',(string)($manifest['source_ref']??''))===1
+            && is_array($manifest['files']??null)
+            && count($manifest['files'])>0;
+        cot_host_assert($valid,'Public manifest must have a pinned commit and valid schema');
+        foreach($manifest['files'] as $file){
+            $path=(string)($file['path']??'');
+            cot_host_assert(!str_starts_with($path,'config/')
+                && !str_starts_with($path,'storage/')
+                && !str_starts_with($path,'assets/img/heroes/')
+                && $path!=='.htaccess'
+                && preg_match('/^[a-f0-9]{64}$/D',(string)($file['sha256']??''))===1,
+                'Manifest must never include excluded images, secrets or unverifiable files');
+        }
+    }
 
     echo "DEPLOY_HOST_AUDIT_SMOKE_OK\n";
 }finally{

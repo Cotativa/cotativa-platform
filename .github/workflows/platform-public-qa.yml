@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Manifest SHA is the audited source commit, an ancestor of this publication commit.
       - name: Block production secrets and files
         run: python3 .github/scripts/secrets_sanity.py
       - name: Verify media inventory and audited blob integrity
