@@ -21,6 +21,14 @@ PATH = re.compile(r"^[A-Za-z0-9._/-]+$")
 FILE_EXT = {"php", "js", "css", "json", "svg", "webp", "png", "jpg", "jpeg", "ico", "txt", "xml"}
 MODEL_EXT = {"gltf", "glb", "bin"}
 BINARY_EXT = {".png", ".webp", ".glb", ".bin"}
+EXCLUDED_HERO = "excluded_from_public_release"
+EXCLUSION_POLICY = {
+    "reason": "redistribution_rights_not_verified",
+    "scope": "omit_from_public_git_and_release",
+    "fallback": "service-hero-orbit",
+    "retain_installed_host_files": True,
+}
+
 PREFIX = ("admin/", "app/", "cron/", "includes/", "templates/",
           "assets/", "diagnostico-site/", "webhooks/")
 ROOT_FILES = {"index.php", "robots.txt", "sitemap.php", "pagamento.php",
@@ -75,6 +83,24 @@ def blob(sha: str) -> bytes:
     return git("cat-file", "blob", sha)
 
 
+def excluded_hero_valid(entry: dict, name: str, files: dict) -> bool:
+    """Do not publish disputed images; require specific service fallback."""
+    if (entry.get("kind") != "site_hero"
+            or not re.fullmatch(r"assets/img/heroes/[a-z0-9-]+[.]webp", name)
+            or entry.get("exclusion_policy") != EXCLUSION_POLICY
+            or name in files):
+        return False
+    required = ("templates/service.php", "app/service_hero_assets.php")
+    if any(path not in files for path in required):
+        return False
+    template = blob(files[required[0]][1])
+    helper = blob(files[required[1]][1])
+    return (b"service-hero-orbit" in template
+            and b"cotativa_service_hero_asset(" in template
+            and b"function cotativa_service_hero_asset(" in helper
+            and b"!is_file(" in helper)
+
+
 def analyze(ref: str) -> tuple[dict, list[str], dict]:
     files = tree(ref)
     inventory_path = "migration/media-inventory.json"
@@ -95,6 +121,10 @@ def analyze(ref: str) -> tuple[dict, list[str], dict]:
             continue
         media[p] = entry
         status = entry.get("publication_status")
+        if status == EXCLUDED_HERO:
+            if not excluded_hero_valid(entry, p, files):
+                errors.append("UNSAFE_EXCLUDED_MEDIA: " + p)
+            continue
         if status == "pending_rights_review":
             errors.append("PENDING_RIGHTS: " + p)
         recorded = files.get(p)
@@ -141,6 +171,10 @@ def analyze(ref: str) -> tuple[dict, list[str], dict]:
         "inventory_items": len(media),
         "missing_media": sum(x.startswith("MISSING_MEDIA:") for x in errors),
         "rights_pending": sum(x.startswith("PENDING_RIGHTS:") for x in errors),
+        "excluded_unlicensed_media": sum(
+            e.get("publication_status") == EXCLUDED_HERO for e in media.values()
+        ),
+        "host_homologated": False,
         "blocker_count": len(errors),
         "ready": len(errors) == 0,
     }

@@ -1,8 +1,8 @@
 # Cotativa — Etapa 16: homologação HostGator e ativação controlada
 
-**Estado (04/12/2026): preparado para diagnóstico, ainda não homologado ou implantado.**
+**Estado (05/12/2026): código público integrado até o PR #17, mas HostGator ainda não homologada ou implantada a partir do novo repositório.**
 
-**Nova evidência:** arquivos reais `index.php` e `.htaccess` recebidos para auditoria estática; revisão do controlador e correção proposta da ordem de rewrite em `migration/PHASE17_HOST_ROUTER_ACCEPTANCE.md`. A verificação funcional do servidor e o deploy seguem pendentes.
+**Nova evidência:** PR #17 integrado à `main`, com controlador real `index.php` e testes PHP 8.3/8.5 aprovados. Correção de rewrite em `migration/PHASE17_HOST_ROUTER_ACCEPTANCE.md` é somente proposta de homologação, NÃO aplicada na HostGator. A etapa 18 formaliza exclusão segura das imagens WebP ainda sem direitos de redistribuição: `migration/PHASE18_PUBLIC_HERO_EXCLUSION.md`.
 
 Este documento delimita o ÚNICO estágio restante depois dos PRs públicos #14 (contrato de rotas) e #15 (CI sintético ampliado). **Não ativar atualização de produção sem verificação independente.**
 
@@ -11,8 +11,8 @@ Este documento delimita o ÚNICO estágio restante depois dos PRs públicos #14 
 - O repositório público contém o Admin e os serviços PHP rastreados da árvore privada, com nove divergências revisadas; o mapa de rotas público é um contrato puro, não o front controller principal.
 - Os runners públicos exercitam PHP 8.3/8.5, JavaScript, código de deploy/rollback sintético e codeload ZIP; não usam banco ou SMTP de produção.
 - O adaptador de e-mail público preserva um eventual `config/mail.php` existente e consegue utilizar o endereço configurado no site quando ausente.
-- **Atualização após recebimento dos arquivos:** o `index.php` real fornecido pelo operador está em revisão para versionamento no GitHub público, mantendo o código de contato e as páginas legais. O `.htaccess` raiz e `config/app.php` continuam arquivos específicos da hospedagem e não são distribuídos pelo Deploy Center.
-- O gate rigoroso de release continua bloqueado por **20 WebP hero ausentes, 20 pendências de direitos e 1 front controller raiz não versionado**; nenhuma release pública foi emitida.
+- **Atualização após o PR #17:** o `index.php` real fornecido pelo operador está versionado na `main`, com rotas fixas protegidas de colisões de slugs. O `.htaccess` raiz e `config/app.php` continuam específicos da hospedagem e não são distribuídos pelo Deploy Center.
+- O gate de publicação era bloqueado por 20 WebP hero ausentes e 20 pendências de direitos; o front controller **já está versionado**. A Etapa 18 define a exclusão formal dos 20 WebP da distribuição pública, mantendo o fallback visual existente e as imagens já instaladas no host. **Nenhum manifesto foi emitido e nenhuma homologação HostGator foi realizada.**
 
 ## 2A. Alternativa sem Terminal: diagnóstico autenticado no Deploy Center
 
