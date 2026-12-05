@@ -68,6 +68,14 @@ function adm_prospector_email_store(string $email,string $status,string $reason,
     if($email===''||strlen($email)>190) return ['status'=>'invalid','reason'=>'invalid_format','email'=>$email];
     if(!adm_table_exists('prospector_email_verifications')) throw new RuntimeException('Migração da verificação de e-mails pendente.');
     if(!in_array($status,['invalid','review','confirmed','blocked'],true)) throw new InvalidArgumentException('Status de validação inválido.');
+    // Never let a verifier, provider callback or legacy confirmation bypass
+    // a user-chosen commercial recipient exclusion.
+    if(adm_prospector_recipient_domain_excluded($email)){
+        $status='blocked';
+        $reason='recipient_domain_excluded';
+        $source='domain_policy';
+        $evidence='';
+    }
     $existing=adm_prospector_email_verification_row($email);
     // A periodic DNS pass must not un-block hard bounces or erase confirmed evidence.
     // An inbound reply or provider result must never clear a prior suppression either.
