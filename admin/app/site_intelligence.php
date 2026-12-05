@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/site_intelligence_analytics.php';
+require_once __DIR__.'/github_executors.php';
 
 /**
  * Cotativa Site Intelligence v1
@@ -14,7 +15,7 @@ require_once __DIR__.'/site_intelligence_analytics.php';
 
 function adm_site_intelligence_config(): array
 {
-    $deploy=function_exists('adm_deploy_config')?adm_deploy_config():['enabled'=>false,'repo'=>'','branch'=>'main','token'=>''];
+    $executor=adm_github_executor_config('site_intelligence');
     $executionMode=(string)adm_setting('site_intelligence_execution_mode','local');
     if(!in_array($executionMode,['local','hybrid'],true)) $executionMode='local';
     return [
@@ -26,10 +27,11 @@ function adm_site_intelligence_config(): array
         'public_limit'=>max(10,min(60,(int)adm_setting('site_intelligence_public_limit',20))),
         'client_limit'=>max(50,min(5000,(int)adm_setting('site_intelligence_client_limit',500))),
         'local_fallback_enabled'=>(bool)adm_setting('site_intelligence_local_fallback_enabled',true),
-        'repo'=>(string)($deploy['repo']??'vitapetoncologia/cotativa-admin'),
-        'branch'=>(string)($deploy['branch']??'main'),
-        'token'=>(string)($deploy['token']??''),
-        'deploy_enabled'=>(bool)($deploy['enabled']??false),
+        'repo'=>(string)$executor['repo'],
+        'branch'=>(string)$executor['branch'],
+        'token'=>(string)$executor['token'],
+        'deploy_enabled'=>(bool)$executor['enabled'],
+        'executor_ready'=>(bool)$executor['ready'],
     ];
 }
 
@@ -6317,6 +6319,16 @@ function adm_site_intelligence_status_payload(int $scanId): array
 function adm_site_intelligence_handle_post_action(string $action): bool
 {
     if(!str_starts_with($action,'site_intelligence_')) return false;
+    if(in_array($action,['site_intelligence_executor_save','site_intelligence_executor_check'],true)){
+        if($action==='site_intelligence_executor_save'){
+            adm_github_executor_save('site_intelligence',$_POST);
+            adm_flash('success','Executor SiteOne salvo separadamente do Deploy Center.');
+        }else{
+            adm_github_executor_check('site_intelligence');
+            adm_flash('success','Workflow SiteOne encontrado e ativo. Nenhum job foi acionado.');
+        }
+        header('Location: '.adm_url('site-intelligence'));exit;
+    }
     if($action==='site_intelligence_execution_mode'){
         $role=strtolower((string)(adm_user()['role']??''));
         if(!in_array($role,['administrator','admin','superadmin','owner'],true)){
@@ -6491,6 +6503,7 @@ function adm_view_site_intelligence(): void
         </div>
         <div class="si-orbit" aria-hidden="true"><div class="si-orbit-core"><img src="/assets/img/simbolo-cotativa-claro.webp" alt="" aria-hidden="true"></div><i></i><i></i><i></i></div>
       </section>
+      <?php if(in_array(strtolower((string)(adm_user()['role']??'')),['administrator','admin','superadmin','owner'],true)) adm_github_executor_render_panel('site_intelligence');?>
 
       <div class="si-kpis si-kpis-clickable">
         <button type="button" data-si-history-kpi="all"><span>Diagnósticos</span><strong><?=$stats['total']?></strong><small>ver histórico técnico</small></button>
