@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/../prospector_mail_accounts.php';
+require_once __DIR__.'/../prospector_recipient_policy.php';
 require_once __DIR__.'/approved_outreach.php';
 
 function adm_prospector_autopilot_queue_lead(array $lead,int $searchRunId=0): bool
@@ -14,7 +15,8 @@ function adm_prospector_autopilot_queue_lead(array $lead,int $searchRunId=0): bo
     $status=(string)($lead['status']??'new');
     $minScore=max(0,min(100,(int)adm_setting('prospector_autopilot_min_score',60)));
 
-    if($leadId<=0||!filter_var($email,FILTER_VALIDATE_EMAIL)||$score<$minScore) return false;
+    if($leadId<=0||!filter_var($email,FILTER_VALIDATE_EMAIL)||$score<$minScore
+       ||adm_prospector_recipient_domain_excluded($email)) return false;
     if(function_exists('adm_prospector_suppression_is_active') && adm_prospector_suppression_is_active($email)) return false;
     if(function_exists('adm_prospector_email_screen')){
         $screen=adm_prospector_email_screen($email,$leadId);
@@ -96,6 +98,8 @@ function adm_prospector_email_send_with_quota(
     string $to,string $subject,string $html,string $textBody,
     array $senderOverride,string $senderEmail,int $leadId,string $sendType
 ): void {
+    // Recipient-only veto also protects manual sends and existing confirmed rows.
+    adm_prospector_recipient_domain_assert_allowed($to);
     $db=adm_db();
     $lock='cotativa_prospector_mail_quota_v1';
     $quoted=$db->quote($lock);
@@ -113,6 +117,7 @@ function adm_prospector_email_send_with_quota(
 
         require_once __DIR__.'/../finance_mailer.php';
         $transport=adm_prospector_mail_account_smtp_override($sender);
+        adm_prospector_recipient_domain_assert_allowed($to);
         finance_mailer_smtp_send($to,$subject,$html,$textBody,false,$transport);
         // The SMTP provider accepted the message; record consumption before
         // releasing the lock so a parallel request cannot overshoot the cap.
@@ -430,6 +435,8 @@ function adm_prospector_email_sender_note_error(array $sender,string $message): 
 
 function adm_prospector_autopilot_dispatch_emails(int $maxPerCycle=2, ?int $onlyLeadId=null): array
 {
+    // Cancel old pending entries before delivery gates; never erase history.
+    adm_prospector_recipient_domain_cancel_pending();
     // Independent fail-closed release: legacy jobs must never wake on deploy.
     if(!(bool)adm_setting('prospector_pipeline_outreach_enabled',false))
         return ['ran'=>false,'reason'=>'outreach_not_released'];
@@ -462,12 +469,14 @@ function adm_prospector_autopilot_dispatch_emails(int $maxPerCycle=2, ?int $only
     // V3 must use the approved SAVED job snapshot, not the mutable AI row.
     // Preflight remains mandatory after the queue row is claimed.
     $approvedV2Sql=adm_prospector_saved_v2_draft_exists_sql('q');
+    $recipientAllowedSql=adm_prospector_recipient_domain_allowed_sql('q');
     $rows=adm_db()->query("SELECT q.*,l.status lead_status,l.score lead_score
         FROM prospector_outreach_queue q
         JOIN prospector_leads l ON l.id=q.lead_id
         WHERE q.status='pending' AND q.channel='email'
           AND q.scheduled_at<=NOW()
           AND q.attempts<3
+          AND ".$recipientAllowedSql."
           ".$onlyLeadSql."
           AND EXISTS (SELECT 1 FROM prospector_email_verifications v
             WHERE v.email_key=q.recipient_key AND v.status='confirmed'

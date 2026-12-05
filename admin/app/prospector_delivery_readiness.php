@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/prospector_agents/approved_outreach.php';
+require_once __DIR__.'/prospector_recipient_policy.php';
 
 /**
  * Read-only delivery readiness. Never dispatches prospecting, changes a gate,
@@ -97,10 +98,12 @@ function adm_prospector_delivery_readiness(): array
         // Reading the approved saved stage jobs avoids false zero-ready counts
         // when intelligence is refreshed after the commercial draft was approved.
         $approvedV2Sql=adm_prospector_saved_v2_draft_exists_sql('q');
+        $recipientAllowedSql=adm_prospector_recipient_domain_allowed_sql('q');
         $eligibleSql="SELECT COUNT(*) FROM prospector_outreach_queue q
           JOIN prospector_leads l ON l.id=q.lead_id
           WHERE q.status='pending' AND q.channel='email'
             AND q.scheduled_at<=NOW() AND q.attempts<3
+            AND ".$recipientAllowedSql."
             AND EXISTS (SELECT 1 FROM prospector_email_verifications v
               WHERE v.email_key=q.recipient_key AND v.status='confirmed'
                 AND v.checked_at>=DATE_SUB(NOW(),INTERVAL 120 DAY))

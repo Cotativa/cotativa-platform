@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/../prospector_recipient_policy.php';
+
 function adm_prospector_autopilot_schedule_followups(int $leadId,string $email): void
 {
-    if($leadId<=0||!filter_var($email,FILTER_VALIDATE_EMAIL)||!adm_table_exists('prospector_outreach_queue')) return;
+    if($leadId<=0||!filter_var($email,FILTER_VALIDATE_EMAIL)||!adm_table_exists('prospector_outreach_queue')
+       ||adm_prospector_recipient_domain_excluded($email)) return;
     if(!(bool)adm_setting('prospector_followup_enabled',true)) return;
 
     $recipient=strtolower(trim($email));

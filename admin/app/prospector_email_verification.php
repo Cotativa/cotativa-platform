@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/prospector_recipient_policy.php';
+
 /**
  * Email hygiene for the Prospector. DNS/MX does NOT prove mailbox existence.
  * Only an independently confirmed mailbox may enter SMTP delivery.
@@ -21,6 +23,9 @@ function adm_prospector_email_review(string $email,?callable $mxResolver=null): 
     $email=adm_prospector_email_normalize($email);
     if(!filter_var($email,FILTER_VALIDATE_EMAIL) || strlen($email)>190){
         return ['email'=>$email,'status'=>'invalid','reason'=>'invalid_format','mx'=>false];
+    }
+    if(adm_prospector_recipient_domain_excluded($email)){
+        return ['email'=>$email,'status'=>'blocked','reason'=>'recipient_domain_excluded','mx'=>false];
     }
     $domain=substr(strrchr($email,'@'),1);
     if(in_array($domain,['example.com','example.org','example.net','localhost'],true)
@@ -63,6 +68,14 @@ function adm_prospector_email_store(string $email,string $status,string $reason,
     if($email===''||strlen($email)>190) return ['status'=>'invalid','reason'=>'invalid_format','email'=>$email];
     if(!adm_table_exists('prospector_email_verifications')) throw new RuntimeException('Migração da verificação de e-mails pendente.');
     if(!in_array($status,['invalid','review','confirmed','blocked'],true)) throw new InvalidArgumentException('Status de validação inválido.');
+    // Never let a verifier, provider callback or legacy confirmation bypass
+    // a user-chosen commercial recipient exclusion.
+    if(adm_prospector_recipient_domain_excluded($email)){
+        $status='blocked';
+        $reason='recipient_domain_excluded';
+        $source='domain_policy';
+        $evidence='';
+    }
     $existing=adm_prospector_email_verification_row($email);
     // A periodic DNS pass must not un-block hard bounces or erase confirmed evidence.
     // An inbound reply or provider result must never clear a prior suppression either.
@@ -89,6 +102,14 @@ function adm_prospector_email_screen(string $email,int $leadId=0,?callable $mxRe
 {
     $email=adm_prospector_email_normalize($email);
     if($email==='') return ['email'=>'','status'=>'invalid','reason'=>'empty'];
+    if(adm_prospector_recipient_domain_excluded($email)){
+        if(!adm_table_exists('prospector_email_verifications')){
+            return ['email'=>$email,'status'=>'blocked','reason'=>'recipient_domain_excluded'];
+        }
+        // A previous successful verification must not override this business rule.
+        return adm_prospector_email_store($email,'blocked',
+            'recipient_domain_excluded','domain_policy',$leadId);
+    }
     if(!adm_table_exists('prospector_email_verifications')) return ['email'=>$email,'status'=>'review','reason'=>'migration_pending'];
     $old=adm_prospector_email_verification_row($email);
     if($old&&in_array((string)$old['status'],['invalid','blocked','confirmed'],true)) return $old;
@@ -129,6 +150,7 @@ function adm_prospector_email_assert_sendable(string $email): void
         throw new RuntimeException('Envios de prospecção pausados até liberação do provedor e revisão da carteira.');
     }
     $email=adm_prospector_email_normalize($email);
+    adm_prospector_recipient_domain_assert_allowed($email);
     if(!filter_var($email,FILTER_VALIDATE_EMAIL)) throw new RuntimeException('E-mail com formato inválido.');
     if(!adm_table_exists('prospector_email_verifications')){
         throw new RuntimeException('Verificação de e-mails ainda não instalada. Envio bloqueado.');
