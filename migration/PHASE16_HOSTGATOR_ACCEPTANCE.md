@@ -1,0 +1,60 @@
+# Cotativa — Etapa 16: homologação HostGator e ativação controlada
+
+**Estado (04/12/2026): preparado para diagnóstico, ainda não homologado ou implantado.**
+
+Este documento delimita o ÚNICO estágio restante depois dos PRs públicos #14 (contrato de rotas) e #15 (CI sintético ampliado). **Não ativar atualização de produção sem verificação independente.**
+
+## 1. O que já foi comprovado sem hospedagem
+
+- O repositório público contém o Admin e os serviços PHP rastreados da árvore privada, com nove divergências revisadas; o mapa de rotas público é um contrato puro, não o front controller principal.
+- Os runners públicos exercitam PHP 8.3/8.5, JavaScript, código de deploy/rollback sintético e codeload ZIP; não usam banco ou SMTP de produção.
+- O adaptador de e-mail público preserva um eventual `config/mail.php` existente e consegue utilizar o endereço configurado no site quando ausente.
+- Não há `index.php` raiz, `.htaccess` principal ou `config/app.php` de produção em qualquer árvore Git. Os últimos são dados/configuração da hospedagem, não material publicável automaticamente.
+- O gate rigoroso de release continua bloqueado por **20 WebP hero ausentes, 20 pendências de direitos e 1 front controller raiz não versionado**; nenhuma release pública foi emitida.
+
+## 2. Evidência mínima da HostGator (SSH, operador autorizado)
+
+Em uma instalação já configurada e **sem modificar origem Git, login, banco, SMTP, cron ou workers**, copiar apenas os dois arquivos de diagnóstico para `scripts/` e executar na raiz do projeto:
+
+```bash
+php scripts/hostgator_readiness.php
+php scripts/router_source_inspection.php
+```
+
+Scripts: [hostgator_readiness.php](https://github.com/Cotativa/cotativa-platform/blob/main/scripts/hostgator_readiness.php) e [router_source_inspection.php](https://github.com/Cotativa/cotativa-platform/blob/main/scripts/router_source_inspection.php).
+
+Os relatórios JSON retornam **apenas indicadores, tamanhos e hashes**, sem segredos ou conteúdo do arquivo. A diferença entre PHP CLI e PHP Web deve ser verificada no cPanel. Um JSON bem-sucedido **não prova equivalência de roteamento**.
+
+Para reconstruir e versionar `index.php` com fidelidade, precisamos **auditar o código real em ambiente privado e revisar os redirects e POST**. **Hash ou HTML público não revelam a fonte original**. Nunca substituir por código gerado que só pareça produzir as mesmas URLs.
+
+## 3. Homologação isolada (não produção)
+
+Depois de preservar um backup/snapshot do site e banco, criar ambiente de homologação autorizado com dados de teste e os scripts existentes. Validar:
+- home, páginas de serviço, categorias, segmentos, artigos, casos, política, termos, e 404 real;
+- páginas administrativas, login, sessão, CSRF, APIs e endpoints de cobrança/diagnóstico;
+- POST de contato e configuração do remetente/destinatário com caixa **de teste**, sem contato com clientes;
+- rotas canônicas, sitemap, SEO redirects e regras Apache/HTTPS;
+- PHP Web-SAPI, conexão MySQL, extensões ZIP/cURL, permissões, staging, quota real e WAF;
+- backup, aplicação incremental, proteção de arquivos privados, simulação de erro parcial e rollback real;
+- filas, limites, worker/cron e integrações externas **desabilitados durante os testes**, depois avaliados individualmente antes de autorização da produção;
+- comportamento da mídia: arquivo hero local quando disponível e fallback CSS quando omitido.
+
+## 4. Decisão sobre as 20 imagens antes da release completa
+
+Há três caminhos que exigem decisão e comprovação:
+1. demonstrar direito de redistribuição de cada WebP e aprovar evidências no inventário;
+2. criar/adquirir substitutos próprios com licença apropriada e atualizar inventário/referências;
+3. especificar formalmente um pacote completo que **não distribui imagens excluídas**, baseado no fallback CSS, com seus efeitos visuais avaliados e testes atualizados.
+
+Hoje a opção 3 **não está implementada nem autorizada no gate de release completa**. A simulação de upgrade de uma instalação existente **não equivale a uma liberação de produção**.
+
+## 5. Critério de encerramento
+
+Somente após relatório real HostGator + revisão do front controller + direitos de mídia ou política formal de exclusão + teste de staging/backup/rollback + consentimento explícito do operador:
+- liberar manifesto imutável e auditar SHA-256 de todos os arquivos aprovados;
+- conectar o Deploy Center à origem pública **somente após homologação**;
+- executar janela de mudança autorizada, acompanhar HTTP, formulário, banco, fila e logs;
+- manter rollback imediato e origem anterior disponível;
+- registrar SHA implantado, evidências de saúde e resultado final.
+
+**A conclusão do CI não substitui essa homologação. Nenhuma mudança em produção faz parte deste documento.**
