@@ -1,4 +1,4 @@
-name: Cotativa · Exportar manifesto público 4.29.96
+name: Cotativa · Exportar manifesto público 4.29.97
 
 on:
   push:
@@ -22,11 +22,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if ! grep -Fq "const COTATIVA_ADMIN_VERSION = '4.29.96';" admin/app/core.php; then
+          if ! grep -Fq "const COTATIVA_ADMIN_VERSION = '4.29.97';" admin/app/core.php; then
             echo 'COTATIVA_RELEASE_VERSION_MISMATCH_NO_ACTION'
             exit 0
           fi
-          # Existing 4.29.95 manifest remains verified until the 4.29.96
+          # Existing 4.29.96 manifest remains verified until the 4.29.97
           # manifest is published separately. Never overwrite a release in CI.
           python3 scripts/migration_assets_guard.py --release-check
           python3 scripts/public_release_preflight.py --mode audit
@@ -40,8 +40,8 @@ jobs:
           files,issues,status=release.analyze(ref)
           if issues or not status['ready']:
               raise SystemExit('COTATIVA_RELEASE_BLOCKED: '+str(issues[:6]))
-          manifest=release.candidate(ref,'4.29.96','4.29.94',files)
-          assert len(manifest['files'])>=325
+          manifest=release.candidate(ref,'4.29.97','4.29.94',files)
+          assert len(manifest['files'])>=326
           assert not any(
               i['path'].startswith(('config/','storage/','.github/'))
               or i['path'].endswith(('/.htaccess','/secrets.php'))
