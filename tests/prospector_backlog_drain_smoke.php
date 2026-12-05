@@ -26,7 +26,7 @@ check_backlog(str_contains($diagnosis,"prospector_diagnosis_time_budget_seconds"
 check_backlog(str_contains($diagnosis,"'pending_after'")||
     str_contains($diagnosis,"['pending_after']"),'pending count telemetry');
 check_backlog(str_contains($hunter,"diagnosis_backpressure")
-    && str_contains($hunter,"if(!$force && function_exists('adm_prospector_diagnosis_backlog'))"),
+    && str_contains($hunter,"if(!\$force && function_exists('adm_prospector_diagnosis_backlog'))"),
     'only automatic searches pause for backlog');
 check_backlog(str_contains($cron,'adm_prospector_diagnosis_cycle()')
     && str_contains($cron,'adm_prospector_approach_cycle()')
