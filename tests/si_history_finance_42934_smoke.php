@@ -38,7 +38,8 @@ $checks=[
     'Finance backlog allowed after SMTP test'=>str_contains($files['finance'],'if($force&&trim(')
         &&str_contains($files['finance'],'if(empty($cfg[\'enabled\'])||(!$force'),
     'Queue consent on server'=>str_contains($files['finance_endpoint'],'confirm_pending'),
-    'Queue consent in UI'=>str_contains($files['finance_ui'],'Revalidar e retomar fila parada'),
+    'Queue consent in UI'=>str_contains($files['finance_ui'],'Revalidar e retomar fila')
+        &&str_contains($files['finance_ui'],'fl-recover-consent'),
 ];
 foreach($checks as $name=>$ok)if(!$ok)throw new RuntimeException('Regression guard: '.$name);
 echo "COTATIVA_SI_HISTORY_FINANCE_SMOKE_OK\n";

@@ -94,6 +94,6 @@ check(!str_contains($php,"adm_set_setting('prospector_email_safety_paused'"),
  'Full-run must never release Guardian pause');
 check(!str_contains($php,'finance_mailer_smtp_send('),
  'Full-run must never send SMTP');
-check(!str_contains($php,"adm_prospector_email_store($email,'confirmed'"),
+check(!str_contains($php,"adm_prospector_email_store(\$email,'confirmed'"),
  'Local screening must never confirm mailbox existence');
 echo "PROSPECTOR_MAIL_INTEL_ONE_CLICK_OK\n";
