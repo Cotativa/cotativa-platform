@@ -1,4 +1,4 @@
-name: Cotativa · Exportar manifesto público 4.29.94
+name: Cotativa · Exportar manifesto público 4.29.95
 
 on:
   push:
@@ -22,31 +22,35 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f deploy/release.json ]]; then
-            echo 'COTATIVA_RELEASE_ALREADY_PUBLISHED'
-            exit 0
-          fi
-          if ! grep -Fq "const COTATIVA_ADMIN_VERSION = '4.29.94';" admin/app/core.php; then
+          if ! grep -Fq "const COTATIVA_ADMIN_VERSION = '4.29.95';" admin/app/core.php; then
             echo 'COTATIVA_RELEASE_VERSION_MISMATCH_NO_ACTION'
             exit 0
           fi
+          # Existing 4.29.94 manifest remains verified until the 4.29.95
+          # manifest is published separately. Never overwrite a release in CI.
           python3 scripts/migration_assets_guard.py --release-check
           python3 scripts/public_release_preflight.py --mode audit
-          python3 scripts/public_release_preflight.py --mode write --version 4.29.94 --min-version 4.29.93
           python3 scripts/public_release_preflight.py --mode verify
           python3 - <<'PY'
           import json
-          from pathlib import Path
-          manifest=json.loads(Path('deploy/release.json').read_text(encoding='utf-8'))
-          assert manifest['source_ref'] == __import__('subprocess').check_output(
-              ['git', 'rev-parse', 'HEAD'], text=True).strip()
-          assert not any(item['path'].startswith(('config/','storage/','.github/'))
-                         or item['path'].endswith(('/.htaccess', '/secrets.php'))
-                         or 'assets/img/heroes/' in item['path']
-                         for item in manifest['files'])
+          import sys
+          sys.path.insert(0,'scripts')
+          import public_release_preflight as release
+          ref=release.git('rev-parse','--verify','HEAD^{commit}').decode().strip()
+          files,issues,status=release.analyze(ref)
+          if issues or not status['ready']:
+              raise SystemExit('COTATIVA_RELEASE_BLOCKED: '+str(issues[:6]))
+          manifest=release.candidate(ref,'4.29.95','4.29.94',files)
+          assert len(manifest['files'])>=324
+          assert not any(
+              i['path'].startswith(('config/','storage/','.github/'))
+              or i['path'].endswith(('/.htaccess','/secrets.php'))
+              or i['path'].startswith('assets/img/heroes/')
+              for i in manifest['files']
+          )
           packed=json.dumps(manifest,ensure_ascii=False,separators=(',',':'))
           print('COTATIVA_MANIFEST_BEGIN')
           for number,offset in enumerate(range(0,len(packed),9000)):
-              print('COTATIVA_MANIFEST_CHUNK', number, packed[offset:offset+9000])
+              print('COTATIVA_MANIFEST_CHUNK',number,packed[offset:offset+9000])
           print('COTATIVA_MANIFEST_END')
           PY
