@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "product": "cotativa-admin",
-  "version": "4.29.95",
+  "version": "4.29.96",
   "min_version": "4.29.94",
-  "source_ref": "1197e37dc1d93492936334de5c98ea665710a1bd",
+  "source_ref": "f666dad3355a89abf5d7cbf74bc961b2b54b4a4f",
   "notes": [
     "Public source: audited, commit-pinned full release; existing database and runtime secrets excluded."
   ],
@@ -160,13 +160,13 @@
     },
     {
       "path": "admin/app/core.php",
-      "git_sha": "eaa80b7e16811c22689dfd1c48ae89e97d55d203",
-      "sha256": "0f88c9bcb1764ff8226b5937356ecd05d73ce427ded1c6d5ce5e9d56fe259571"
+      "git_sha": "98b3030aaf0cb2bf4be7303d0f14aa42b04f1b11",
+      "sha256": "a36f12c9474744129cab94d041c58413814d4a5d614bb18d7c0edabe18ac5f0f"
     },
     {
       "path": "admin/app/deploy_center.php",
-      "git_sha": "d483a9fac78d25859804901e2d18a2becc9c874a",
-      "sha256": "142870d0cc29f4fb5f4dcb5cd50ce474025eba90b1d909197d029156d049eb41"
+      "git_sha": "1ff916ff66fc2db3fcef0bb675067edfc75a654d",
+      "sha256": "d48032598357773ca5b690cfc7f2b523670ef5fc42f93bf8b37f995192e3f831"
     },
     {
       "path": "admin/app/deploy_host_audit.php",
@@ -284,6 +284,11 @@
       "sha256": "9c121285bf671ed59fa3f51fba7aac3030e129eb380fcc2d40826aa75750cfc1"
     },
     {
+      "path": "admin/app/github_executors.php",
+      "git_sha": "be32c876ea83363e215840ce804dfb92a687d18f",
+      "sha256": "85f1bff9136e581136f5f17c94b6b590373e078894ba034ef89378a5ad3a4baf"
+    },
+    {
       "path": "admin/app/google_ads_intelligence.php",
       "git_sha": "d60e73683ee2b10a108e54dc44e0e74a41d484d7",
       "sha256": "0cd8b9ccc86637644f18e1c1a604156b8f1d163b559a9294627bcbeffaaea298"
@@ -325,8 +330,8 @@
     },
     {
       "path": "admin/app/migrations.php",
-      "git_sha": "19513291a2963fa1c31c2ac504ae131b527f1dfc",
-      "sha256": "d7a47df2d3a89dbcff16ac7c1d421431b86d7f427f626b894e5d6e2dc5bbeae4"
+      "git_sha": "736e1fce78471af4d8cc9191bc7874820682c864",
+      "sha256": "22f70caa78ec70f08b38ebe4f6b781c19fc6056eb3012abc02280cb29369ac55"
     },
     {
       "path": "admin/app/operations.php",
@@ -460,8 +465,8 @@
     },
     {
       "path": "admin/app/prospector_agents/orchestrator.php",
-      "git_sha": "7e8536e67367c9c784d4f38f97f169906747dfba",
-      "sha256": "9be3a9bc2f930bd0de2209a82ae7cf2ca1d8dbda853c5b7de3b6d39591cfb907"
+      "git_sha": "5b7e723c23c068943026eb762f787c52e804293a",
+      "sha256": "082fd4d2cd9cb4d9093490f59e6dc2a84cc2e02b8e28078bd1bc7a1f7cd4b6dd"
     },
     {
       "path": "admin/app/prospector_agents/portfolio.php",
@@ -610,8 +615,8 @@
     },
     {
       "path": "admin/app/radar.php",
-      "git_sha": "f678be394ab04338a0c04ae40f6bf3187c4d7ad3",
-      "sha256": "6f356d291e9ff81b2f5dab7f6825320d6a2073d9201086891957dac88dbf7e50"
+      "git_sha": "b01b9651cdf11e9954295ffc256690006eaf57a1",
+      "sha256": "ce72701adfed04bd1b068988d8810472237cf04a0296fe250a86bd004ce51d88"
     },
     {
       "path": "admin/app/radar_editorial.php",
@@ -630,8 +635,8 @@
     },
     {
       "path": "admin/app/radar_video.php",
-      "git_sha": "a860e9663b873edbe5587122db654739ffc1affc",
-      "sha256": "61866f52ee062fa6668b3f90bb332b7e7d6f13eca81c29cf04061c3f1e53e293"
+      "git_sha": "a16186ca50a33cfa2e426002681d826cdd5c75b6",
+      "sha256": "3fd2a27496324ad7b3da4e7ec61a3a947070936b6231337adf063f400c6ec1e0"
     },
     {
       "path": "admin/app/search_console.php",
@@ -655,8 +660,8 @@
     },
     {
       "path": "admin/app/site_intelligence.php",
-      "git_sha": "b43d52484d81b55c84cc1b6fc665540320702a34",
-      "sha256": "9f4f6dc160ae27240680158b64b243658b73ac7f7e0b242c6855f5e96bcbe486"
+      "git_sha": "ffbb187084d6d764f0b9e87dd01d73e110965b10",
+      "sha256": "5945a5adefd0a297f7f760187c6cb979f07ab6a45b80f50a343d138d2f118d05"
     },
     {
       "path": "admin/app/site_intelligence_analytics.php",
@@ -670,8 +675,8 @@
     },
     {
       "path": "admin/app/site_intelligence_local.php",
-      "git_sha": "800dc1c0bb82c1cb78300d2e2699a28fceba922f",
-      "sha256": "4d469bcd4d1632e78c940526864e686c9be0b8a6ccc1307457b82b9ac4f277d9"
+      "git_sha": "bd7b8abdbbf02a0e9c9f53a7bff6e4752d28a7a1",
+      "sha256": "b13add22653933067fdff19b6c9e0d5d88cae96a579fd13b807eedd2d8718f7f"
     },
     {
       "path": "admin/app/sitemap.php",
@@ -1070,8 +1075,8 @@
     },
     {
       "path": "admin/index.php",
-      "git_sha": "f02f25241e1e7898ef25fe212010731f1d976c1e",
-      "sha256": "194dac9c582b13e2785889ad10df3f2e090d38288c6a84c9c0ea7c904608cbd1"
+      "git_sha": "c847e8b297a8e57b0ea936aaf53e0d8f0357b696",
+      "sha256": "06dbf693856f263eb765ea381c381b530e4104c274f4f0bb4648988fbd6c6e83"
     },
     {
       "path": "admin/install/index.php",
