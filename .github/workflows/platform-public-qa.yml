@@ -97,6 +97,19 @@ jobs:
           php tests/diagnostic_sales_independent_smoke.php
           php tests/social_meta_2207051_smoke.php
           php tests/ai_auto_recovery_smoke.php
+      - name: Additional zero-network Prospector and Finance contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          php tests/prospector_mail_intel_one_click_smoke.php
+          php tests/prospector_sent_origin_smoke.php
+          php tests/prospector_mail_async_smoke.php
+          php tests/prospector_mail_ajax_bootstrap_smoke.php
+          php tests/prospector_email_limit_smoke.php
+          php tests/diagnostic_sales_mail_test_smoke.php
+          php tests/finance_smtp_retry_guard_smoke.php
+          php tests/finance_smtp_recovery_layout_smoke.php
+          php tests/si_history_finance_42934_smoke.php
   javascript-syntax:
     needs: publication-safety
     name: JavaScript syntax
@@ -112,6 +125,16 @@ jobs:
         run: |
           set -euo pipefail
           find admin/assets assets scripts video-engine -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -r -n1 node --check
+      - name: Offline finance, Dot Office and Prospector UI contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/expenses-monthly-calendar-smoke.mjs
+          node scripts/expenses-monthly-navigation-smoke.mjs
+          node scripts/dot-office-sim-smoke.mjs
+          node scripts/dot-office-engine2-smoke.mjs
+          node scripts/dot-office-engine3-smoke.mjs
+          node tests/prospector_hunter_metrics_smoke.mjs
 
   public-zip-live-probe:
     needs: publication-safety
