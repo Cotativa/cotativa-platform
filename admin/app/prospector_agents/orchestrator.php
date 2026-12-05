@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__.'/approved_outreach.php';
+require_once __DIR__.'/../prospector_recipient_policy.php';
 
 function adm_prospector_autopilot_prepare_pending_opportunities(int $maxPerCycle=6): array
 {
@@ -34,6 +35,8 @@ function adm_prospector_autopilot_prepare_pending_opportunities(int $maxPerCycle
     ];
 
     $limit=max(1,min(12,min($maxPerCycle,$remaining)));
+    // Filter before any paid AI/intelligence preparation, not only at SMTP.
+    $allowedRecipients=adm_prospector_recipient_domain_allowed_sql('q');
     $rows=adm_db()->query("SELECT q.id queue_id,q.lead_id,q.search_run_id,q.recipient,l.score,l.status
         FROM prospector_outreach_queue q
         JOIN prospector_leads l ON l.id=q.lead_id
@@ -42,6 +45,7 @@ function adm_prospector_autopilot_prepare_pending_opportunities(int $maxPerCycle
           AND q.campaign_key='".adm_prospector_active_campaign()."'
           AND q.scheduled_at<=NOW()
           AND q.attempts<3
+          AND ".$allowedRecipients."
           AND EXISTS (SELECT 1 FROM prospector_email_verifications v
             WHERE v.email_key=q.recipient_key AND v.status='confirmed')
           AND l.status IN ('new','analyzing','qualified')
