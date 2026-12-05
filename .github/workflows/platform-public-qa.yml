@@ -133,7 +133,7 @@ jobs:
           node scripts/expenses-monthly-navigation-smoke.mjs
           node scripts/dot-office-sim-smoke.mjs
           node scripts/dot-office-engine2-smoke.mjs
-          node scripts/dot-office-engine3-smoke.mjs
+          node scripts/dot-office-engine3-public-smoke.mjs
           node tests/prospector_hunter_metrics_smoke.mjs
 
   public-zip-live-probe:
