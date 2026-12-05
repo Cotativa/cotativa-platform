@@ -231,6 +231,18 @@ A validação do CI cobre sintaxe, segurança de publicação e contratos offlin
 
 **Validação PR #15:** cinco jobs verdes de publicação/segurança, PHP 8.3, PHP 8.5, JavaScript e ZIP codeload. A conclusão pós-merge de `main` depende do run correspondente.
 
-## Etapa 16 — Única etapa restante: HostGator real e liberação controlada (pendente)
+## Etapa 16 — Homologação HostGator e liberação controlada (diagnóstico público integrado; acesso real ainda pendente)
 
 Procedimento de encerramento em `migration/PHASE16_HOSTGATOR_ACCEPTANCE.md`. Exige relatórios locais read-only, comparação do `index.php` e `.htaccess` de produção, direitos de mídia ou exclusão autorizada, homologação isolada, backup/rollback e autorização antes de ativar One-Click público. **Não realizada: nenhum acesso HostGator confirmado, sem manifesto público e sem deploy de produção.**
+
+
+### Etapa 16 — Entrega de código PR #16 (04/12/2026)
+
+- Adicionado `admin/app/deploy_host_audit.php`, diagnóstico do host que lê somente `index.php` e `.htaccess` locais, checa sintaxe PHP e retorna flags/hashes sem exportar fonte nem configuração.
+- Integração com `admin/api/deploy.php` via `step=host-readiness`, preservando autenticação administradora, POST e CSRF; faz SELECT e exame de arquivos sem alterar banco, SMTP, GitHub, cron, worker ou manifestos.
+- Novo botão no Deploy Center, **"Verificar esta instalação"**, e painel para copiar o relatório seguro. O diagnóstico não usa o One-Click, não baixa releases, não modifica a origem e retorna `production_deploy_authorized:false` em qualquer cenário.
+- CSS premium e testes `tests/deploy_host_audit_smoke.php` incluindo arquivo ausente, PHP inválido, symlink, não vazamento de strings/caminhos, permissão e CSRF. Os testes foram executados no CI PHP 8.3 e 8.5 com `DEPLOY_HOST_AUDIT_SMOKE_OK`.
+- `scripts/public_release_preflight.py` e `scripts/public_upgrade_rehearsal.py` exigem o novo código público, com fixtures sintéticas atualizadas.
+- PR público #16 integrado com **5 jobs verdes**: segurança/publicação, PHP 8.3, PHP 8.5, JS e ZIP HTTPS público.
+
+**Limitação decisiva:** o botão somente poderá funcionar depois que a nova versão do código for instalada em uma hospedagem configurada. **Nenhuma sessão HostGator ou servidor está conectado nesta conversa**, logo não foram inspecionados os `index.php` e `.htaccess` reais nem realizadas homologação, troca da origem Git ou implantação. O manifesto completo continua bloqueado pelas 20 WebP sem evidência de direitos, 20 ausências e `index.php` principal não versionado. A conclusão da etapa 16 depende do operador e de testes no ambiente real.
