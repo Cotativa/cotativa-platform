@@ -125,6 +125,10 @@ $checks=[
     'admin/app/prospector_delivery_readiness.php'=>[
         'adm_prospector_recipient_domain_allowed_sql(',
     ],
+    'admin/app/prospector_agents/orchestrator.php'=>[
+        "adm_prospector_recipient_domain_allowed_sql('q')",
+        'AND ".$allowedRecipients."',
+    ],
 ];
 foreach($checks as $file=>$terms){
     $source=file_get_contents($root.'/'.$file);
