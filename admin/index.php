@@ -5,7 +5,6 @@ declare(strict_types=1);
 require __DIR__ . '/app/core.php';
 if (!adm_installed()) { header('Location: /admin/install/'); exit; }
 require __DIR__ . '/app/migrations.php';
-adm_run_migrations();
 require __DIR__ . '/app/gemini.php';
 require __DIR__ . '/app/search_console.php';
 require __DIR__ . '/app/google_business.php';
@@ -71,6 +70,7 @@ if ($page==='login') {
 }
 
 adm_require_auth();
+adm_run_migrations();
 // Retired from Cotativa. Historical accounting remains stored for recovery.
 if($page==='pavibem'){
     adm_flash('warning','O módulo Pavibem foi retirado da Cotativa. Dados históricos preservados.');
