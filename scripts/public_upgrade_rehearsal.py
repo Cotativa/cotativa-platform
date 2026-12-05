@@ -2,8 +2,8 @@
 """Offline rehearsal of an *existing-installation* upgrade without private heroes.
 
 Never creates deploy/release.json or grants media rights. A hero may be omitted
-only while it is absent, recorded as pending, and protected by the tested local
-fallback. All other release blockers remain fatal for this rehearsal.
+only while it is absent, documented as rights-pending or explicitly excluded,
+and protected by the tested local fallback. All other release blockers remain fatal for this rehearsal.
 """
 import argparse
 import json
@@ -23,9 +23,8 @@ REQUIRED_FALLBACK = (
     "app/contact_mail_config.php",
     "app/helpers.php",
 )
-# Root index.php has not been included in either source tree. An upgrade of
-# an existing installation may preserve its host-owned router, but a full
-# source release cannot claim completeness without a tracked root controller.
+# Backward-compatible host-only router handling applies only to older Git
+# snapshots. The revised root index.php is now tracked in the public source.
 HOST_ONLY_REQUIRED = ("config/app.php", "config/database.php",
                       "storage/install.lock")
 
@@ -40,7 +39,7 @@ def audit_upgrade() -> tuple[dict, list[str]]:
     for entry in inventory["assets"]:
         path = entry.get("path", "")
         status = entry.get("publication_status")
-        if status != "pending_rights_review":
+        if status not in ("pending_rights_review", strict.EXCLUDED_HERO):
             continue
         if (entry.get("kind") != "site_hero"
                 or not isinstance(path, str)
