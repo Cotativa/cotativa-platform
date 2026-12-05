@@ -3,7 +3,7 @@
   "origin": "Cotativa/cotativa-admin",
   "origin_commit": "bba4e11cf90cff5564d53d48d19328fd0de4cd35",
   "snapshot_date": "2026-12-04",
-  "policy": "Release requires every required file, exact Git blob SHA and explicit rights review.",
+  "policy": "Only media with publication rights may ship. Unverified service heroes are explicitly excluded from public artifacts; a tested local visual fallback is required. Exclusion is NOT license approval or authorization to publish images.",
   "assets": [
     {
       "path": "admin/assets/dot-office/models/furniture/bookcaseopen.glb",
@@ -311,140 +311,260 @@
       "kind": "site_hero",
       "git_blob_sha1": "0ab42e0578f84237b1f261cc24acff999f2ed959",
       "size_bytes": 49830,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/gestao-trafego-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "d01b90e30805ec4dcf106911ed3ed563295677b3",
       "size_bytes": 62906,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/google-ads-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "eed7f9c33d57218e51e2a2f7f5d63d54a93518ef",
       "size_bytes": 44700,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/google-perfil-hero-mobile.webp",
       "kind": "site_hero",
       "git_blob_sha1": "d7c10f81fae780f2a12b2e9419c3045a55251171",
       "size_bytes": 43660,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/google-perfil-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "b63da416ded479f057fc11365da8ab77284cc161",
       "size_bytes": 60482,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/identidade-visual-hero-mobile.webp",
       "kind": "site_hero",
       "git_blob_sha1": "a448c2f48bce355ef0568e683917588638bb91c6",
       "size_bytes": 49752,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/identidade-visual-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "ee153cd12ddf7a6bb82d9275b87a5e9d22d1a1fb",
       "size_bytes": 53090,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/landing-pages-hero-mobile.webp",
       "kind": "site_hero",
       "git_blob_sha1": "b24345a9b3ceccc25030cb42c566bb7ec6b7be47",
       "size_bytes": 35144,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/landing-pages-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "aecef371deca31bed1598a180cfb94275f99fa20",
       "size_bytes": 37484,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/meta-ads-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "165edc9a14136df5472cde2665ce4b2844eace4a",
       "size_bytes": 65772,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/otimizacao-sites-hero-mobile.webp",
       "kind": "site_hero",
       "git_blob_sha1": "85cf68c427835762cfca85f0b1d0b9184b4eadb9",
       "size_bytes": 45262,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/otimizacao-sites-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "4a3d0843138b276fd81808280bbf4a59a9b0849c",
       "size_bytes": 42952,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/seo-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "8c7cb0226adba5a1851d049ebaae60407810d557",
       "size_bytes": 64518,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/seo-local-hero-mobile.webp",
       "kind": "site_hero",
       "git_blob_sha1": "60af8d97088f38ce647ed9518722917d68a7b42b",
       "size_bytes": 80574,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/seo-local-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "1bdc18a9f237393c3185832ac158042f283c1ba5",
       "size_bytes": 47160,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/site-institucional-hero-mobile.webp",
       "kind": "site_hero",
       "git_blob_sha1": "58b638b0e74bb30fc1f5ca67980265918dcc8dec",
       "size_bytes": 53676,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/site-institucional-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "69fa097fb78af3cb03baa8dd77b38dfa406221ee",
       "size_bytes": 54820,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/sites-php-hero-mobile.webp",
       "kind": "site_hero",
       "git_blob_sha1": "48e81c3e4fbb1c3fc3be20634dafda3e6334122a",
       "size_bytes": 35096,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/sites-php-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "e2384c540e33fb157ce90ce698c90a9fcc51cb3e",
       "size_bytes": 50814,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/heroes/websites-hero.webp",
       "kind": "site_hero",
       "git_blob_sha1": "57ced459644892ccfb97ab194f6883c13127d0a3",
       "size_bytes": 39448,
-      "publication_status": "pending_rights_review"
+      "publication_status": "excluded_from_public_release",
+      "exclusion_policy": {
+        "reason": "redistribution_rights_not_verified",
+        "scope": "omit_from_public_git_and_release",
+        "fallback": "service-hero-orbit",
+        "retain_installed_host_files": true
+      }
     },
     {
       "path": "assets/img/icon-192.png",
