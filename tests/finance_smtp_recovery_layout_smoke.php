@@ -24,15 +24,15 @@ if($toolbarClose===false||$recoveryStart===false||$recoverForm===false||
     throw new RuntimeException('Recovery form is not isolated from SMTP test flex toolbar.');
 }
 $checks=[
-  'Separate accessible recovery heading'=>str_contains($block,'aria-labelledby=\"fl-smtp-recovery-title\"'),
+  'Separate accessible recovery heading'=>str_contains($block,'aria-labelledby="fl-smtp-recovery-title"'),
   'Own recovery section'=>str_contains($block,'fl-smtp-recovery-panel'),
-  'Consent has a matching checkbox ID'=>str_contains($block,'for=\"fl-recover-consent\"')
-      &&str_contains($block,'id=\"fl-recover-consent\"'),
-  'Manual action still protected'=>str_contains($block,'name=\"confirm_pending\"')
-      &&str_contains($block,'onsubmit=\"return confirm('),
+  'Consent has a matching checkbox ID'=>str_contains($block,'for="fl-recover-consent"')
+      &&str_contains($block,'id="fl-recover-consent"'),
+  'Manual action still protected'=>str_contains($block,'name="confirm_pending"')
+      &&str_contains($block,'onsubmit="return confirm('),
   'Normal font and readable text'=>str_contains($css,'.fl-smtp-recovery-head p{')
       &&str_contains($css,'.fl-recover-consent>span{'),
-  'Checkbox dimensions bounded'=>str_contains($css,'.fl-recover-consent input[type=\"checkbox\"]')
+  'Checkbox dimensions bounded'=>str_contains($css,'.fl-recover-consent input[type="checkbox"]')
       &&str_contains($css,'width:18px;height:18px;'),
   'Recovery form always fills the available width'=>str_contains($css,'.fl-smtp-body .fl-smtp-recover{')
       &&str_contains($css,'width:100%;max-width:100%;min-width:0;'),
