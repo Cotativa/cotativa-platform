@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/../prospector_recipient_policy.php';
+
 /**
  * The vNext pipeline prepares V2 proposals independently of SMTP.
  * Only explicitly released, verified and still eligible internal drafts
@@ -27,6 +29,9 @@ function adm_prospector_approved_outreach_payload(array $job, array $lead, array
     $email=adm_prospector_email_normalize((string)($lead['email']??''));
     if($leadId<=0||!filter_var($email,FILTER_VALIDATE_EMAIL)){
         $failureReason='lead_or_email_invalid';return null;
+    }
+    if(adm_prospector_recipient_domain_excluded($email)){
+        $failureReason='recipient_domain_excluded';return null;
     }
     if(!in_array((string)($lead['status']??''),['new','analyzing','qualified'],true)){
         $failureReason='lead_contacted_or_closed';return null;
