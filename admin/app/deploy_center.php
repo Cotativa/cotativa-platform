@@ -725,8 +725,41 @@ function adm_deploy_rollback_run(int $sourceRunId,?int $rollbackRunId=null): arr
 
 function adm_deploy_public_healthcheck(): array
 {
-    $checks=['db'=>false,'root'=>is_dir(COTATIVA_ROOT),'admin_index'=>is_file(COTATIVA_ROOT.'/admin/index.php'),'public_http'=>null,'http_code'=>null];
+    $checks=[
+        'db'=>false,'root'=>is_dir(COTATIVA_ROOT),
+        'admin_index'=>is_file(COTATIVA_ROOT.'/admin/index.php'),
+        'public_index'=>is_file(COTATIVA_ROOT.'/index.php'),
+        'public_http'=>null,'http_code'=>null,
+        'storage_deploy_writable'=>is_dir(COTATIVA_ROOT.'/storage/deploy')
+            &&is_writable(COTATIVA_ROOT.'/storage/deploy'),
+        // These additional probes are read-only, never trigger workers, SMTP,
+        // Meta, Google Ads, purchases or background scheduling.
+        'schema_version'=>'','installed_version'=>'',
+        'worker_central_last_success'=>'',
+        'critical_modules'=>[],
+        'functional_homologation'=>'pending_real_service_checks',
+    ];
     try{$checks['db']=(bool)adm_db()->query('SELECT 1')->fetchColumn();}catch(Throwable){}
+    try{
+        $st=adm_db()->prepare("SELECT setting_value FROM settings WHERE setting_key='cotativa_schema_version' LIMIT 1");
+        $st->execute();
+        $checks['schema_version']=(string)($st->fetchColumn()?:'');
+    }catch(Throwable){}
+    $checks['worker_central_last_success']=(string)adm_setting('worker_lane_central_last_success_at','');
+    $coreFile=COTATIVA_ROOT.'/admin/app/core.php';
+    if(is_file($coreFile)){
+        $coreSource=(string)file_get_contents($coreFile,false,null,0,1800);
+        if(preg_match("/COTATIVA_ADMIN_VERSION\\s*=\\s*'([0-9.]+)'/",$coreSource,$versionMatch)){
+            $checks['installed_version']=$versionMatch[1];
+        }
+    }
+    foreach([
+        'admin/app/deploy_center.php','admin/app/finance_mailer.php',
+        'admin/app/prospector_recipient_policy.php',
+        'admin/app/site_intelligence.php','cron/worker.php',
+    ] as $name){
+        $checks['critical_modules'][$name]=is_file(COTATIVA_ROOT.'/'.$name);
+    }
     $site=rtrim((string)adm_setting('site_url','https://cotativa.com'),'/').'/';
     if(function_exists('curl_init')){
         $ch=curl_init($site);
@@ -737,7 +770,11 @@ function adm_deploy_public_healthcheck(): array
     // The external HTTP probe is advisory: some shared hosts/WAFs block loopback requests.
     // Production integrity is determined locally by DB access, root and Admin entrypoint;
     // every deployed file has already been hash-verified after its atomic write.
-    $checks['ok']=$checks['db']&&$checks['root']&&$checks['admin_index'];
+    $checks['module_files_present']=!in_array(false,array_values($checks['critical_modules']),true);
+    // Never claim real SMTP/cron/workflow or route acceptance from file checks.
+    // Treat unavailable external HTTP probes as advisory (shared host WAF).
+    $checks['ok']=$checks['db']&&$checks['root']&&$checks['admin_index']
+        &&$checks['public_index']&&$checks['module_files_present'];
     return $checks;
 }
 
