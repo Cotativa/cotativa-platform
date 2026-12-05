@@ -9,7 +9,7 @@ function adm_add_column(string $table,string $column,string $definition): void {
     if(!adm_column_exists($table,$column)) adm_db()->exec("ALTER TABLE `$table` ADD COLUMN `$column` $definition");
 }
 /**
- * Fast read-only schema gate. Runs once per release and never marks partial DDL.
+ * Fast read-only schema gate. Runs only when DDL version changes.
  * Public (unauthenticated) requests must not initiate schema changes.
  */
 function adm_schema_is_current($db): bool
@@ -17,7 +17,7 @@ function adm_schema_is_current($db): bool
     try{
         $stmt=$db->prepare("SELECT setting_value FROM settings WHERE setting_key='cotativa_schema_version' LIMIT 1");
         $stmt->execute();
-        return (string)$stmt->fetchColumn()===COTATIVA_ADMIN_VERSION;
+        return (string)$stmt->fetchColumn()===COTATIVA_SCHEMA_VERSION;
     }catch(Throwable){return false;}
 }
 function adm_run_migrations(): void {
@@ -7165,7 +7165,7 @@ function adm_run_migrations(): void {
 
     adm_set_setting('app_version',COTATIVA_ADMIN_VERSION);
     // Commit a schema-version marker last, after all table/column checks.
-    adm_set_setting('cotativa_schema_version',COTATIVA_ADMIN_VERSION);
+    adm_set_setting('cotativa_schema_version',COTATIVA_SCHEMA_VERSION);
     $done=true;
     }finally{
         try{$db->query('SELECT RELEASE_LOCK('.$lockName.')');}
