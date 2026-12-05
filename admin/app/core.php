@@ -103,9 +103,21 @@ function adm_secret_key(): string {
     $s = require $file;
     return (string)($s['app_key'] ?? '');
 }
+/**
+ * Never derive a predictable AES key when config/secrets.php is missing.
+ * Installer-created app keys are 64 hex characters. Legacy deployments may
+ * use other 32+ byte random strings; do not rewrite or rotate existing keys.
+ */
+function adm_secret_key_required(): string {
+    $secret=adm_secret_key();
+    if(strlen($secret)<32 || $secret==='GERAR_NO_SERVIDOR_E_NAO_VERSIONAR'){
+        throw new RuntimeException('Chave de criptografia indisponível. Restaurar config/secrets.php antes de usar integrações.');
+    }
+    return $secret;
+}
 function adm_encrypt(string $plain): string {
     if ($plain === '') return '';
-    $key = hash('sha256', adm_secret_key(), true); $iv = random_bytes(12); $tag = '';
+    $key = hash('sha256', adm_secret_key_required(), true); $iv = random_bytes(12); $tag = '';
     $cipher = openssl_encrypt($plain, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag);
     return base64_encode($iv . $tag . $cipher);
 }
@@ -113,7 +125,7 @@ function adm_decrypt(string $enc): string {
     if ($enc === '') return '';
     $raw = base64_decode($enc, true); if ($raw === false || strlen($raw) < 28) return '';
     $iv = substr($raw,0,12); $tag = substr($raw,12,16); $cipher = substr($raw,28);
-    $plain = openssl_decrypt($cipher, 'aes-256-gcm', hash('sha256', adm_secret_key(), true), OPENSSL_RAW_DATA, $iv, $tag);
+    $plain = openssl_decrypt($cipher, 'aes-256-gcm', hash('sha256', adm_secret_key_required(), true), OPENSSL_RAW_DATA, $iv, $tag);
     return is_string($plain) ? $plain : '';
 }
 function adm_integration(string $slug): array {
