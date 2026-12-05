@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-const COTATIVA_ADMIN_VERSION='4.29.95';
+const COTATIVA_ADMIN_VERSION='4.29.96';
 class AuditSchemaStmt {
     private string $value;
     public function __construct(string $value){$this->value=$value;}
@@ -10,7 +10,7 @@ class AuditSchemaStmt {
 class AuditSchemaDb {
     public int $prepared=0;
     public int $executedDDL=0;
-    public string $marker='4.29.95';
+    public string $marker='4.29.96';
     public function prepare(string $sql): AuditSchemaStmt{
         if(!str_contains($sql,'cotativa_schema_version'))throw new RuntimeException('Unexpected schema query');
         $this->prepared++;

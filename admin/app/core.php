@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-const COTATIVA_ADMIN_VERSION = '4.29.95'; // Finance Lab: caixas IMAP, saída, quota e navegação. // Finance Lab: central premium de e-mails com envio seguro individual e auditoria. // Gastos: resumo mensal e indicadores compactos em uma faixa no desktop. // Gastos: posiciona calendário mensal entre banner e indicadores principais. // Gastos: calendário mensal premium, filtro por ano/mês sem reload e totais pagos/previstos.
+const COTATIVA_ADMIN_VERSION = '4.29.96'; // Finance Lab: caixas IMAP, saída, quota e navegação. // Finance Lab: central premium de e-mails com envio seguro individual e auditoria. // Gastos: resumo mensal e indicadores compactos em uma faixa no desktop. // Gastos: posiciona calendário mensal entre banner e indicadores principais. // Gastos: calendário mensal premium, filtro por ano/mês sem reload e totais pagos/previstos.
 
 define('COTATIVA_ROOT', dirname(__DIR__, 2));
 define('COTATIVA_ADMIN_ROOT', dirname(__DIR__));
