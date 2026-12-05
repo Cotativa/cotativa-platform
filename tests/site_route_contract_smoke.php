@@ -58,6 +58,6 @@ route_assert(!str_contains($source,'send_contact_email(')
     && !str_contains($source,'mail(')
     && !str_contains($source,'file_put_contents('),
     'Pure route resolver may not send or mutate');
-route_assert(!is_file(dirname(__DIR__).'/index.php'),
-    'No unreviewed root controller may be introduced before HostGator acceptance');
+route_assert(is_file(dirname(__DIR__).'/index.php'),
+    'The reviewed HostGator root controller must be versioned and regression tested');
 echo "PUBLIC_ROUTE_CONTRACT_SMOKE_OK routes=".count($matches)." reserved=11\n";
