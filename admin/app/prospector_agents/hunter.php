@@ -120,6 +120,19 @@ function adm_prospector_autopilot_search_cycle(bool $force=false): array
         return ['ran'=>false,'reason'=>'interval','next_in'=>max(0,$interval*60-(time()-$lastTs))];
     }
 
+    // Prioritize closing the approved diagnosis queue over discovering more
+    // companies indefinitely. Explicit manual searches remain available.
+    if(!$force && function_exists('adm_prospector_diagnosis_backlog')){
+        $pending=adm_prospector_diagnosis_backlog();
+        $threshold=max(20,min(500,(int)adm_setting('prospector_hunter_diagnosis_backpressure',40)));
+        if($pending >=$threshold){
+            return [
+                'ran'=>false,'reason'=>'diagnosis_backpressure',
+                'pending_diagnoses'=>$pending,'threshold'=>$threshold,
+            ];
+        }
+    }
+
     $strategy=adm_prospector_autopilot_next_strategy();
     if(!$strategy) return ['ran'=>false,'reason'=>'no_strategy'];
 
