@@ -81,9 +81,19 @@ function adm_site_intelligence_local_fetch(string $url,int $depth=0): array
     $info=adm_site_intelligence_normalize_url($url);
     if(!function_exists('curl_init')) throw new RuntimeException('cURL não está disponível para o fallback local.');
 
+    // Fresh DNS lookup, immediate public-IP verification, then pin the socket.
+    // Never let libcurl perform a second uncontrolled DNS lookup.
+    $host=(string)$info['host'];
+    $ips=adm_site_intelligence_public_dns_ips($host);
+    $scheme=(string)$info['scheme'];
+    $port=(int)(parse_url((string)$info['url'],PHP_URL_PORT)?:($scheme==='https'?443:80));
+    $resolvedIp=(string)$ips[0];
+    $resolveEntry=$host.':'.$port.':'.(str_contains($resolvedIp,':')?'['.$resolvedIp.']':$resolvedIp);
+
     $headers=[];$body='';$maxBody=700000;
     $ch=curl_init($info['url']);
     curl_setopt_array($ch,[
+        CURLOPT_RESOLVE=>[$resolveEntry],
         CURLOPT_RETURNTRANSFER=>false,
         CURLOPT_FOLLOWLOCATION=>false,
         CURLOPT_CONNECTTIMEOUT=>5,
@@ -111,6 +121,10 @@ function adm_site_intelligence_local_fetch(string $url,int $depth=0): array
             return $len;
         },
     ]);
+    // Restrict protocol types even if malformed URLs or redirects are supplied.
+    if(defined('CURLOPT_PROTOCOLS') && defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')){
+        curl_setopt($ch,CURLOPT_PROTOCOLS,CURLPROTO_HTTP|CURLPROTO_HTTPS);
+    }
     $ok=curl_exec($ch);
     $error=(string)curl_error($ch);
     $code=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);
