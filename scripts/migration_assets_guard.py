@@ -16,7 +16,38 @@ INVENTORY = ROOT / "migration" / "media-inventory.json"
 KINDS = {"cotativa_brand", "site_hero", "dot_office_model"}
 EXTENSIONS = {".png", ".webp", ".glb", ".bin"}
 PUBLISHABLE = {"migrated_brand", "reviewed_and_approved"}
-EXPECTED_STATUS = PUBLISHABLE | {"pending_rights_review"}
+EXCLUDED_HERO = "excluded_from_public_release"
+EXPECTED_STATUS = PUBLISHABLE | {"pending_rights_review", EXCLUDED_HERO}
+
+def excluded_hero_safe(entry: dict, path: str, tracked: set[str]) -> bool:
+    """Exclusion is allowed only for absent, unshipped service WebPs.
+
+    This never grants media rights; it is the deliberate decision not to
+    publish unreviewed files, with a tested visual fallback for fresh installs.
+    """
+    proof = entry.get("exclusion_policy")
+    template = ROOT / "templates/service.php"
+    helper = ROOT / "app/service_hero_assets.php"
+    if not (entry.get("kind") == "site_hero"
+            and re.fullmatch(r"assets/img/heroes/[a-z0-9-]+[.]webp", path)
+            and isinstance(proof, dict)
+            and proof == {
+                "reason": "redistribution_rights_not_verified",
+                "scope": "omit_from_public_git_and_release",
+                "fallback": "service-hero-orbit",
+                "retain_installed_host_files": True,
+            }
+            and path not in tracked and not (ROOT / path).exists()
+            and not (ROOT / path).is_symlink()
+            and template.is_file() and helper.is_file()):
+        return False
+    src = template.read_bytes()
+    helper_src = helper.read_bytes()
+    return (b"service-hero-orbit" in src
+            and b"cotativa_service_hero_asset(" in src
+            and b"function cotativa_service_hero_asset(" in helper_src
+            and b"!is_file(" in helper_src)
+
 
 
 def tracked_paths():
@@ -71,6 +102,11 @@ def main():
             errors.append(f"{path}: invalid blob hash or size")
             continue
         absolute = ROOT / path
+        if status == EXCLUDED_HERO:
+            missing += 1
+            if not excluded_hero_safe(entry, path, tracked):
+                errors.append(f"{path}: exclusion must be an absent untracked service WebP with audited fallback")
+            continue
         if not absolute.is_file():
             missing += 1
             if status in PUBLISHABLE or args.release_check:
@@ -95,7 +131,7 @@ def main():
     )
     for path in unexpected:
         errors.append(f"{path}: binary file not present in inventory")
-    if args.release_check and any(a.get("publication_status") not in PUBLISHABLE for a in assets):
+    if args.release_check and any(a.get("publication_status") not in PUBLISHABLE | {EXCLUDED_HERO} for a in assets):
         errors.append("release is blocked: rights review is incomplete")
 
     mode = "RELEASE" if args.release_check else "SOURCE_QA"
