@@ -2,6 +2,8 @@
 
 **Estado (04/12/2026): preparado para diagnóstico, ainda não homologado ou implantado.**
 
+**Nova evidência:** arquivos reais `index.php` e `.htaccess` recebidos para auditoria estática; revisão do controlador e correção proposta da ordem de rewrite em `migration/PHASE17_HOST_ROUTER_ACCEPTANCE.md`. A verificação funcional do servidor e o deploy seguem pendentes.
+
 Este documento delimita o ÚNICO estágio restante depois dos PRs públicos #14 (contrato de rotas) e #15 (CI sintético ampliado). **Não ativar atualização de produção sem verificação independente.**
 
 ## 1. O que já foi comprovado sem hospedagem
@@ -9,7 +11,7 @@ Este documento delimita o ÚNICO estágio restante depois dos PRs públicos #14 
 - O repositório público contém o Admin e os serviços PHP rastreados da árvore privada, com nove divergências revisadas; o mapa de rotas público é um contrato puro, não o front controller principal.
 - Os runners públicos exercitam PHP 8.3/8.5, JavaScript, código de deploy/rollback sintético e codeload ZIP; não usam banco ou SMTP de produção.
 - O adaptador de e-mail público preserva um eventual `config/mail.php` existente e consegue utilizar o endereço configurado no site quando ausente.
-- Não há `index.php` raiz, `.htaccess` principal ou `config/app.php` de produção em qualquer árvore Git. Os últimos são dados/configuração da hospedagem, não material publicável automaticamente.
+- **Atualização após recebimento dos arquivos:** o `index.php` real fornecido pelo operador está em revisão para versionamento no GitHub público, mantendo o código de contato e as páginas legais. O `.htaccess` raiz e `config/app.php` continuam arquivos específicos da hospedagem e não são distribuídos pelo Deploy Center.
 - O gate rigoroso de release continua bloqueado por **20 WebP hero ausentes, 20 pendências de direitos e 1 front controller raiz não versionado**; nenhuma release pública foi emitida.
 
 ## 2A. Alternativa sem Terminal: diagnóstico autenticado no Deploy Center
