@@ -25,8 +25,8 @@ Após **backup e homologação Apache/LSAPI**, mover **apenas** estas duas linha
 
 ```apache
 # Remove index.php da URL pública (ANTES do bypass de arquivos reais).
-RewriteCond %{THE_REQUEST} \\s/+index\\.php(?:[?\\s]) [NC]
-RewriteRule ^index\\.php$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ / [R=301,L]
 ```
 
 para imediatamente **antes** do bloco:
