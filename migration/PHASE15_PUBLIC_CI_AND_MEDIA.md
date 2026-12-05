@@ -24,6 +24,8 @@ Também foram adicionados **seis testes Node** de interface e simulação, sem n
 
 A pipeline mantém permissões `contents: read`, não injeta segredos nem executa conexões reais com o host. Cada teste deve falhar no PR se a fonte pública mudar e não cumprir o contrato.
 
+**Ajustes encontrados no primeiro CI do PR #15:** o teste original de Dot Office Engine 3 exigia `deploy/release.json` — arquivo deliberadamente ausente no repositório público. Foi criado `scripts/dot-office-engine3-public-smoke.mjs` que verifica plano, comportamento, render e segurança sem criar nem simular release. O teste de markup de recuperação SMTP tinha as aspas escapadas incorretamente nas asserções (o código da página usa strings PHP com aspas duplas normais); o teste foi corrigido sem mexer no comportamento do formulário. Um teste do Prospector tinha interpolação PHP acidental de `$email` no texto de prova; escapamos essa variável para eliminar warning. Esses ajustes são limitados a testes, não implantam ou enviam mensagens.
+
 ### O que continua privado ou requer decisão separada
 
 - `radar-video-factory.yml`: renderização comercial com recursos/inputs de clientes. **Não migrar para Actions público** como execução de trabalho de clientes.
