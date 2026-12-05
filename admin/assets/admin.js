@@ -508,6 +508,62 @@
       return json;
     };
 
+    // HostGator diagnosis is independent from One-Click and NEVER calls
+    // check/validate/deploy. Server side repeats auth, role and CSRF checks.
+    const hostAuditPanel = document.querySelector('[data-deploy-host-audit-panel]');
+    const hostAuditButton = hostAuditPanel?.querySelector('[data-deploy-host-audit]');
+    const hostAuditResult = hostAuditPanel?.querySelector('[data-deploy-host-audit-result]');
+    const hostAuditHead = hostAuditPanel?.querySelector('[data-deploy-host-audit-head]');
+    const hostAuditDescription = hostAuditPanel?.querySelector('[data-deploy-host-audit-description]');
+    const hostAuditJson = hostAuditPanel?.querySelector('[data-deploy-host-audit-json]');
+    const hostAuditCopy = hostAuditPanel?.querySelector('[data-deploy-host-audit-copy]');
+    let hostAuditWorking = false;
+
+    hostAuditButton?.addEventListener('click', async () => {
+      if (hostAuditWorking) return;
+      hostAuditWorking = true;
+      hostAuditButton.disabled = true;
+      hostAuditButton.textContent = 'VERIFICANDO HOSPEDAGEM...';
+      if (hostAuditResult) hostAuditResult.hidden = false;
+      if (hostAuditHead) hostAuditHead.textContent = 'Conferindo instalação local';
+      if (hostAuditDescription) hostAuditDescription.textContent = 'Nenhum arquivo ou configuração será alterado.';
+      if (hostAuditJson) hostAuditJson.textContent = '';
+      if (hostAuditCopy) hostAuditCopy.disabled = true;
+      try {
+        const payload = await postStep('host-readiness');
+        const report = payload.report;
+        if (!report || report.source_exported !== false || report.production_deploy_authorized !== false) {
+          throw new Error('Resposta de diagnóstico inesperada. Nenhum deploy foi realizado.');
+        }
+        if (hostAuditHead) hostAuditHead.textContent = report.local_checks_ok
+          ? 'Pré-requisitos locais identificados'
+          : 'Pré-requisitos locais incompletos';
+        if (hostAuditDescription) hostAuditDescription.textContent = report.local_checks_ok
+          ? 'Leitura concluída. Rotas, envio de e-mails e rollback real ainda exigem homologação.'
+          : 'Veja as pendências técnicas abaixo. O One-Click público não foi autorizado.';
+        if (hostAuditJson) hostAuditJson.textContent = JSON.stringify(report, null, 2);
+        if (hostAuditCopy) hostAuditCopy.disabled = false;
+      } catch (error) {
+        if (hostAuditHead) hostAuditHead.textContent = 'Não foi possível verificar a hospedagem';
+        if (hostAuditDescription) hostAuditDescription.textContent = error?.message || 'Erro no diagnóstico';
+      } finally {
+        hostAuditWorking = false;
+        hostAuditButton.disabled = false;
+        hostAuditButton.textContent = 'Verificar esta instalação';
+      }
+    });
+
+    hostAuditCopy?.addEventListener('click', async () => {
+      const report = (hostAuditJson?.textContent || '').trim();
+      if (!report) return;
+      try {
+        await navigator.clipboard.writeText(report);
+        hostAuditCopy.textContent = 'RELATÓRIO COPIADO';
+      } catch (_) {
+        hostAuditCopy.textContent = 'SELECIONE O TEXTO PARA COPIAR';
+      }
+    });
+
     const copyDeployError = async () => {
       if (!detail || !oneClickDeploy.classList.contains('is-error')) return;
       const text = (detail.dataset.deployErrorText || detail.textContent || '').trim();

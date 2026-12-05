@@ -78,6 +78,7 @@ jobs:
           php tests/service_hero_fallback_smoke.php
           php tests/deploy_runtime_preflight_smoke.php
           php tests/hostgator_readiness_smoke.php
+          php tests/deploy_host_audit_smoke.php
           php tests/router_source_inspection_smoke.php
           php tests/site_route_contract_smoke.php
           php tests/contact_mail_config_smoke.php

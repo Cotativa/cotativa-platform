@@ -29,6 +29,21 @@ try{
     $expectedVersion=trim((string)($_POST['expected_version']??''));
     $expectedRef=trim((string)($_POST['expected_ref']??''));
 
+    // Explicit read-only host diagnosis, independent from the saved GitHub
+    // source, remote manifest, One-Click validation and production release.
+    if($step==='host-readiness'){
+        require_once dirname(__DIR__).'/app/deploy_host_audit.php';
+        $publicCfg=['repo'=>'Cotativa/cotativa-platform'];
+        $localPreflight=adm_deploy_public_upgrade_readiness($publicCfg,COTATIVA_ROOT);
+        $report=adm_deploy_host_audit_report(COTATIVA_ROOT,$localPreflight);
+        echo json_encode([
+            'ok'=>true,
+            'step'=>'host-readiness',
+            'report'=>$report,
+        ],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+
     if($step==='check'){
         adm_deploy_rate_limit('one_click_check',3);
         $m=adm_deploy_remote_manifest(true);

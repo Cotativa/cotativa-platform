@@ -16,6 +16,7 @@ REQUIRED = (
     "admin/app/deploy_public_archive.php", "admin/app/core.php",
     "app/bootstrap.php", "cron/worker.php", "recibo.php",
     "app/runtime.php", "admin/app/deploy_runtime_preflight.php",
+    "admin/app/deploy_host_audit.php",
     "app/service_hero_assets.php", "templates/service.php",
     "app/contact_mail_config.php", "app/helpers.php",
 )

@@ -850,6 +850,24 @@ function adm_view_deploy_center(): void
       <article><span>Último deploy</span><strong><?=adm_e($s['last_success']!==''?date('d/m H:i',strtotime($s['last_success'])):'—')?></strong><small>implantação concluída</small></article>
     </div>
 
+    <section class="panel deploy-host-audit-panel" data-deploy-host-audit-panel>
+      <div class="panel-head">
+        <div><span class="eyebrow">ETAPA 16 · HOMOLOGAÇÃO</span><h2>Diagnóstico da HostGator</h2></div>
+        <span class="soft-tag">Somente leitura</span>
+      </div>
+      <p class="muted">Confira PHP web, extensões, banco e presença do controlador de rotas antes de mudar a origem do GitHub. Não executa deploy, não altera SMTP e não mostra código-fonte ou senhas.</p>
+      <div class="deploy-host-audit-actions">
+        <button type="button" class="btn ghost" data-deploy-host-audit>Verificar esta instalação</button>
+        <small>O diagnóstico não substitui a homologação com backup e rollback.</small>
+      </div>
+      <div class="deploy-host-audit-result" data-deploy-host-audit-result hidden role="status" aria-live="polite">
+        <strong data-deploy-host-audit-head>Diagnóstico local</strong>
+        <p data-deploy-host-audit-description></p>
+        <pre data-deploy-host-audit-json></pre>
+        <button type="button" class="btn ghost" data-deploy-host-audit-copy disabled>Copiar relatório seguro</button>
+      </div>
+    </section>
+
     <section id="deploy-quick" class="matrix-deploy-panel <?=$cfg['enabled']?'is-ready':'is-disabled'?>"
       data-deploy-one-click
       data-deploy-endpoint="/admin/api/deploy.php"
