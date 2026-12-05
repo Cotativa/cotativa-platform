@@ -18,10 +18,14 @@ function adm_prospector_diagnosis_batch_limit(int $pending, int $base=2): int
 /** SELECT only; never wakes the worker, contacts APIs or dispatches mail. */
 function adm_prospector_diagnosis_backlog(): int
 {
-    if(!function_exists('adm_table_exists')||!adm_table_exists('prospector_stage_jobs'))return 0;
+    if(!function_exists('adm_table_exists')
+        ||!adm_table_exists('prospector_stage_jobs')
+        ||!adm_table_exists('prospector_screening_jobs'))return 0;
     try{
-        return max(0,(int)(adm_db()->query("SELECT COUNT(*) FROM prospector_stage_jobs
-            WHERE stage='diagnosis' AND status='pending' AND attempts<3")->fetchColumn()?:0));
+        return max(0,(int)(adm_db()->query("SELECT COUNT(*)
+            FROM prospector_stage_jobs j
+            JOIN prospector_screening_jobs s ON s.id=j.screening_id AND s.status='approved'
+            WHERE j.stage='diagnosis' AND j.status='pending' AND j.attempts<3")->fetchColumn()?:0));
     }catch(Throwable $e){
         if(function_exists('adm_log'))adm_log('PROSPECTOR_DIAGNOSIS_BACKLOG_READ_ERROR',[
             'error'=>mb_substr($e->getMessage(),0,200)
