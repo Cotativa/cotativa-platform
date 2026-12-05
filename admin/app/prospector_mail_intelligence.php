@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/prospector_recipient_policy.php';
+
 /**
  * Cotativa Mail Intelligence v2 — local, bounded, read-only risk analysis.
  *
@@ -124,6 +126,10 @@ function adm_prospector_mail_intel_classify(
     if(strlen($email)>190 || !filter_var($email,FILTER_VALIDATE_EMAIL)){
         return ['status'=>'blocked','risk'=>100,'reason'=>'invalid_format',
             'signals'=>['invalid_format'],'source'=>'local'];
+    }
+    if(adm_prospector_recipient_domain_excluded($email)){
+        return ['status'=>'blocked','risk'=>100,'reason'=>'recipient_domain_excluded',
+            'signals'=>['recipient_domain_excluded'],'source'=>'commercial_policy'];
     }
     $domain=(string)substr(strrchr($email,'@'),1);
     $label=(string)substr($email,0,strpos($email,'@'));
