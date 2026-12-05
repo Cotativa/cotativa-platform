@@ -1,0 +1,1632 @@
+{
+  "schema": 1,
+  "product": "cotativa-admin",
+  "version": "4.29.94",
+  "min_version": "4.29.93",
+  "source_ref": "836741b16def10e0bef6c7f5f7153f6f67d2cfbb",
+  "notes": [
+    "Public source: audited, commit-pinned full release; existing database and runtime secrets excluded."
+  ],
+  "files": [
+    {
+      "path": "admin/api/action.php",
+      "git_sha": "4e5d37f6a183bf93e9e82525a7d9f87b4a3e0b95",
+      "sha256": "f6827e75c4ba5e30e811a60cff09d7d04daaa5b06ccc94d79885ed5a65c64c13"
+    },
+    {
+      "path": "admin/api/analytics-oauth.php",
+      "git_sha": "f2dd58bf3ed1f7fff66b829a63b6ab1e4366c507",
+      "sha256": "5e7032b50e2b4aa03e963ebe1f176b8c0c16285feffd4766a1184e5ae7ff9648"
+    },
+    {
+      "path": "admin/api/billing.php",
+      "git_sha": "59416d92ff6d27a2be077f6f46e989706dfa8c75",
+      "sha256": "cdcc280d7b8622e52400d45812b99d3daf102f957e0c933506075851c6894322"
+    },
+    {
+      "path": "admin/api/deploy.php",
+      "git_sha": "6a44c78af6b66271d2a934990859cb5662c899cd",
+      "sha256": "d38d5eb681c58d7ece780afa759758485d9496b93cef284f824c6690caf8ac4e"
+    },
+    {
+      "path": "admin/api/dot.php",
+      "git_sha": "7f76a427ada7c93de65cc107ab1f34ad038162dc",
+      "sha256": "2ba6334180e76df638d01f14e010fcaaebf2cfd881bb1b364d7d99fbfab6a289"
+    },
+    {
+      "path": "admin/api/google-business-oauth.php",
+      "git_sha": "452080cae6bc2d4152bd08f2e58e3024d194d775",
+      "sha256": "13316605709b45ca2e654f61242c9c15126fd08e2b9a66363fc70d95bfc87b0e"
+    },
+    {
+      "path": "admin/api/live.php",
+      "git_sha": "b4e4b3ccc715e75e10b69bf6d05ba157e6053952",
+      "sha256": "dbb745affdad8e791d4113236753c32d52b6da4f2441c57f545b76d796963f96"
+    },
+    {
+      "path": "admin/api/mercado-pago-webhook.php",
+      "git_sha": "6b885dfad05960883e43e1d47b79057d279c1104",
+      "sha256": "7467074628359c590f69c97b6a85d5d2ee2d9c0eabc0be684b1f14478fc1934d"
+    },
+    {
+      "path": "admin/api/prospector-inbound.php",
+      "git_sha": "28e33b2d561cf47a365cb1c177784d18bcacc97d",
+      "sha256": "8b8576176dd7345921d21e5ea31905d4ca57556ece65a9cb36d6ab855df057f6"
+    },
+    {
+      "path": "admin/api/prospector-mail-accounts.php",
+      "git_sha": "0e2489ef7c0e233d987a6e58a4c3f2a25aacd8c2",
+      "sha256": "ce1d85a3496911637b8e8cfb58f8b0f1389036c1f02df03788a971eba14817c0"
+    },
+    {
+      "path": "admin/api/prospector-titan-bounce-import.php",
+      "git_sha": "0540d685f1265631103251e41d9b24eeebe2df5c",
+      "sha256": "b67be6e3afb9fc74c659974c677ecc559b495fb291041cbe0aff92cc3af853b4"
+    },
+    {
+      "path": "admin/api/prospector.php",
+      "git_sha": "cf6f5356efa40a53ae35b3030127e038bd64bdcb",
+      "sha256": "5d902dae3c0134d92bc1622735a34ad54a3bcfc54809ca4ec93136d1882e0886"
+    },
+    {
+      "path": "admin/api/radar-video-progress.php",
+      "git_sha": "f7563cc805cc6942c21a30ed0df91b1e0e1bb658",
+      "sha256": "d779886d6ceec017bdf10e6f42cef637f08ef3334c40e3df726c7678454c0c5a"
+    },
+    {
+      "path": "admin/api/radar-video-source.php",
+      "git_sha": "33047f0c77fde4a55f1a16deda9804297224cf89",
+      "sha256": "31dab553e153492b57ceb2d988242d8ccc4b90f8b81c9bca264a205a85f78b69"
+    },
+    {
+      "path": "admin/api/site-intelligence-ask.php",
+      "git_sha": "cf6c9d4985590e70f7c86e900772e13dcdf9243c",
+      "sha256": "f6686b1d77d36f6f441024b2619d234ec1853b8b6b85218e672562ccfce731ae"
+    },
+    {
+      "path": "admin/api/site-intelligence-connection.php",
+      "git_sha": "256686b55d6aae127cd2f65881d20348f7dbb84d",
+      "sha256": "d54c2940b0a32f37c7d12b9d617311ae17046ff843011e8912f6a2540d4654ff"
+    },
+    {
+      "path": "admin/api/site-intelligence-corrections.php",
+      "git_sha": "2fd84c89fdb7317ba0282a48ce5ccc18c988d702",
+      "sha256": "c7735eb44ce80866fa6d547a9e62e1a1d16f0240b0a9ebda63b502aa2412a77b"
+    },
+    {
+      "path": "admin/api/site-intelligence-export.php",
+      "git_sha": "2d4fce62887ce8f858a9651d945198f8a730a5de",
+      "sha256": "04896a905e38e270d2c1bcee05270347092b6c4290550bd4f4c6b22ce5d3971f"
+    },
+    {
+      "path": "admin/api/site-intelligence-fix.php",
+      "git_sha": "180db345ad31ce51499fdf3d0690cb2e5354efe4",
+      "sha256": "5b576daf033edf87c7f36be4e6e7463094e2fbff086a15e16ccbfb5a1c4eecbd"
+    },
+    {
+      "path": "admin/api/site-intelligence-progress.php",
+      "git_sha": "44d01be6a8ca14705a369c2f0f23a10240a7344f",
+      "sha256": "9f7d294f4e487b2d8ceadd2024714c8bc19d12cf80f34d1e75d2f957eeb92190"
+    },
+    {
+      "path": "admin/api/site-intelligence.php",
+      "git_sha": "6426602cf4be0fcf6ddd2a7d16e38df9917a13d6",
+      "sha256": "e7fb3581bf326f7de94b8339587f2e5955d5c64fd8bbde1627fbf45456e778aa"
+    },
+    {
+      "path": "admin/api/social-status.php",
+      "git_sha": "25f073325fe2e937e596d5a3c22bb0fce85ff2e3",
+      "sha256": "ee83a97e5cccd8b6c617564b3e3c473816443aa033a53c1a8df2a9f4d8ebf90d"
+    },
+    {
+      "path": "admin/api/social-youtube-oauth.php",
+      "git_sha": "588a74f284094527dcc26674bfdb5593266a72de",
+      "sha256": "aba366c768e5c8a33253f6e294c5df6839fdf7d70db0007f7b673c17e9c88140"
+    },
+    {
+      "path": "admin/api/whatsapp-onboard.php",
+      "git_sha": "1ccf8c0fca509b18921fc72d6152968ef5e8c9db",
+      "sha256": "6f4691423a9ff8b9d0a77ec2ba8fa37edde92664499f5ef4146ca1b7f81e2596"
+    },
+    {
+      "path": "admin/api/whatsapp.php",
+      "git_sha": "0cb925494b12bab1b61308132936dc3fdfa6a33c",
+      "sha256": "a791f6da7b602b39efda72d85ec7d09d56e42bbbc8db983dc6fb7d23988f3d08"
+    },
+    {
+      "path": "admin/app/ai_router.php",
+      "git_sha": "53757e47f9e214bf008aa154ad63d8d8e04c7880",
+      "sha256": "6d82e6f8303993f02fdb042ceed0553ba65e74864df6cbf285bcdf516ba80990"
+    },
+    {
+      "path": "admin/app/analytics.php",
+      "git_sha": "19f628541057e25df355d831df93050e699e1fdc",
+      "sha256": "8cd1d77703add60eec4d009c07dbfb71261c0468ad4eeb351ae0915536553f49"
+    },
+    {
+      "path": "admin/app/autopilot.php",
+      "git_sha": "775d8960de877a6ec61c0516855793aa1bcc0382",
+      "sha256": "534c6b0b68ee7adb851cb84714d4b7fa0195929fe51ffaad9aafb7e8e28a63cc"
+    },
+    {
+      "path": "admin/app/billing.php",
+      "git_sha": "65c226827cc751e71f99b42ad76cf2f3cb7baff3",
+      "sha256": "d7665d22998e6aa7744f4504c696169293a341fc259a6a822871e6d9f2040312"
+    },
+    {
+      "path": "admin/app/conversions_dashboard.php",
+      "git_sha": "2a639f6204631d7c83d5ec26d2d28b4e6279429e",
+      "sha256": "a959150238aa25e9c176228e6fbc56d8731ecf0b16159a8628f761117c4c459a"
+    },
+    {
+      "path": "admin/app/core.php",
+      "git_sha": "45db8b1c718b45a4073987afc2a93779b238f810",
+      "sha256": "3095a08ad79f5b774356bd86326b333b292d202920430fdcba106978e80ab304"
+    },
+    {
+      "path": "admin/app/deploy_center.php",
+      "git_sha": "d483a9fac78d25859804901e2d18a2becc9c874a",
+      "sha256": "142870d0cc29f4fb5f4dcb5cd50ce474025eba90b1d909197d029156d049eb41"
+    },
+    {
+      "path": "admin/app/deploy_host_audit.php",
+      "git_sha": "25c039dc195c1831318a021005b473ee45927f10",
+      "sha256": "aa0b46b0be32e5ddd988bca30bf91e4f809e278d0a6f601703d59482a3fdc73f"
+    },
+    {
+      "path": "admin/app/deploy_public_archive.php",
+      "git_sha": "1d59fd1e01943a244db3ee4f643e932665cc9899",
+      "sha256": "f9efd744a6120082cb033bc1906be64c91dbcc7b57f47967c99a4298110ddfc8"
+    },
+    {
+      "path": "admin/app/deploy_runtime_preflight.php",
+      "git_sha": "35b811d30e153a77ae9724840277f2b91f7a8a13",
+      "sha256": "dba79dccf746786a5307c7e3b892a8d5d1443b9a50edfc0d52d0664282ace061"
+    },
+    {
+      "path": "admin/app/diagnostic_finance_plans.php",
+      "git_sha": "45bcaf983564246ae315740bf6f81b04a7811fbd",
+      "sha256": "e6ca8c8ab9f1fc63d81d3f363700b3ce1d6ef17e63113af844293743e46451af"
+    },
+    {
+      "path": "admin/app/diagnostic_sales.php",
+      "git_sha": "bf7dd16088e8a93eaf0da15cd091a90c2b4cab08",
+      "sha256": "e1a5f13a2f42d1df6b51e288bb0ccb6447bcb1c40a18dc2cd3a64bb213f222d9"
+    },
+    {
+      "path": "admin/app/dot_agent.php",
+      "git_sha": "5b65a229bb457305f89e68ffce75381b2c0a4d7f",
+      "sha256": "83192863c4d73c2a9f552c8fe98da0646c222082d4ef5929fa42681879901960"
+    },
+    {
+      "path": "admin/app/dot_dispatcher.php",
+      "git_sha": "33cee4055c8fe83cd412ec242197eeaf178e153a",
+      "sha256": "6a4291c3329f0969b4beee7ac680901726d3397cac9d0204b74e515df31753fb"
+    },
+    {
+      "path": "admin/app/editorial_engine.php",
+      "git_sha": "bcb67b6d14b60411977eab79850a8708d858271b",
+      "sha256": "e98cd3c54b11e1134c15692408bb34b194c004243a1e93d492d72dddad508fef"
+    },
+    {
+      "path": "admin/app/executions.php",
+      "git_sha": "2cfde57776ab8e0a305c87a43609f046f84a6075",
+      "sha256": "a2c98d2fb212122ee8d3b157ecc11273cdf9a59bcae10717432b778f018ebd78"
+    },
+    {
+      "path": "admin/app/expenses.php",
+      "git_sha": "03ef4e6243d29782424e12941c52e0050450e983",
+      "sha256": "343c7119f43c9e028f1d41853b9ed64cc53a4d5f2ebf93d96e991bf7aa6d9e60"
+    },
+    {
+      "path": "admin/app/finance_communications.php",
+      "git_sha": "c07b8dbf87fd916e00bf6af8b809a68756fc62d7",
+      "sha256": "d3213b496525f45a579da3a347bf223455d37c4ca090f4b03882cfdaae3610c2"
+    },
+    {
+      "path": "admin/app/finance_documents.php",
+      "git_sha": "451df79062032bc2b3327694f512cf760d26aa85",
+      "sha256": "63661d034474de69c4af72d03f7d0e4b2f33fde41dfa0b69be7c52d8d4ac0410"
+    },
+    {
+      "path": "admin/app/finance_email_center.php",
+      "git_sha": "b950e9cd1f4de33a2fccd66d602b700fe03c16db",
+      "sha256": "3eee58c745374e41da8fabd40bef193e9e4c9c7a2125e6ac9187bdea943c8183"
+    },
+    {
+      "path": "admin/app/finance_email_center_view.php",
+      "git_sha": "61626d0dd815924f7687844978f0760c8de0d676",
+      "sha256": "959cb60da4d4758020856196141b4d906e1d31b9c941784815435eb9178c1efd"
+    },
+    {
+      "path": "admin/app/finance_lab.php",
+      "git_sha": "6d7d2114a3ddf857de8e5ef31e9e4d680bf85634",
+      "sha256": "852aece4da5f6218e0f82e29dc83d97a2da0389de435058ef70872970ac97904"
+    },
+    {
+      "path": "admin/app/finance_mailbox.php",
+      "git_sha": "9a221b8c396a3d426b15c90008b971c572f473c9",
+      "sha256": "e7f40a7e2179588970bb2d9d5b376b277338afb3a5c9f832cfee6cd0e184293a"
+    },
+    {
+      "path": "admin/app/finance_mailbox_view.php",
+      "git_sha": "ec98e0404d6eb82ba0c0cd38b0b869a4b5859da7",
+      "sha256": "56e8660684f93beb917f12195dbec94b4b66197c592f020f3c9499153b40c14a"
+    },
+    {
+      "path": "admin/app/finance_mailer.php",
+      "git_sha": "670764179766bf124ae8cf98270348e3b15c48c5",
+      "sha256": "b55d0ad3ccfd029a24eb46c1e0f8a8559305b542746ccb1c1db322c0a168a413"
+    },
+    {
+      "path": "admin/app/finance_mercado_pago.php",
+      "git_sha": "ff31c68150f4867c8a0afc4d02ebb252863a0d99",
+      "sha256": "22cfb6546edb1481e9fb8634f70db9730d0d3f0943208b3c892a6e3d55e010fc"
+    },
+    {
+      "path": "admin/app/finance_payment_allocation.php",
+      "git_sha": "6a63e8b96684e08fd494af9c7030db2afc166a01",
+      "sha256": "38a6e137b19299ea6429f37256e773521dead6efdee2f2334cc0c720e7f0fed1"
+    },
+    {
+      "path": "admin/app/finance_pdf.php",
+      "git_sha": "d2dc7eb01dd13f69e3e9933a81fa3579129c6a9e",
+      "sha256": "ddb6235517da965ecfa36a7088acbc1d869478b59131cf722b12ccc4abdcf3f9"
+    },
+    {
+      "path": "admin/app/gemini.php",
+      "git_sha": "f7bcf23aaea611535518c24c66a933efdcb3ca44",
+      "sha256": "b6226c825cf20534b2dbeb1cbc3e0108c87111e7d94186107ea36e640ae76eca"
+    },
+    {
+      "path": "admin/app/geo.php",
+      "git_sha": "f8fd9beccd27679f238701198a9199d8b46cfe7c",
+      "sha256": "9c121285bf671ed59fa3f51fba7aac3030e129eb380fcc2d40826aa75750cfc1"
+    },
+    {
+      "path": "admin/app/google_ads_intelligence.php",
+      "git_sha": "d60e73683ee2b10a108e54dc44e0e74a41d484d7",
+      "sha256": "0cd8b9ccc86637644f18e1c1a604156b8f1d163b559a9294627bcbeffaaea298"
+    },
+    {
+      "path": "admin/app/google_ads_view.php",
+      "git_sha": "fc0217af7ac00aaca675b9ca91b62cae7c4237d6",
+      "sha256": "c0e15693f90d1b49e8b15b339bc621c665b16463166af312d466b60299878e20"
+    },
+    {
+      "path": "admin/app/google_business.php",
+      "git_sha": "6699b1dc0e0092a6d89812968a0949cde5f74e74",
+      "sha256": "c444cba0a6ec99ad3115dff46be3a125786ddedf52bcc128688740837b3d23d4"
+    },
+    {
+      "path": "admin/app/indexation_intelligence.php",
+      "git_sha": "be2b201ca7ebbe35f5388604330185a53e6e4ea6",
+      "sha256": "f63aef9dd11a9910936c67371fbec53b120a72a8c50a2b15bb299f89efb6f386"
+    },
+    {
+      "path": "admin/app/intelligence_ops.php",
+      "git_sha": "91a11e79c4efb51a0d7fea06716a8ef2e3365ddb",
+      "sha256": "646c1007c7c7979110535ff9c2dd431a095b37aa800cdb4683b3a1d79cebdb2d"
+    },
+    {
+      "path": "admin/app/interest_dashboard.php",
+      "git_sha": "8a1b205a33f1d4f5efa0fa9a168be32caf16f7ff",
+      "sha256": "ec41b1c569d999b6ce23a08babb029a71496d25f97b0c18b147405e79a45c26d"
+    },
+    {
+      "path": "admin/app/leads_crm.php",
+      "git_sha": "5f7ab158c0083b2d787fe4294ddbaa07b0939ac5",
+      "sha256": "9dde02f4ae3b3fecd97a2cb6202f94938a1bef561219b5b6d4710c43d03fe65e"
+    },
+    {
+      "path": "admin/app/live_ops.php",
+      "git_sha": "a91070af412b1a956cd201689669c9dd5be02c3b",
+      "sha256": "d9cf4ea7c77407adc0241e008aef638d2f8ba4b74518b3e14f653102ae7c40f8"
+    },
+    {
+      "path": "admin/app/migrations.php",
+      "git_sha": "19513291a2963fa1c31c2ac504ae131b527f1dfc",
+      "sha256": "d7a47df2d3a89dbcff16ac7c1d421431b86d7f427f626b894e5d6e2dc5bbeae4"
+    },
+    {
+      "path": "admin/app/operations.php",
+      "git_sha": "da04b03db0187119323479a393e1e3edf8973745",
+      "sha256": "a489e0d3399d3d4b21fb2b362162c88f83a8a4fb79e8118d463895acd8295541"
+    },
+    {
+      "path": "admin/app/pavibem_automerge.php",
+      "git_sha": "e3fab2b84fcd8fee35e2f3e9b0b4c4c55fed9ecd",
+      "sha256": "ba403a8220462558e0284c0b9a6bc2fb7f8482f8a998b18f4ca02f4d793a2341"
+    },
+    {
+      "path": "admin/app/pavibem_batch.php",
+      "git_sha": "1969a51a776528302149c750919723ca538196e6",
+      "sha256": "3d7bf533ae2ba293bcc9068c1458f9178e63ffc16f67dd515a8cffe35aabe67f"
+    },
+    {
+      "path": "admin/app/pavibem_calendar.php",
+      "git_sha": "a1f11fa338867549cb256ba672404d7be67dba00",
+      "sha256": "c796e23f7a5a8f9c74273818ae5275a447c10bf4d6aa6c718462bcab8b186f24"
+    },
+    {
+      "path": "admin/app/pavibem_consolidated.php",
+      "git_sha": "24e5dba9fde102cdefa43ef8dc52d70e280981c0",
+      "sha256": "54f0e2ee05a1ad6db67e52469423eb8fae02091307a68e172d27bb783b0bdf5b"
+    },
+    {
+      "path": "admin/app/pavibem_diarias.php",
+      "git_sha": "c6501e8b62ccae0f23e5921f923eb46f2b4d553c",
+      "sha256": "c592466edcf230a5692ad73d4e26efee9a52a63716003d17072dffdb891b763d"
+    },
+    {
+      "path": "admin/app/pavibem_duplicates.php",
+      "git_sha": "a39c9cdcc37998eb03ba785ae43587e4529f57ed",
+      "sha256": "09201892dde9e6475633ee075fab1c2611cb50247f62bcea7857b9c7f8a3bb5c"
+    },
+    {
+      "path": "admin/app/pavibem_exports.php",
+      "git_sha": "67096d0ade3b87bc75b07fc3fd2a4f7780fef895",
+      "sha256": "a9907cf357d6b6f013dae82ef0c1b7ae2451fda0ec14277b68a7cb69d55e210f"
+    },
+    {
+      "path": "admin/app/pavibem_group_review.php",
+      "git_sha": "47ac8e5f204ff8abb5a8598b2fa7cf6f32ff2423",
+      "sha256": "5841d3db3889ea730a355b26c3d2263e2d0a61bc42e3c3d177f6e2f5e5bf94e4"
+    },
+    {
+      "path": "admin/app/pavibem_imports.php",
+      "git_sha": "ab833133fab5a69b730a84b9147c7a55442edf9e",
+      "sha256": "ba3263f831c3bc6a88b19e6569230db331b2538c933c8b1a79cc524c70816e45"
+    },
+    {
+      "path": "admin/app/pavibem_oneclick.php",
+      "git_sha": "04014999a6e7b4af3612222467c8d0616be36bf1",
+      "sha256": "78ad71398a9a9c8e3ddae7a9907891d78adb91a6c0ea3d9302d643a601c270bd"
+    },
+    {
+      "path": "admin/app/pavibem_recovery.php",
+      "git_sha": "21303b45fd106d1f29a00ae1f6f1a8e9e21722aa",
+      "sha256": "5959ef03e63a2863d5869add68f2bcc3d0a1ae3acf157766582b7a655a7ac2b9"
+    },
+    {
+      "path": "admin/app/pavibem_review_assist.php",
+      "git_sha": "eb4eedaf5d1228d0480b14fc054da24c3149e67a",
+      "sha256": "ef0c7c5e7c2036bfa25c7fc0e63fc6ea484f016aecaa545b6ea3323f5f59978b"
+    },
+    {
+      "path": "admin/app/pavibem_views.php",
+      "git_sha": "3e0306e04466557e73eec75fb8a0641ab25ecca9",
+      "sha256": "c0f6d84e2557f4a7c24611d2a09fc602c80a4466ca6ed62f79d853e8cd442875"
+    },
+    {
+      "path": "admin/app/pavibem_visual.php",
+      "git_sha": "9f10cd4683ed29d508ca9172f58c43e6cb799fab",
+      "sha256": "25e4ceea3537656c896db75a67b7ea46550295f21f1e88b1c7539f86d7d7a600"
+    },
+    {
+      "path": "admin/app/payment_portal.php",
+      "git_sha": "3727a8f997ec0f8778e98eacd07cce8cf480e8ef",
+      "sha256": "bdc53da29d2ecec08a8b4b05989723e788d1e47345498cc774b38f4e1a68de5b"
+    },
+    {
+      "path": "admin/app/prospector.php",
+      "git_sha": "5df9f383d8c620daadee2a5646b01c20bc6e3d40",
+      "sha256": "4eb44bfeeaa838c40e90437888533f91de0e78544ba36d51c860c2d149f110ac"
+    },
+    {
+      "path": "admin/app/prospector_agents/approach.php",
+      "git_sha": "b7e76295e863ff0511fd3f7e91b57d8a81145d11",
+      "sha256": "55f42d82e9334a14f5a6b7064dcf2b6803c6df7fcec1ac6213ce85967afad7fe"
+    },
+    {
+      "path": "admin/app/prospector_agents/approved_outreach.php",
+      "git_sha": "8d3b917c29611398d0854c37a166d7ab653c348c",
+      "sha256": "05e2d122fbf92b4d2f740d9163992ecfc15e8f18da530ad778e51079cd0a7076"
+    },
+    {
+      "path": "admin/app/prospector_agents/diagnosis.php",
+      "git_sha": "da40d63226c77b83265c1b451ad3e86b3ca942c3",
+      "sha256": "f7c1014f22ae1af55d122c59f2265a095a11f29291bdc19fae26b92bff1e0a36"
+    },
+    {
+      "path": "admin/app/prospector_agents/email.php",
+      "git_sha": "a94cce9cd89432dcd56d446ceb9473bd07c52434",
+      "sha256": "be423f9aad83e8df484674fa0a54dc961f9c4d2026aaa989d342a3bf4445b51d"
+    },
+    {
+      "path": "admin/app/prospector_agents/followup.php",
+      "git_sha": "7f8f30d796ae3b676d2bad96977f8831d07de59d",
+      "sha256": "a2a94b1d13c23fb23e94ddf70d13e144b52ce2b4d1839838f29afe69a8506324"
+    },
+    {
+      "path": "admin/app/prospector_agents/guardian.php",
+      "git_sha": "0f22281b22da3bb56dfa9870598f0774a56001f0",
+      "sha256": "232ddeb4c7fb85a7d0d30f4b9305c5782f06d56f793ce1665b6849fbe9fc0f7f"
+    },
+    {
+      "path": "admin/app/prospector_agents/hunter.php",
+      "git_sha": "02c7b5b7ae75795f3077ff7615a2026f8fb6a697",
+      "sha256": "96ba97fbb977066178ec80bb40255947262a34ce1716aaa8d66f5bfcd1440433"
+    },
+    {
+      "path": "admin/app/prospector_agents/inbound_reader.php",
+      "git_sha": "3c3b5caa1321f41085791e6b1c63a6d8ee49677d",
+      "sha256": "b5e447981b2c501e7bb1f284637f68ab17afb4fd2061499b1713c6946b3f58e4"
+    },
+    {
+      "path": "admin/app/prospector_agents/opportunity.php",
+      "git_sha": "757c95b03f5f86e89c210d93b0fd5313918d8213",
+      "sha256": "463855414c70dfcff63460359437722d1b756dd8f0aacd8074169d8dee715de4"
+    },
+    {
+      "path": "admin/app/prospector_agents/orchestrator.php",
+      "git_sha": "7e8536e67367c9c784d4f38f97f169906747dfba",
+      "sha256": "9be3a9bc2f930bd0de2209a82ae7cf2ca1d8dbda853c5b7de3b6d39591cfb907"
+    },
+    {
+      "path": "admin/app/prospector_agents/portfolio.php",
+      "git_sha": "e16df146d9a820112d60cb15dc3e1b1883cc95e5",
+      "sha256": "eb40096d98b36aaa2ef733d6ffa2d5c3e4133c0681789b8a950498770de8b17f"
+    },
+    {
+      "path": "admin/app/prospector_agents/priority.php",
+      "git_sha": "def6ded6c64f3b66bfb4adb6fd1e78951b5a9958",
+      "sha256": "79a260bf0175663ad27e7ce6c160925bd003ac0f4a07d152f45c0553f66141bd"
+    },
+    {
+      "path": "admin/app/prospector_agents/qualifier.php",
+      "git_sha": "0c91af97853ffa8d6b357abf225f8cf292899ec0",
+      "sha256": "cc328b49fddb1c931e2747277ef99b48a9421e5b70e126a353f46d0e423d57ed"
+    },
+    {
+      "path": "admin/app/prospector_agents/registry.php",
+      "git_sha": "de85175425308e6d59c60d58997cf736392e3221",
+      "sha256": "f6135483c3157301d775a2a373257195d0e9c89833fdf298505aed8df5813ce5"
+    },
+    {
+      "path": "admin/app/prospector_agents/responses.php",
+      "git_sha": "3cf00d7be0deea098b18ca9cbe6b0dc84d93fb31",
+      "sha256": "e91fcc996241c0dbaa01bdfc64d7ec472c08fbb4dc46fa7fd77145de66ae08d2"
+    },
+    {
+      "path": "admin/app/prospector_agents/screening.php",
+      "git_sha": "dceebfc5f59662e83ec80ad2b5d8070de280ce9a",
+      "sha256": "57e706e18131a1f0c2a0ff9208c09c97fa5fb1697de58d6783526845aa71ab2b"
+    },
+    {
+      "path": "admin/app/prospector_agents/whatsapp.php",
+      "git_sha": "23e81c13a7f7d19e7d694c4c2754280afe262414",
+      "sha256": "611eea0d81404b7589c308f23f405b8c1a556328e77a105ecb2c9a79a2cb5e3e"
+    },
+    {
+      "path": "admin/app/prospector_autopilot.php",
+      "git_sha": "bf07bcb01b3476037d71c6447b6cf784286f3fb4",
+      "sha256": "2f8cccdab8c2b758c161942d13052ecc9f6d5f977005a8131cf776e5ecdd3956"
+    },
+    {
+      "path": "admin/app/prospector_delivery_readiness.php",
+      "git_sha": "82260d2806db5cc9df23bd7b014ea6d04288010d",
+      "sha256": "f789af99a69179c9c527e5455239774ae44a6215f2893585d4e1ac09e29b12d0"
+    },
+    {
+      "path": "admin/app/prospector_email_verification.php",
+      "git_sha": "e8c04cdac549fa5efad621cfa559713e3a487cff",
+      "sha256": "cf695e08ecc36368b4eb4b651d0a3b94dae5f0303292bd81ca318a229ef2acff"
+    },
+    {
+      "path": "admin/app/prospector_flow_health.php",
+      "git_sha": "d743c0f1d918b9a77736d5599637687ef32d3728",
+      "sha256": "10120308453ea35417fb23440469f38900ca76c6c7f28b857360d08d706a020f"
+    },
+    {
+      "path": "admin/app/prospector_intelligence.php",
+      "git_sha": "c8708808a723ef68a215b0590f0bb8269a980b75",
+      "sha256": "3dae64aad6199cdf0570c1da02aa99d45b8e5cec6ef27233dd6de6728cf87687"
+    },
+    {
+      "path": "admin/app/prospector_local_intelligence.php",
+      "git_sha": "81ae894e95e0c2a1e4b305a486f054923bf72034",
+      "sha256": "3744188570255e550d5efa235a72a0a5472ac6545bd07a88d5166c3d2dd024a6"
+    },
+    {
+      "path": "admin/app/prospector_mail_accounts.php",
+      "git_sha": "75286670de3cfcc2019e90ff24fc4d2c673b1184",
+      "sha256": "df465bee0183b7b3dd84d14d58c5161a4319cb83c46fb4f22350431a0c4e6ae1"
+    },
+    {
+      "path": "admin/app/prospector_mail_async.php",
+      "git_sha": "33e0fb1393411ff496ef960294227cb1f754b2d7",
+      "sha256": "41546ee11c9d2565deb95ff97397d8ecede4ce7215f056c7da7919231ebb187b"
+    },
+    {
+      "path": "admin/app/prospector_mail_intelligence.php",
+      "git_sha": "0bd41d0557d1bc4cf40103c039d47e69a771d351",
+      "sha256": "1c7a3c6cfb8625d0f1328a13cda22cc374361e78455e5437f54aa7d3d500e105"
+    },
+    {
+      "path": "admin/app/prospector_modules.php",
+      "git_sha": "0ce533c77a16978f177ab599c1eec459bedd5a1d",
+      "sha256": "d874beda98ad155d457e9fc013a454ccbb01943ab407846230cac5a40d1da852"
+    },
+    {
+      "path": "admin/app/prospector_niche_relevance.php",
+      "git_sha": "5c63dd51db28d03814ffd59c67895fc602cc13d3",
+      "sha256": "0a28a914b607a9da7ead02196349604023415a6f4db47a71f9a87babae99de7b"
+    },
+    {
+      "path": "admin/app/prospector_outreach_audit.php",
+      "git_sha": "8795ac0b451d74719c112e8af74a6b8bf0649e1a",
+      "sha256": "23fa58401a15bf6df457cdf3871cbd4ccfdbeadd83acac5b76ae9afa7de2c55d"
+    },
+    {
+      "path": "admin/app/prospector_overture.php",
+      "git_sha": "1f111662a776cf93525a611f076fc4ec60261681",
+      "sha256": "40c6eb036f87cc0155266f9051b27c90d17557d3b65b5d91fd61c21574b2ad18"
+    },
+    {
+      "path": "admin/app/prospector_pipeline_views.php",
+      "git_sha": "c20bf3a0729915008780134b5f2447880ea08fa2",
+      "sha256": "a0900b8f0895650bd001bcb6bf08d2c90fbbb2c27245dcaedce86a2d3249f5bb"
+    },
+    {
+      "path": "admin/app/prospector_relationship.php",
+      "git_sha": "13f5da30ac738c9698191241b53364863c30799f",
+      "sha256": "17923e90e604a2ad62b15c32d303e3302646d34928731fb9a4409a3da1560a82"
+    },
+    {
+      "path": "admin/app/prospector_relationship_views.php",
+      "git_sha": "f399c66d87ebdedcdf3d4ad880dfbb5b2d92e301",
+      "sha256": "6ff6b8d6e5a88901d474fa0acadea4119c6fa7a846a26b6554a20f8a98ed300b"
+    },
+    {
+      "path": "admin/app/prospector_safe_reset.php",
+      "git_sha": "6c6a463815a24d064cbd47bfc19ca126c98beba7",
+      "sha256": "58cbb3d5d814ddf1f4e17b4e10f30b2587eb31ac644175bef213d31d5c717d96"
+    },
+    {
+      "path": "admin/app/prospector_safe_restart.php",
+      "git_sha": "487da0940673cfb35d81327b6a93bbcbe80ba158",
+      "sha256": "d7b4e2fb9f86044ea1290b54f3f59b043d5065cc3762340b5cb4efe63ecadb9a"
+    },
+    {
+      "path": "admin/app/prospector_smtp_test.php",
+      "git_sha": "de8155e614fd9a46ff7160920d68dcaef9816201",
+      "sha256": "16bab6d34db801568beff9c01acd1ddd7bf8809def7da1137d91f6c0acd2e0ec"
+    },
+    {
+      "path": "admin/app/prospector_titan_bounce_import.php",
+      "git_sha": "c3d58e8bc22066498d03eba5fadda7e743048695",
+      "sha256": "ec9de6e3181e0b0bd33be44c66e4ec8338b50ed690e6ce97a7af1cecae5d558a"
+    },
+    {
+      "path": "admin/app/prospector_verifalia.php",
+      "git_sha": "31d7c3712bd2eaf341f7b5a79e63d00d47fde552",
+      "sha256": "cdd56f88c96effcf66193168a41523b87a1fb70fa6a418c6b8e145b269a1c8f9"
+    },
+    {
+      "path": "admin/app/radar.php",
+      "git_sha": "f678be394ab04338a0c04ae40f6bf3187c4d7ad3",
+      "sha256": "6f356d291e9ff81b2f5dab7f6825320d6a2073d9201086891957dac88dbf7e50"
+    },
+    {
+      "path": "admin/app/radar_editorial.php",
+      "git_sha": "4b0d148dc311122b876c748c4b603c1f7af33935",
+      "sha256": "1a55128a9dec9ff6968adec483a3e6220aa763e2d821d4e521548ce36f49b012"
+    },
+    {
+      "path": "admin/app/radar_images.php",
+      "git_sha": "ad71e06c73f4a1dd143ddcea59898f1eb8edbaf6",
+      "sha256": "2c30267e658b3683c985669de13c158da72f40693ca05a528dfd01c1dac85bec"
+    },
+    {
+      "path": "admin/app/radar_social.php",
+      "git_sha": "2f22020eab001ab8ee252a67db501fdcbeb59193",
+      "sha256": "57dd53db04e30fe28eff5e7010e14f8b5ad27961b9198d0345a51424685dbffd"
+    },
+    {
+      "path": "admin/app/radar_video.php",
+      "git_sha": "a860e9663b873edbe5587122db654739ffc1affc",
+      "sha256": "61866f52ee062fa6668b3f90bb332b7e7d6f13eca81c29cf04061c3f1e53e293"
+    },
+    {
+      "path": "admin/app/search_console.php",
+      "git_sha": "953ae1cf94e725d35d39ab92227cf0b93f4f0386",
+      "sha256": "d4d6c1859072d59e2c0c1b4a8b79fd97e9ad9001897c320a56c38ee4b4310ed1"
+    },
+    {
+      "path": "admin/app/seo_engine.php",
+      "git_sha": "126d529644ed1ff66f0f74d70ae3cd630fbb6582",
+      "sha256": "a9c44640c052af859c1b1fd1e397fa1b2131174cd6eff9e5dc198861db7cba5c"
+    },
+    {
+      "path": "admin/app/seo_infrastructure.php",
+      "git_sha": "72bcb08b8406934b78a96379c07d181c8a38c229",
+      "sha256": "939f85a5331cbc5f52513b1023cbbaa1541ae14ee01ebed764d27e3dd0dcd04d"
+    },
+    {
+      "path": "admin/app/seo_suggestion_guard.php",
+      "git_sha": "83c939e5665539ac8c74b8c1a679209a8a2a1733",
+      "sha256": "4e6478245f912a3cc5e7c67c571f303c24583079875390bb9b97a80e37321f35"
+    },
+    {
+      "path": "admin/app/site_intelligence.php",
+      "git_sha": "b43d52484d81b55c84cc1b6fc665540320702a34",
+      "sha256": "9f4f6dc160ae27240680158b64b243658b73ac7f7e0b242c6855f5e96bcbe486"
+    },
+    {
+      "path": "admin/app/site_intelligence_analytics.php",
+      "git_sha": "0c14b0d8ed6be695fb9d3553a8dc5429b6848079",
+      "sha256": "4faeff9f4bcdd3f7e613975067d4ee4128cf08d4f70cac59689516923ec1f198"
+    },
+    {
+      "path": "admin/app/site_intelligence_export.php",
+      "git_sha": "76ec7dd24f9b8797f9ffda7b5a1c7e999931d7f5",
+      "sha256": "c2007532024ff89f211b3fa8a2871faa62a785d60dc178f6d519d7942717cc4d"
+    },
+    {
+      "path": "admin/app/site_intelligence_local.php",
+      "git_sha": "800dc1c0bb82c1cb78300d2e2699a28fceba922f",
+      "sha256": "4d469bcd4d1632e78c940526864e686c9be0b8a6ccc1307457b82b9ac4f277d9"
+    },
+    {
+      "path": "admin/app/sitemap.php",
+      "git_sha": "51167e6558fc14089ac1d2b768e85a3f2919bc03",
+      "sha256": "66cb5a549f5e56aaa5adb90ace84c465aa48a69935ebdd56aec371491e20df92"
+    },
+    {
+      "path": "admin/app/social_image_autopilot.php",
+      "git_sha": "4d00f92f5774736b1f073e0ee54eab6f205eb2aa",
+      "sha256": "f5d02c01ddc84350963748942e3e9934403b24076bf9322ea024c209bca73aa2"
+    },
+    {
+      "path": "admin/app/social_media.php",
+      "git_sha": "3f064a70c8d2b1d5194aaff09b5ad71f18caa132",
+      "sha256": "93673ca6d7cd8645d05a7b2ca06f453e24cf76a18f42f7964fccad8907e950ea"
+    },
+    {
+      "path": "admin/app/social_media_library.php",
+      "git_sha": "b0a8bd981182125a8c11e6da3c9dbaba658b8bf8",
+      "sha256": "c4af5d9672a5219885ba62ae288ec08a197409372c1837b0f408823804164fff"
+    },
+    {
+      "path": "admin/app/social_youtube.php",
+      "git_sha": "7adfbb8f048fb9989be9bbb33f24d2415afabc14",
+      "sha256": "d7f35c75cd7423be4816e2e46573a1089e69a4f5d7b52811ff967d25cc8a097b"
+    },
+    {
+      "path": "admin/app/utm_manager.php",
+      "git_sha": "b58275159e1bb1ce7742210a0d83c1f04fa5a11f",
+      "sha256": "ae755e005c81702ee04399d3fd990d79b47655c10b67b90687582f40bb0cfa61"
+    },
+    {
+      "path": "admin/app/vendor/mailchecker/LICENSE.txt",
+      "git_sha": "d73cb1a70e1b22c4ded313baed6456a351425938",
+      "sha256": "6e83d66ead56e1efb163f11fe42b2a7915e8a4f15280d550531f99c9888af7db"
+    },
+    {
+      "path": "admin/app/vendor/mailchecker/MailChecker.php",
+      "git_sha": "059e6f85c6bb94af8f1fb7c62186cbb13287efd9",
+      "sha256": "496a2c31d69e7f89e2418a8f5c98766cfdca6aa8b38185cfdb203998818cc70c"
+    },
+    {
+      "path": "admin/app/vendor/mailchecker/blacklist.php",
+      "git_sha": "9497a4e6649e9136d79132994bd4a21c664ffe34",
+      "sha256": "a95c0a8eb3ca0e5e0a053dea18221f93391adf7955ba904344bfe1350c7301f0"
+    },
+    {
+      "path": "admin/app/vendor/mailchecker/blacklist_part_1.php",
+      "git_sha": "416cced9df8e2bcdec42dc55ac1fc38d486335ac",
+      "sha256": "b5476bd37628351474df1c5fabea5e87865ada8cb8ed9ee837a9395743705e97"
+    },
+    {
+      "path": "admin/app/vendor/mailchecker/blacklist_part_2.php",
+      "git_sha": "efa6cec4a85dbce40a29993ec3b972758ef9812c",
+      "sha256": "4e70562c322953b26285c3da55c3fb2c4b372a674b275b82293bb6634b024b1f"
+    },
+    {
+      "path": "admin/app/vendor/mailchecker/blacklist_part_3.php",
+      "git_sha": "2815f67161d506ad8f38b46858124e6282ec5321",
+      "sha256": "679c47bd51b46b6a8cf9e6ddcf8d79b3e9798529c9b1afd994c6f6539c37eeda"
+    },
+    {
+      "path": "admin/app/views.php",
+      "git_sha": "88b2855eb80301f965ba7e4d1e1d52094ced9013",
+      "sha256": "103f1cb3e92a21266514a0e1270c8ba9468458cdf4d697190261c68e6f68bf35"
+    },
+    {
+      "path": "admin/app/whatsapp.php",
+      "git_sha": "0674b4e56e818327733cd7a645ad38dbc5bd09be",
+      "sha256": "93194b4a41d6efd8ea632f7e695d35562263d04c0a832b51e9cfda15ee283ecc"
+    },
+    {
+      "path": "admin/app/worker_watchdog.php",
+      "git_sha": "a568578becf97e73d517d334af75308d2675e435",
+      "sha256": "358de52e1c1e66e2c526f059a04543b958352c8f002624892cbfcabade8cfa60"
+    },
+    {
+      "path": "admin/assets/THIRD_PARTY_NOTICES.txt",
+      "git_sha": "2151921cbbeb13f3862f64f573c121dabaec8889",
+      "sha256": "c89eaf5a3fd4811527b6ae57c1562be1fa391965e92f3d4a18cb9c921d26237e"
+    },
+    {
+      "path": "admin/assets/admin.css",
+      "git_sha": "bf56f9974bf13afcd1b422b61b9d91e9b7af3391",
+      "sha256": "914692c6566b3ec13b8ca5ec2d23dabc06ed133e6b78f1ca3b08c1aceb562907"
+    },
+    {
+      "path": "admin/assets/admin.js",
+      "git_sha": "8aa47ae3be8973b7a447633cad1b20d569231ffb",
+      "sha256": "ee78120d15fe2634ac017ccb664a05c12cb011e0bd3016fa798b5ef17730f3fd"
+    },
+    {
+      "path": "admin/assets/commercial.css",
+      "git_sha": "ceca1beea2943f358578966b91a771a9095b0bac",
+      "sha256": "1602f25508bb8f3d9481f19971bd186787c5e15ec39c49ac9ff5521d66f6ef7e"
+    },
+    {
+      "path": "admin/assets/dot-office-bootstrap.js",
+      "git_sha": "6292fab433f9b9aa481d1c01632f422a471959e9",
+      "sha256": "c31a575e05248c063753e2a6e1b2e948e68e1fc88f1916968f0e9878f3599483"
+    },
+    {
+      "path": "admin/assets/dot-office-duty.js",
+      "git_sha": "f0438c2221c8d588ad05fd138e62a4924e2e4356",
+      "sha256": "6558a5ce713eac35117d249e9173e9498eb460c9c73e449f3612a30738310dfd"
+    },
+    {
+      "path": "admin/assets/dot-office-engine.js",
+      "git_sha": "44f19c226a240f7be084d9f0c4b07df9d7d6a706",
+      "sha256": "d906416abc1a4a90d0aaa15736e517803416a28f7c9a16e27888f78aae51028a"
+    },
+    {
+      "path": "admin/assets/dot-office-engine3-behavior.js",
+      "git_sha": "2fd0925b0f00e06a66138b0b34f0de74f362fbd7",
+      "sha256": "ec6d239d1399bdcd97795be5e8bed135320728eb318b315bf4665149e7c1fe73"
+    },
+    {
+      "path": "admin/assets/dot-office-engine3-plan.js",
+      "git_sha": "89d7d898d9dd1f07d69d60248c7d46855336368a",
+      "sha256": "5d576db4c7d418cc6e8334236b900cf9bd977b92f22e0bdd096f9a0fd6775fd2"
+    },
+    {
+      "path": "admin/assets/dot-office-engine3.js",
+      "git_sha": "89e5996af6499bfc40c75e2a53918bf80f029c96",
+      "sha256": "d6e605239f21631bf58a8102a08bd61d27335c03ddfe7041cf5874ffc4352b45"
+    },
+    {
+      "path": "admin/assets/dot-office-living3d.js",
+      "git_sha": "ca95869b0f841813d0b13a4ca4f69f3085113fb2",
+      "sha256": "e0b47bd4e3b7c8957bffb26f56cf63e3b7e2c59935900cfefc64ed15e9bbb185"
+    },
+    {
+      "path": "admin/assets/dot-office-map.js",
+      "git_sha": "a1d8ebdcac6c1bc6f8b11d50426af9ae567e8e2d",
+      "sha256": "36939b0c5eb173c26e00dcbcf8d43d40148654ed5fb16eef31f8b99fb9db074e"
+    },
+    {
+      "path": "admin/assets/dot-office-navmesh.js",
+      "git_sha": "70d4a09a62b92bbec4c7e018a3ad79c5d5103209",
+      "sha256": "dea29078bfdfac8c0a7843a59679754e052b3402382d7f2f2907428612583f16"
+    },
+    {
+      "path": "admin/assets/dot-office-sim.js",
+      "git_sha": "13d232bf34052f509854e289d152aa45c310f7dc",
+      "sha256": "76fc7dcc8c9653e54e119b613aca5d9e38bc042778b0140f41e63e4c04cf7b9f"
+    },
+    {
+      "path": "admin/assets/dot-office-source-loader.js",
+      "git_sha": "8582a991cb402eabc3b8a6ef3e78bdd10675f2f6",
+      "sha256": "2b6356bc629d32d30a2c77bc3fcaffd47911c788ba9606a5eb13ee89ef8e9b99"
+    },
+    {
+      "path": "admin/assets/dot-office-teamday-kit.js",
+      "git_sha": "49dcc8ff9cf4ccf4c9df7fd6c0fb4e315304520c",
+      "sha256": "8b4fe806306960a0b008814f1e89939d60226b00cc2e41d7a582306ba6790882"
+    },
+    {
+      "path": "admin/assets/dot-office-three.js",
+      "git_sha": "88086590a7c4eda1c438e6c15a8286858d54e564",
+      "sha256": "f6402d314881d644134a422a7fef0a2203ac4990fabbc8efb2646232b57f5648"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/bookcaseopen.glb",
+      "git_sha": "9a0cce7691e94277f3409719e9e68c910c25aa2c",
+      "sha256": "750702218d68c062b15dfef6ab06a4014d1cfa8bd05f02e57c53b7e13bec157c"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/chairdesk.glb",
+      "git_sha": "131101f3dbc72f41ca624ddd77ce53d8bafea9ed",
+      "sha256": "46406619186034cbe92b19b79a5f1a8e3f442a17a70a7524ef2c0ad0f35095c6"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/computerscreen.glb",
+      "git_sha": "c509093d35ee40bb6791dde9ad8e9de4bc3348dd",
+      "sha256": "5942cbad29a2d2b956619569926e81d50a4174403d592fece6556e57632dc643"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/desk.glb",
+      "git_sha": "8ca187070cd666239ab1d93dda2e98105f7de776",
+      "sha256": "0164fe828f028b321730fb8c74502e353583f751be74da1682d42fff7d3c5a42"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/doorwayfront.glb",
+      "git_sha": "3cddbff68df597aa34c2ce91b1e5d01119af758c",
+      "sha256": "b5b8e4c14ee1f2ffa10ef5c69badc995ae6fbcc868abac240221c61b8c593b0e"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/kitchencoffeemachine.glb",
+      "git_sha": "f10641b44f34270570796a6115e524b53a4ecb71",
+      "sha256": "063f582c6fa0f00a9f24e3393dac2295491c4becdaf5513c893ab1a2826b6ec3"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/lamproundfloor.glb",
+      "git_sha": "69f7c9df4fb9e2fb327c59f3b20e8669faf7df0d",
+      "sha256": "50fe1b5b588edf15bfa9cc880f71a02a4fda6036350b24733d0ef4de5cc5e908"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/laptop.glb",
+      "git_sha": "5a30fe5caac134e2c14aa9ee50a258bc11e456ba",
+      "sha256": "5fa8a1f4a71ab8d82ef64da77a6973ffd350c6d4557516069a4ffd4bb8d808af"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/loungechair.glb",
+      "git_sha": "fb3537daa44d3fa6ae3d13344dff5e726c82df2f",
+      "sha256": "ddfe6bc4b3451bca61666d7b614552d6ed2a03d82fc76244b72ae3155874dc6c"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/loungesofa.glb",
+      "git_sha": "7761b15cc9d53b9cd5e28d5a5dc5eaea72a648a7",
+      "sha256": "1886b811c0d3ad0d8525a4fd43adf4112c497c8e0ed906f06877ca3517f4c7dd"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/plantsmall1.glb",
+      "git_sha": "6c64ddaef49e831446cf673d9d8c6c37e446928b",
+      "sha256": "2b9c022feb47be857b2c4fdc29f36522766ba9b70c578c31d7c05d71b4377d15"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/pottedplant.glb",
+      "git_sha": "774d659a2d2be3f9af3fea78e13b2f250fdbb262",
+      "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/rugrectangle.glb",
+      "git_sha": "2ca3bb1a8a54f863d782c62d2bcc32bb15c9a733",
+      "sha256": "a989d2d59c04e3071e0c90388b113a9a8f339ce1814ef984c51cb6dcd7c8e0eb"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/sidetabledrawers.glb",
+      "git_sha": "a801b290f9cd51a0dec7d5e0777ad839a727969d",
+      "sha256": "911145653c11b103b2c2e84f3d019205d1886186015c3b52aceddc3801ae8fdf"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/table.glb",
+      "git_sha": "8add1baf8a97bd813524a441c947a9e1457f4b13",
+      "sha256": "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/tablecoffee.glb",
+      "git_sha": "945caf455a089fcdd2dbe909db6f78326b9b4cc3",
+      "sha256": "e38bea760fbd514efbb75528d09b4752c91af44677bbb97e6d4386c263525179"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/televisionmodern.glb",
+      "git_sha": "f047576f3d77a469e59059b1ae0aa1cdbbae7d0f",
+      "sha256": "d89519ad0a5f28b5b0dccb0d83209dccf610cda959578238dd21bbf9e219cfc6"
+    },
+    {
+      "path": "admin/assets/dot-office/models/furniture/trashcan.glb",
+      "git_sha": "7c7d381cd693c9ffcc37a520750f5eb6de56f462",
+      "sha256": "e0ccc1fe50cbd05386477fdff527171d1cf7c0de2ba7ff3233f8d9561feb2561"
+    },
+    {
+      "path": "admin/assets/dot-office/models/human_female.bin",
+      "git_sha": "6e6507c85a4993e97d31f187b4d0715af300400d",
+      "sha256": "3a8220a485b33d05d879115a50697728b45a151781106033afb8b8c243fca208"
+    },
+    {
+      "path": "admin/assets/dot-office/models/human_female.gltf",
+      "git_sha": "6d8c00c0378ab8050d17b9d91d52640bfa2bd8dc",
+      "sha256": "5a7d7762cb86f61130993723314316dfaa3b675434f8340facb6e323b4f0a24d"
+    },
+    {
+      "path": "admin/assets/dot-office/models/human_male.bin",
+      "git_sha": "54309de6c6ccad823a8ced11056f4013b197b1c6",
+      "sha256": "459003f9745853ae562a85506a2b94dd56515c1f37728f9fa3d2ce1a3e4cd92f"
+    },
+    {
+      "path": "admin/assets/dot-office/models/human_male.gltf",
+      "git_sha": "578dc7cf712cd124f4a132c753c26901bacbb287",
+      "sha256": "ea46e0d9d474a3412da461c76c0c7fc04cf3d825a516f19acf792f57d739ca26"
+    },
+    {
+      "path": "admin/assets/expenses.css",
+      "git_sha": "2f5c99b32fb07619a69915aea1c84bd7f7902c2f",
+      "sha256": "ea88ba8b0f6791faa9a2cd0ba3837f17c9ccc27e4e3339641d663473764a7bc7"
+    },
+    {
+      "path": "admin/assets/expenses.js",
+      "git_sha": "72f0a7605fb27dc94a06c615ce76e9b351aa8258",
+      "sha256": "8c964ce0ad1d3c91ea6c1e2bf6342726c33d67b3bd422c0919f7efa2004c2ff3"
+    },
+    {
+      "path": "admin/assets/finance-email-center.css",
+      "git_sha": "0ed9195418d688903e85a62f0db235263a19ff26",
+      "sha256": "4ec4b33b6d58ca663e6b37209ae4b1087f0e464ee52e915a81ab7e88b4661224"
+    },
+    {
+      "path": "admin/assets/finance-lab.css",
+      "git_sha": "2c5507b9c642eab1ab6ea17ce71d7b3c4ec4c4ef",
+      "sha256": "9908e5569314a643295aada616365e9f44e8064d4666b650dca86b73eadb99d2"
+    },
+    {
+      "path": "admin/assets/finance-lab.js",
+      "git_sha": "37d11297fd9a0a1a7b02fe828d9c1d18218febe8",
+      "sha256": "53fd5aa4b97b763c2e619b4e24c41474b30cc60ffc2b2feebe4b2a59b8f027fd"
+    },
+    {
+      "path": "admin/assets/marketing.css",
+      "git_sha": "52291a4ecb13f94cbbece91d1bb027151b1be494",
+      "sha256": "109def5aba3408453cd8751189964ebafb0382a2b6888c7e72171fe95f4c74ab"
+    },
+    {
+      "path": "admin/assets/marketing.js",
+      "git_sha": "7ada0ec445bd89bbcf2d433bce5ac9166073d904",
+      "sha256": "e1b6d51ee87e4451969b534bffc522f3194e8a23c4943d510d9271acef0abc3b"
+    },
+    {
+      "path": "admin/assets/pavibem.css",
+      "git_sha": "dd81f0f1e433cbc5adc48055c2f17677ddac9d85",
+      "sha256": "405858d9838262c5480704237ae145716b24af0b0bef5f8a173bd29175fd8947"
+    },
+    {
+      "path": "admin/assets/pavibem.js",
+      "git_sha": "3efb49e6bbdd8d78c5349099aa9667364ede46a7",
+      "sha256": "76da7551c0683f4d0a29f38b6ac28267922fc73cbfed353c493e3ff8f38d7b87"
+    },
+    {
+      "path": "admin/assets/payment-portal.css",
+      "git_sha": "180d608f4174fb0230cb4ea807f1e4c0bacc72dc",
+      "sha256": "6161c5ef88bcee37f3846b3323c5004a30ac4ed8ff06d4135587b9529185cdec"
+    },
+    {
+      "path": "admin/assets/payment-portal.js",
+      "git_sha": "99a44f36c2a91087e8ef2b7b489e135ea8ab2887",
+      "sha256": "426e3817fb4f372ef64ce839c3ef5d12c6ef8287ca19f24fdf72bca6f5b5e1a3"
+    },
+    {
+      "path": "admin/assets/prospector-inbound.js",
+      "git_sha": "78c5e858c27debf0fbe34f179e2ffda9089e8088",
+      "sha256": "aaf50db670c32c991c449381210a5b7e6a20b71baf1de76b6bc22beb70aedeae"
+    },
+    {
+      "path": "admin/assets/prospector-mail-accounts.js",
+      "git_sha": "9b6105ac7625bffea89576903ba79ed864532632",
+      "sha256": "1b6c04bd53d1a74501de6e3cc8a116d5faf5f6e6e000742dd3170375f7df6253"
+    },
+    {
+      "path": "admin/assets/prospector.css",
+      "git_sha": "0c8dd6035be53640261b907a5682ca148e098093",
+      "sha256": "df52e2cedb67035c9e4daebe7a180b55a1e66387fc6568d260950066fa58b287"
+    },
+    {
+      "path": "admin/assets/prospector.js",
+      "git_sha": "4e7450e007fa06329e61058e7d14ad7fffe8cf72",
+      "sha256": "c75222993edd1a208af548b1d0e4083e5fb00b8f233defaf66b610a3cb38b000"
+    },
+    {
+      "path": "admin/assets/seo-suggestions.css",
+      "git_sha": "1d55dc8c5e3ac45d3cfaf148ba8e63543ea469ef",
+      "sha256": "36055949c69a8e995c35e9e1a17226ebee937715b90efa43b2b1a66f3c9c2ef7"
+    },
+    {
+      "path": "admin/assets/site-intelligence.css",
+      "git_sha": "b4143872a6f81b40622bcf235de90cfe16d2f884",
+      "sha256": "e8c64ce3b2df73f8e33212934bc38bd3267715440625a22d6ec5fadf0eea5a8c"
+    },
+    {
+      "path": "admin/assets/site-intelligence.js",
+      "git_sha": "c2a14b36eb901f3e57f852f983a6de8830be2f00",
+      "sha256": "60bdfee2746bd277666a47481ed9eac479fde52cef555f37cc46fc155cf25472"
+    },
+    {
+      "path": "admin/assets/theme-init.js",
+      "git_sha": "2149b127cc9a25af956adef0b3f0232b8f8c6233",
+      "sha256": "ddac0179cf22c569988829dbcff21778e7cd15dba5021bc12cb2bba4e5331e3b"
+    },
+    {
+      "path": "admin/assets/themes.css",
+      "git_sha": "591db6b0377ef1cbecdf0c56905760ba6ff4d8b5",
+      "sha256": "a30b11274ad8a8eb2a71098ade6f74fb90ed3cfecc67200113fa409db4fa91ca"
+    },
+    {
+      "path": "admin/billing-document.php",
+      "git_sha": "a90a1f46d6bebd094236153ac41c9af6bf38da67",
+      "sha256": "d00ba1807d407be5adf3535c40daaf2cb6eac01f729b4ca316fbd4ce0d62c997"
+    },
+    {
+      "path": "admin/billing-email.php",
+      "git_sha": "03924754aaf08cc0dde2b9c7eb091229260def2f",
+      "sha256": "83f7bb6090d123a245bc4713b23f1b2ed21ba8e038c8838669afef5aedc0c62d"
+    },
+    {
+      "path": "admin/billing-lab.php",
+      "git_sha": "b0ba4d7bff7cb96f539585d2de6fae2b8ccab29b",
+      "sha256": "5d008d668e814cd809b89c8252c6e9f629a469907de601ab4a219b25fa5fe918"
+    },
+    {
+      "path": "admin/billing-proof.php",
+      "git_sha": "fe1cac83e5d62f8efa67b7ef77b0149d09957424",
+      "sha256": "151e6e5eb06804121c046d61ab85410332f8de690e50240b4afdcec4cb7357d8"
+    },
+    {
+      "path": "admin/editorial-preview.php",
+      "git_sha": "e9d3336fcf5c13a317bab3483f34e1f7a6a62b8f",
+      "sha256": "3a91aa9169c2f92616e4c208e1597a4c986009dbc6a86d77ff89564168afd17f"
+    },
+    {
+      "path": "admin/index.php",
+      "git_sha": "f02f25241e1e7898ef25fe212010731f1d976c1e",
+      "sha256": "194dac9c582b13e2785889ad10df3f2e090d38288c6a84c9c0ea7c904608cbd1"
+    },
+    {
+      "path": "admin/install/index.php",
+      "git_sha": "f4041621fff5e468bdf78ea1d302ccb3862c10b5",
+      "sha256": "c9f08f27d3a1712ab0cc1c87abe3d27324f20aa51ed9d968771b87e48c53be8b"
+    },
+    {
+      "path": "admin/oauth/google-ads.php",
+      "git_sha": "70663620e8ec2d4a433594d74d5c52029b5c981d",
+      "sha256": "fe1edb3a3752517c541ea478b515ed6f82051cf116f0a93eaf30d9ac70b86eca"
+    },
+    {
+      "path": "admin/oauth/google-business.php",
+      "git_sha": "437cdb3d84b08ea613fd4e14874533d25c92d404",
+      "sha256": "89ad2483110512266217bed213de78341a6993dce28c11ff8ed9d0be917837e0"
+    },
+    {
+      "path": "admin/oauth/search-console.php",
+      "git_sha": "3d1afcb296d3e2aa3c758a253798c90abc54e264",
+      "sha256": "2bddcecc234ae8c66024759994f092403f6ea05c8c32eef3a771b155b337fa01"
+    },
+    {
+      "path": "admin/oauth/social-youtube.php",
+      "git_sha": "e2016ffa84865cfb062a166385a0a6d1f11d0929",
+      "sha256": "388a043479721bfdf4a8e5d3ac60683c622ce00dcd95d10d48abec4917e52029"
+    },
+    {
+      "path": "admin/pavibem-api.php",
+      "git_sha": "b02fa687a2974ecad0280b8e876bea514ce5a45a",
+      "sha256": "6dbae84e9538fb4d1091625e1559fef1860e0c0a3a032deacfd5e0cee8140765"
+    },
+    {
+      "path": "admin/pavibem-file.php",
+      "git_sha": "2a01fb245bbae2a5314124cd595ab5b751af0c38",
+      "sha256": "b7a5a2d27ed29401ea30c8a1c5a57a2e6002bf1eb3254bbd918b1a366d817939"
+    },
+    {
+      "path": "admin/prospector-unsubscribe.php",
+      "git_sha": "60d49a3df3fdbeaf81a08a1d3443d7fa8f69ad0c",
+      "sha256": "56efbdda2bf6cb1102c0e687c7ba0e915364258dcdf3b35a4a110b5a146cbaaf"
+    },
+    {
+      "path": "admin/social-media-file.php",
+      "git_sha": "e20db26ee3a13e6b1932465ee527bfb073ab0f6a",
+      "sha256": "cc72fb7516e7c2af0ff112ba1625f7479e3b95393a3ea2e5cde864b4b0a5bec9"
+    },
+    {
+      "path": "app/bootstrap.php",
+      "git_sha": "a4b2be29cd8499c750a72ea7393e3bfc08175dcd",
+      "sha256": "36fecda9c9e41eb82b0c0a81a2f9268300a201a03b211e82372db5d5008a6dd0"
+    },
+    {
+      "path": "app/contact_mail_config.php",
+      "git_sha": "d21acf826a8ad243dc7c00bc13360bc71cdc7b6e",
+      "sha256": "338f0b4e4c0059e9f2da064f41837d41648745bfe66a104c6078a64ab2e2f629"
+    },
+    {
+      "path": "app/documento.php",
+      "git_sha": "cac54a37ad90fbc93e4201f79a6fa7a566226c56",
+      "sha256": "bbd2109ab1801668db47175eb4d0fdf7be7b1935b467a625e504f95c8872964b"
+    },
+    {
+      "path": "app/helpers.php",
+      "git_sha": "846cfb0bbd4e3e2f9ad7f7b19db02021a6f3767a",
+      "sha256": "a14612bddb9f80896aad56717d16597b45a8a1e80bc44853e0a5bf8dfa952f4a"
+    },
+    {
+      "path": "app/interest_analytics.php",
+      "git_sha": "67ec27bfe2f914a346a99a8ff937932278ee74e1",
+      "sha256": "166eae958b9bf54af41115fd2a42d26262b9309bc4445b046630a7333c7e7a32"
+    },
+    {
+      "path": "app/pagamento.php",
+      "git_sha": "da1a5b3154f45e5cfdc5f33e59dbbb322c5ae8a7",
+      "sha256": "4384740c5f38ae31239f0fb0aa03ddf2720ed99b72b7b9c90dbeec00bc670912"
+    },
+    {
+      "path": "app/runtime.php",
+      "git_sha": "def4e2f2ac7fde05bcd2d3067b72791f60612d43",
+      "sha256": "49bf4d3771864d3a6b2f6efe5609b88b98b8894855b30704f6fafc87ce1a41a9"
+    },
+    {
+      "path": "app/service_hero_assets.php",
+      "git_sha": "ea420e3c8f06ac10d4736acd610811d922da57e4",
+      "sha256": "d237f4467d1b6d6d7b3a3cbc151bf7d0ff96286cd629ad81ec93f70ea0c3a2b0"
+    },
+    {
+      "path": "app/site_intelligence_offer.php",
+      "git_sha": "c5d623f962bd3583fa50048f6a7c959aed3f81f2",
+      "sha256": "c254eaa43e3ba9301bc129fa15a9a2709f7429b325d4522c2d4d093bfbb32b03"
+    },
+    {
+      "path": "app/site_intelligence_public.php",
+      "git_sha": "604e4e25d2617f7a1958edddde8c6055db6062aa",
+      "sha256": "d34faaffc2a7b1bfb7bf54c8ab3cf9639cf9c65fb20dad3a2d0f3376395e6583"
+    },
+    {
+      "path": "app/site_route_contract.php",
+      "git_sha": "d4046d56c8f39aa5c0a45271d40ef6ceb90fe73f",
+      "sha256": "a6c127abde6c6eaaa36eb14d03c6b70fee2604850dfbf39d410712d2c9e097cb"
+    },
+    {
+      "path": "assets/css/app.css",
+      "git_sha": "2604edbdddeae8d5a1d44e960d39f703f05515f7",
+      "sha256": "0c0a937fe533a0836be7f2dcfd304a84f8809d6b778d597115169ce9177d7af7"
+    },
+    {
+      "path": "assets/css/site-intelligence-public.css",
+      "git_sha": "7f8da021c23a2e97cfb317376cda0984548bef8e",
+      "sha256": "701d5df7831d481906898c5ac236864ebf98cb1e473bfa534d0cddb30ac9cf55"
+    },
+    {
+      "path": "assets/css/site-intelligence-thanks.css",
+      "git_sha": "35ae82b9883b03c190339734fa7e23f78f055130",
+      "sha256": "45b141fabb7fd841b6cc682661a9092286af1743baa2759dfca23de94a2d7c6a"
+    },
+    {
+      "path": "assets/fonts/montserrat/OFL.txt",
+      "git_sha": "6235289bb1f3b6bdfa4eb67203ab8fbbdc443c31",
+      "sha256": "5a27768aa849cfec204832b331d29ccc8dd68532b349808b4e872e14e411ab89"
+    },
+    {
+      "path": "assets/img/apple-touch-icon.png",
+      "git_sha": "ff23acf7521f0b65fe1422867ab5d0f4d1b0cf00",
+      "sha256": "c4eb1b582c4dd6bf04c13244476d05e8225c3ce7f03fb1fd33f10677af8ede65"
+    },
+    {
+      "path": "assets/img/cotativa-logo-pdf-premium.png",
+      "git_sha": "f58fc3ae4ac48cbdfc6fffb0452dd55f798939ae",
+      "sha256": "43b83c89188cc021f9ebabcd3946f06fccc3bd0f9d1d1981712a5936dc5afed4"
+    },
+    {
+      "path": "assets/img/dot-avatar.svg",
+      "git_sha": "4a3f0078ba961f52c10ce9b6cb6dc484851004e1",
+      "sha256": "5a41d16afd71ab2afca04ab6bfc9326254128760421928a7f50e785d7c58cacf"
+    },
+    {
+      "path": "assets/img/favicon-32.png",
+      "git_sha": "faf80b228c4038f5aeb08037947ffafe9395134b",
+      "sha256": "6a9b34764dc8691d55a46236c99960e1c486641762306e75d063105398cf8f6c"
+    },
+    {
+      "path": "assets/img/icon-192.png",
+      "git_sha": "b6aa739c537a4a67df37e95e925fdf8be8260e5a",
+      "sha256": "4ebe6b155426dac755d3276d79481baa825524394760a12625ec1c8efb07aa41"
+    },
+    {
+      "path": "assets/img/icon-512.png",
+      "git_sha": "0cbe59723e1ee086882eadc06728a76bbe8f98c2",
+      "sha256": "2e60065a848cf105862885e3582cbcfb2d6666f345f5b74b0815a3f9e34f0c9d"
+    },
+    {
+      "path": "assets/img/logo-cotativa-claro.png",
+      "git_sha": "eb17a96bfdf98c6e261e3043f7214fd795c0650c",
+      "sha256": "254925d2301c05233048d9e0a8603c2d1288859240ba8d487ed515ea2a2e2172"
+    },
+    {
+      "path": "assets/img/logo-cotativa-claro.webp",
+      "git_sha": "b98fd4af173b851545c827df96af1e6c75a06f85",
+      "sha256": "83b20699465956760478ef3928e09193772e5e75350324b99aa4094d903db6a5"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal-claro.png",
+      "git_sha": "e6e5827b7ba07ca87538ed4c2d4d22935d2f17e0",
+      "sha256": "d41bca9069797739b44dea5b79832cba41bdbe07215e2f89d62b08b2cb9a687a"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal-claro.webp",
+      "git_sha": "6b732a5428fc55d02bac1ec74c3c25962dfad149",
+      "sha256": "bcaf1c95e0173a1e676829a8f7df2d39329e1ec8bcc93f93ea7ae1d6c1e19ade"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal.png",
+      "git_sha": "9839c17aaf012daf644203b03940a2f59cd1a4b8",
+      "sha256": "9e3428a239db18f13b4422d71be51d364f19d66b283e2d0751e5695991f897ef"
+    },
+    {
+      "path": "assets/img/logo-cotativa-horizontal.webp",
+      "git_sha": "a1788286f672aa578a060f46b3465c7166de32b4",
+      "sha256": "50e6507b5fd75b2345a73c19759f422e928cbdb4865c18dced69f2431d8cea32"
+    },
+    {
+      "path": "assets/img/logo-cotativa.png",
+      "git_sha": "48f4161a6f826e595fa096f1e7045de4ee08be81",
+      "sha256": "094f8e8b23aefe2684826fe612bc0c1a7ab1084b657510634e84fea293f9ed88"
+    },
+    {
+      "path": "assets/img/logo-cotativa.webp",
+      "git_sha": "fec4b41c2b4ae0b8659501f6343860bb52e5e10e",
+      "sha256": "c0a71bd351e00d6643291a467dd533edb084df3c1922074a28a7a99b43d95b0f"
+    },
+    {
+      "path": "assets/img/segmentos/alimentacao-gastronomia.svg",
+      "git_sha": "5d58108fb1dc29a528dbb4f4bbe4cd73d2a3ebf9",
+      "sha256": "f666777be5e960ae299d38f702f05e7c3b9a38db49f7e2c5185efb188bdc8b38"
+    },
+    {
+      "path": "assets/img/segmentos/aquecimento-climatizacao-energia.svg",
+      "git_sha": "1e77d60b2ebcfd13ea1a9184310997b9aacd16d4",
+      "sha256": "80c156759f6b39de47b87dad4027e8a76497f2afd50acc2d7140b282fa6e9ec0"
+    },
+    {
+      "path": "assets/img/segmentos/automotivo-mobilidade.svg",
+      "git_sha": "fd9d863d5f3c6c47f45e6cc15e4df66400c629b8",
+      "sha256": "7ae0cd729f2fe74551b69de4d0708282268a2e1fed3dce2e5e6c187fe402b4b8"
+    },
+    {
+      "path": "assets/img/segmentos/beleza-estetica.svg",
+      "git_sha": "3f6401f9a93087e674822f5eaf874486bc988132",
+      "sha256": "11deb32d0f9d332cc41c766ed12e792073b970298e401dbada064445ae0f0bf4"
+    },
+    {
+      "path": "assets/img/segmentos/comercio-varejo.svg",
+      "git_sha": "57177ec771965e2509a0a3c6495a69d9e706edb3",
+      "sha256": "e4764c63dfdf2bbd45a5ce7cb876f53a446c80beabb605a0e17455f2aa27c242"
+    },
+    {
+      "path": "assets/img/segmentos/construcao-engenharia.svg",
+      "git_sha": "ebf2da61fad0c3c99c788ea685a9e1917bee0033",
+      "sha256": "c4170e99328c29e41dd6c9aa56db1ad3ea17089577fe856deee323af15805631"
+    },
+    {
+      "path": "assets/img/segmentos/contabilidade-financeiro.svg",
+      "git_sha": "8e7659edc5d86234b64d9bd783304df27f13548d",
+      "sha256": "7da671a69ecccb98adc494456d9d942b5fa38a0c36c69f1338e5ab2007d7b42e"
+    },
+    {
+      "path": "assets/img/segmentos/educacao-cursos.svg",
+      "git_sha": "9240d50b4c76f7ba892bacd3fcb828d3554caf23",
+      "sha256": "5f494f952e67908e8a219d026c2c6622a9958049b1ea6b34fa62bd230582f5db"
+    },
+    {
+      "path": "assets/img/segmentos/esportes-bem-estar-lazer.svg",
+      "git_sha": "6aa0e4dbcb57cec4078412fe26e221f7348d3159",
+      "sha256": "1c11f02f508117c0b3ead8443dcf196f802340772f36f0175381ba72ee14c7d1"
+    },
+    {
+      "path": "assets/img/segmentos/eventos-entretenimento.svg",
+      "git_sha": "5bdad8decd852ff932ae9987d64572524d9c7802",
+      "sha256": "51c0f3062e5830a98209392042f015003c76895fd34258310b4014b1592b47ab"
+    },
+    {
+      "path": "assets/img/segmentos/imobiliario.svg",
+      "git_sha": "490091990e5e894e6489893f495b5bc407c4bb47",
+      "sha256": "d515dcdb8d909b9611516968701c11d03b56fa580d48b1bc044a0ad9a18f350a"
+    },
+    {
+      "path": "assets/img/segmentos/industria-b2b.svg",
+      "git_sha": "3294ae0616b164e176e28841b71e9c9e0c2d42aa",
+      "sha256": "b7dd15470521b54d9b152f7b9920857ca355cbef5581fb3a6d00797564533607"
+    },
+    {
+      "path": "assets/img/segmentos/juridico.svg",
+      "git_sha": "cb32fb690b5ce037d89d2231f79a895b4341da91",
+      "sha256": "25aa74cb654d09b0f4eb32e3caa5b78d00d2c9cb52bc967aed1cd337b7fa02d4"
+    },
+    {
+      "path": "assets/img/segmentos/logistica-transporte.svg",
+      "git_sha": "2fa3c11eeb3dd67fa53e2365ca89dc25796993ae",
+      "sha256": "8d58402ba6be4be29933eda26b6f5d6fee05323a8a54c2e123854037abcc644c"
+    },
+    {
+      "path": "assets/img/segmentos/manutencao-servicos-residenciais.svg",
+      "git_sha": "3dfbbda45a16f70dd76996b41cf89c5187c8353d",
+      "sha256": "9128086b65d24862bdf117e499356e4c100bbe824065db7c874c41d2ccbda1b5"
+    },
+    {
+      "path": "assets/img/segmentos/odontologia.svg",
+      "git_sha": "9564c73427e041d099c42bf5c07128d17af2b7ee",
+      "sha256": "0cf23e0ad9714e9122a37fcd2c71e6e877bda9d25cce9b16be1c3e3ec635e6bc"
+    },
+    {
+      "path": "assets/img/segmentos/saude-medica.svg",
+      "git_sha": "a90a340e31fc89eaa9f6002143db7edda6cb8ac1",
+      "sha256": "9c2595c16f606dcd22be2665050823d4307ad64a836cf5b478600b8e3c02a066"
+    },
+    {
+      "path": "assets/img/segmentos/tecnologia-servicos-profissionais.svg",
+      "git_sha": "2f91d51d35d434dc74ea04997af86fcc2467fd7a",
+      "sha256": "2b0adbb4ec3660d01e93ec092cfb869a0cb4a815a24ada4b45d0b91be4ac0c02"
+    },
+    {
+      "path": "assets/img/segmentos/turismo-hospedagem.svg",
+      "git_sha": "1f6e1bf3832da6bd35895f18bf9cb01dea2fd91d",
+      "sha256": "6eb06543069d2f2a530dc6ecc0a7f0bad2b4ca5eca4ccd4f8224106c4e07ca32"
+    },
+    {
+      "path": "assets/img/segmentos/veterinaria-pet.svg",
+      "git_sha": "d4d2198ab3c50ff0b3f3d78b5d4030ea77d61af0",
+      "sha256": "e3252dbe45f25656d4c74bcffc4f44d349889141a51becd1f1653ccf7f77c857"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa-claro.png",
+      "git_sha": "02dac636be7411bc83a01dd719047a581cfae978",
+      "sha256": "5aecb37de32149dbb54b628969713fb5ddf7c8278da2d5dbc04dc1b15d81fea1"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa-claro.webp",
+      "git_sha": "0cee71d72ef3370cbf4fa722796a2153ecd0c0e1",
+      "sha256": "73f472ce6a4b6d705bb54b51c4a2e1c5afd59c6053d700fa6f53f54abe523bc7"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa.png",
+      "git_sha": "8424a8f886441736e0ad190605e1e0847fe8d262",
+      "sha256": "883ba88a9c4134179ddb7c45f8e3d23039a4262c20ea586bd270c1c941393897"
+    },
+    {
+      "path": "assets/img/simbolo-cotativa.webp",
+      "git_sha": "e99599a8e39f521e50f1e64f837e35d7fbec6a79",
+      "sha256": "6690de8ae77c18c4291268ce5ef2b64665c4fa8083894996621034d5c4997257"
+    },
+    {
+      "path": "assets/img/solutions/brand-visual.svg",
+      "git_sha": "efd42a2623bf16ebc7f14cad72028134cb8702fa",
+      "sha256": "524fb8d04ba7ced4413fa71c8e779aaf2ea9f6b1d88d944f7d2f2b181cf3bde6"
+    },
+    {
+      "path": "assets/img/solutions/content-visual.svg",
+      "git_sha": "d59195dffd7fa332c374f66b0f3c86655ad8d77c",
+      "sha256": "40153aca00bab62fbec8cf57196856f7ad64a682f0acdca931ed77321e671173"
+    },
+    {
+      "path": "assets/img/solutions/google-profile-visual.svg",
+      "git_sha": "8060bf63ee4022f7d5781e8130800cbb70a46574",
+      "sha256": "27fd02771f5ad714ac9d2d258db7b53c8a03c8357b1653bf1e52d11538f13a56"
+    },
+    {
+      "path": "assets/js/app.js",
+      "git_sha": "ac47fe24df3d4cb049d05bfe217bf6d588aca4d3",
+      "sha256": "0694050262726e7dfac4a0b3e4bb6deba0eb49b8830bf0fd80b1d8c69381c5e9"
+    },
+    {
+      "path": "assets/js/interest.js",
+      "git_sha": "5fb293909c5b769d64b42e931febbcb0e6164a09",
+      "sha256": "ec6fae7db2110980579aa4031828fa9164761e4a2c11d37bddb182f8715cea79"
+    },
+    {
+      "path": "assets/js/site-intelligence-public.js",
+      "git_sha": "55c7e04ecbf05bec05c5d0c94d49597efd859ea1",
+      "sha256": "b7c8d63a17549f16c923f38db95223a79d5ff053c34074c411c0fb2e58e8aa85"
+    },
+    {
+      "path": "assets/js/site-intelligence-thanks.js",
+      "git_sha": "e65ed7b6f569ec43b87048db6f4f8c3707fcbf82",
+      "sha256": "413f24d381e1a87afbea0d45e8a3742b366b92af3c797d2cce185a1475a922c2"
+    },
+    {
+      "path": "assets/video/tabler/LICENSE.txt",
+      "git_sha": "3e82379dab3fe93d9ee22251949604ed63ddea39",
+      "sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+    },
+    {
+      "path": "assets/video/tabler/ad.svg",
+      "git_sha": "44c576a5f0acdc82d497c73d8e4a8d728db98a2b",
+      "sha256": "bef3cc1200700020b75751d55d3c5f457116e1c4aa847ec42f02637ad4d64c9d"
+    },
+    {
+      "path": "assets/video/tabler/brand-google.svg",
+      "git_sha": "011e529c78f8cbbd34c1dfc6fc2431a4e4ecdbde",
+      "sha256": "6c445025365819cc8f4601723043e5a6d5309c34ca544407c008469c5eaf9de3"
+    },
+    {
+      "path": "assets/video/tabler/brand-whatsapp.svg",
+      "git_sha": "994b1acc31b678d0a08b105b798b45269da2d32d",
+      "sha256": "5584ab00a94d67dbf7dc64303b2eeed22c312b428fdf10171a928998e2149636"
+    },
+    {
+      "path": "assets/video/tabler/chart-bar.svg",
+      "git_sha": "e8ea75eefcf35cde2133d7aa2e14dfc79e4a1504",
+      "sha256": "842af51d410f0efb7d551370315c2b2ff05bc843a398e5bcca12b015486fabd4"
+    },
+    {
+      "path": "assets/video/tabler/device-laptop.svg",
+      "git_sha": "8413e62eb6aefbfe89cbf2ff9d2788d3feb2af3e",
+      "sha256": "929accd3d42239daddc521ea84cb3d6729e3354a23723502a6bcfa9109cfd7ec"
+    },
+    {
+      "path": "assets/video/tabler/map-pin.svg",
+      "git_sha": "f3849da26c872e7d0790a3f6cf2bdf6f2bbaf4ba",
+      "sha256": "c227629a0b3d089779ae9871630a383fc2d076f129130a201e7e2f112c0c1809"
+    },
+    {
+      "path": "assets/video/tabler/message-circle.svg",
+      "git_sha": "babe3d8141d7fc05477b41ae5aeb83d9f0c5256f",
+      "sha256": "339f6562b5c982daa7bf01de61aacc5a2f4284e550ef1a3576b83a5e2448d4da"
+    },
+    {
+      "path": "assets/video/tabler/search.svg",
+      "git_sha": "dee012c7adf77097d6bebe968bc56aab20be36b3",
+      "sha256": "8d58759c212d5868b60cc5d38a8049277db723eac0efd6064e46fc070658f062"
+    },
+    {
+      "path": "assets/video/tabler/seo.svg",
+      "git_sha": "a1413181d63ccb576682033685b6ef57ae78e9e8",
+      "sha256": "5dc034d3bd083e3342702bc7d744c10e020e326c1273a8c79e96e80f7b9f0e0b"
+    },
+    {
+      "path": "assets/video/tabler/target-arrow.svg",
+      "git_sha": "adb873b346fd61690875e784a99286820621a8b5",
+      "sha256": "2a1d78211ad08b951a8397d37b1e6e12bd461343d1ac665128a3cc72329d6773"
+    },
+    {
+      "path": "assets/video/tabler/users.svg",
+      "git_sha": "000f06287677e3ea6d944b4a63d5160b5de16f80",
+      "sha256": "ae771c0b841c1e919c8c82e6bdbb8678a1ba63f777285a7ed031d92502ed5994"
+    },
+    {
+      "path": "assets/video/tabler/world-www.svg",
+      "git_sha": "02224558b1897dc3d0aea32c532ce742d90bf36a",
+      "sha256": "4e51b37b9bf3be5db175c898dfb7c0c0ebb644728943bd0c4f35e40652c498e7"
+    },
+    {
+      "path": "cron/watchdog.php",
+      "git_sha": "e6dd495445c805a6e9d25c6152e9fd56ef5ef40c",
+      "sha256": "e7b44125fc858055912b9b5ed7159eb504bfccf2ddcebba8990b2223b1b817dd"
+    },
+    {
+      "path": "cron/worker.php",
+      "git_sha": "c2b1c0f62e635b70b5b559eb6b1497af2f914ab9",
+      "sha256": "52a1b19a932a0610a0e593b752da1ccd4ab0d07174f0125aef22b79764b8d7f3"
+    },
+    {
+      "path": "diagnostico-site.php",
+      "git_sha": "3a9c4c4c4f93249c04c6bc618e68811af8d5afa2",
+      "sha256": "e11f621b9358918c3fc1bf3bed6f30ff199982d59ee112908ad384b6cafbe5e8"
+    },
+    {
+      "path": "diagnostico-site/index.php",
+      "git_sha": "c6f38a1b8dbd7ec8d58f5c7f929fbc2d46b12c2f",
+      "sha256": "4afe6b8941a35adb9043517e7c1cb9f6ac156ea09cdac53a6648494b2d905486"
+    },
+    {
+      "path": "diagnostico-site/obrigado/index.php",
+      "git_sha": "3d93a6ddcf49f08673db53e7f6f1ab4dddd19a3a",
+      "sha256": "dc02dad2d4fa34c1f8adc38c818fd5c1dba5efae9a85242132d8065bef7228e4"
+    },
+    {
+      "path": "includes/components/market-visual.php",
+      "git_sha": "ed397295cacefcd91eb7c6339672006cfac0c0f7",
+      "sha256": "a4677b565d5e12e16f43cdf36bb4f4476390c0d021ddc3c3fe6b8211cbfd8b0b"
+    },
+    {
+      "path": "includes/components/method.php",
+      "git_sha": "4ae212812f3862666eec43aed571fba2c50bc387",
+      "sha256": "96661e011ca0f93730065ae13ce9d4638db5f51fc723b7ddd7ceac2d143bd3d9"
+    },
+    {
+      "path": "includes/components/solutions-tabs.php",
+      "git_sha": "560288f3b6db87c77540ed5dd0e709a3d581be6d",
+      "sha256": "c6b1ac8d41cfef4573efd2ec90809be7574d743b2ba2b46937322b63c63dfbc3"
+    },
+    {
+      "path": "includes/footer.php",
+      "git_sha": "5193937d4159839d769dd190104ea9f2a4911249",
+      "sha256": "8769bd69b497f895c61d0d6d2a2a487417303fac500c9ce3c5e8c22400a0836d"
+    },
+    {
+      "path": "includes/header.php",
+      "git_sha": "b8d052c860437f91f0b77f68d01403ab6a19b98e",
+      "sha256": "ba18e7834018c2bd9731b2f27c8abf8de7f35775a2c4c03238e232b84372ba64"
+    },
+    {
+      "path": "index.php",
+      "git_sha": "da7936d5af9a60500210bf24c228447bb337efd5",
+      "sha256": "2853bad3cc5a8aedb617f6f0b237531b2c28572cfc737fe302a27cb0cf28c839"
+    },
+    {
+      "path": "pagamento.php",
+      "git_sha": "f1f32eaef29ff3f2fdb4fe87c979702bc820d034",
+      "sha256": "9ce0d8a404ce41b4c78d122c633df1c18cbafada473d215c62212b7420bc6256"
+    },
+    {
+      "path": "recibo.php",
+      "git_sha": "bf862c08a2c23794c5c4548f9fb0ac5233db8461",
+      "sha256": "e8fadbde67a4bc7d579df619a365ff15add84136b1f6771c5c87fb4fd08978b5"
+    },
+    {
+      "path": "site-intelligence-api.php",
+      "git_sha": "93b045529d5c76187c93f7b111cb5c5637e59f05",
+      "sha256": "4c5465bdfb4689981e709829ab1be8dc764f1c0aee78f23da6e3af4c69a29aba"
+    },
+    {
+      "path": "templates/404.php",
+      "git_sha": "198c30d10f051a324800dc7ed53f1362256a0e9b",
+      "sha256": "e9dc750a5b233ab56e7ac6e2fc90a935eeacdb9ca941871169e7433321924316"
+    },
+    {
+      "path": "templates/about.php",
+      "git_sha": "1e04a1cbfa9b30032fde2d1fa017c027586b66c9",
+      "sha256": "92b484883e0a98c18e3c666eb0a27933084a78c89179a3430f72be9a8e68e707"
+    },
+    {
+      "path": "templates/article.php",
+      "git_sha": "5e46cc2c37c599b6ffe6f914b410f9134465955b",
+      "sha256": "0e56e00ee43a78f25415f6ed1d82ecf3410925c3d0d41b54059a40d83a979258"
+    },
+    {
+      "path": "templates/cases.php",
+      "git_sha": "1ea032092c38cab825356621318a1d0cff0e6501",
+      "sha256": "aab9ed6eab2dceb80500d5d121fd31c457513f3800bc7de4693927a74f71c94a"
+    },
+    {
+      "path": "templates/category.php",
+      "git_sha": "4cffe5634774ebd5e55866cc92c60dc0ab458232",
+      "sha256": "0aea88194a7b86a9389d8f4f88db7e5ecae1448b2344dc2a715d7b7dfb93093d"
+    },
+    {
+      "path": "templates/contact.php",
+      "git_sha": "95bcf1818cf132c3145c988a3e33ae19cf70c897",
+      "sha256": "6d3adb36a4d35fb7d620093799e5b518876ae9888b354f3723e47f5677857fe9"
+    },
+    {
+      "path": "templates/content-hub.php",
+      "git_sha": "5375132c8dad6db2b542d61c3414a8711760b57b",
+      "sha256": "e1d29f55f2044b0973f22115ca2efc81e996c0830484bb380ae5d8a563f9b048"
+    },
+    {
+      "path": "templates/home.php",
+      "git_sha": "8743a78f81ffe47eba8dfdea2dd04fbf16fc9564",
+      "sha256": "3e5d904980e1eac8781da5da0426e3d0d0e6e05ef52a6774772acf005894620b"
+    },
+    {
+      "path": "templates/legal.php",
+      "git_sha": "ffa76528f7323a79644ae96e9bcb32bede20f116",
+      "sha256": "c7470ba1e428d6d82df000c2122c1913833d7dfcf075eb25776291876f4d4286"
+    },
+    {
+      "path": "templates/segment.php",
+      "git_sha": "dc4917e8999456c6a909e5a947150b3481024dfd",
+      "sha256": "1d22103dd0c1493aa54e10d47a857641214876f740ea0482a3f64ea263feb4e3"
+    },
+    {
+      "path": "templates/segments-hub.php",
+      "git_sha": "6487c4671640bfccf4c029b0b8bbce485df5a1da",
+      "sha256": "99c096af4661f20f9eed839089449a081afdab930d3d2a5576abbf2d6efc6790"
+    },
+    {
+      "path": "templates/service.php",
+      "git_sha": "32522a6d1f47d6d8b9e5f58bbc574c3cd8a7ceeb",
+      "sha256": "7d01aa1e0fa8221926e0ae63ec339c7a44cd6a74ca6d6a410a931ac2ee1a5ee5"
+    },
+    {
+      "path": "templates/services-hub.php",
+      "git_sha": "d31320d2f94b010eba555a8b2987d040ec91b6c1",
+      "sha256": "e4f5b75855cb3de197e864a3f06ef2fd745b1a0659640e5b44990a88e810c9f3"
+    },
+    {
+      "path": "webhooks/interest.php",
+      "git_sha": "81678e0fce0aee3e7a73387cc973ecbb9d1d5f4f",
+      "sha256": "eb67b71bffbc175fdb5cb5dd02f17da07610ce0be0a02a581e29449541d0898a"
+    },
+    {
+      "path": "webhooks/mercado-pago.php",
+      "git_sha": "5f756723f7f32a7fabf51ce52e5430654ada4daf",
+      "sha256": "70125c7b3201f1f3d5c03564e82d603a9f4122e18e3b6bd905fe6069b2c95073"
+    },
+    {
+      "path": "webhooks/whatsapp.php",
+      "git_sha": "365fdfda31902152213bcf1bd2438fc0ca92e138",
+      "sha256": "fcf6fcb9c6224380ab222a9d740ac31b5234557dc075a32db9da668cb74f3a7d"
+    }
+  ]
+}
